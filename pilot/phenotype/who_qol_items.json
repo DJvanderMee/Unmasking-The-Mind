@@ -1,0 +1,291 @@
+{
+  "participant_id": {
+    "Description": "Participant identifier"
+  },
+  "whoqol_bref_01": {
+    "Description": "How would you rate your quality of life?",
+    "Levels": {
+      "1": "Very poor",
+      "2": "Poor",
+      "3": "Neither poor nor good",
+      "4": "Good",
+      "5": "Very good",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "whoqol_bref_02": {
+    "Description": "How satisfied are you with your health?",
+    "Levels": {
+      "1": "Very dissatisfied",
+      "2": "Dissatisfied",
+      "3": "Neither satisfied nor dissatisfied",
+      "4": "Satisfied",
+      "5": "Very satisfied",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "whoqol_bref_03": {
+    "Description": "To what extent do you feel that (physical) pain prevents you from doing what you need to do?",
+    "Levels": {
+      "1": "Not at all",
+      "2": "A little",
+      "3": "A moderate amount",
+      "4": "Very much",
+      "5": "An extreme amount",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "whoqol_bref_04": {
+    "Description": "How much do you need any medical treatment to function in your daily life?",
+    "Levels": {
+      "1": "Not at all",
+      "2": "A little",
+      "3": "A moderate amount",
+      "4": "Very much",
+      "5": "An extreme amount",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "whoqol_bref_05": {
+    "Description": "How much do you enjoy life?",
+    "Levels": {
+      "1": "Not at all",
+      "2": "A little",
+      "3": "A moderate amount",
+      "4": "Very much",
+      "5": "An extreme amount",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "whoqol_bref_06": {
+    "Description": "To what extent do you feel your life to be meaningful?",
+    "Levels": {
+      "1": "Not at all",
+      "2": "A little",
+      "3": "A moderate amount",
+      "4": "Very much",
+      "5": "An extreme amount",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "whoqol_bref_07": {
+    "Description": "How well are you able to concentrate?",
+    "Levels": {
+      "1": "Not at all",
+      "2": "A little",
+      "3": "A moderate amount",
+      "4": "Very much",
+      "5": "Extremely",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "whoqol_bref_08": {
+    "Description": "How safe do you feel in your daily life?",
+    "Levels": {
+      "1": "Not at all",
+      "2": "A little",
+      "3": "A moderate amount",
+      "4": "Very much",
+      "5": "Extremely",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "whoqol_bref_09": {
+    "Description": "How healthy is your physical environment?",
+    "Levels": {
+      "1": "Not at all",
+      "2": "A little",
+      "3": "A moderate amount",
+      "4": "Very much",
+      "5": "Extremely",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "whoqol_bref_10": {
+    "Description": "Do you have enough energy for everyday life?",
+    "Levels": {
+      "1": "Not at all",
+      "2": "A little",
+      "3": "Moderately",
+      "4": "Mostly",
+      "5": "Completely",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "whoqol_bref_11": {
+    "Description": "Are you able to accept your bodily appearance?",
+    "Levels": {
+      "1": "Not at all",
+      "2": "A little",
+      "3": "Moderately",
+      "4": "Mostly",
+      "5": "Completely",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "whoqol_bref_12": {
+    "Description": "Have you enough money to meet your needs?",
+    "Levels": {
+      "1": "Not at all",
+      "2": "A little",
+      "3": "Moderately",
+      "4": "Mostly",
+      "5": "Completely",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "whoqol_bref_13": {
+    "Description": "How available to you is the information that you need in your day-to-day life?",
+    "Levels": {
+      "1": "Not at all",
+      "2": "A little",
+      "3": "Moderately",
+      "4": "Mostly",
+      "5": "Completely",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "whoqol_bref_14": {
+    "Description": "To what extent do you have the opportunity for leisure activities?",
+    "Levels": {
+      "1": "Not at all",
+      "2": "A little",
+      "3": "Moderately",
+      "4": "Mostly",
+      "5": "Completely",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "whoqol_bref_15": {
+    "Description": "How well are you able to get around?",
+    "Levels": {
+      "1": "Very poor",
+      "2": "Poor",
+      "3": "Neither poor nor good",
+      "4": "Good",
+      "5": "Very good",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "whoqol_bref_16": {
+    "Description": "How satisfied are you with your sleep?",
+    "Levels": {
+      "1": "Very dissatisfied",
+      "2": "Dissatisfied",
+      "3": "Neither satisfied nor dissatisfied",
+      "4": "Satisfied",
+      "5": "Very satisfied",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "whoqol_bref_17": {
+    "Description": "How satisfied are you with your ability to perform your daily living activities?",
+    "Levels": {
+      "1": "Very dissatisfied",
+      "2": "Dissatisfied",
+      "3": "Neither satisfied nor dissatisfied",
+      "4": "Satisfied",
+      "5": "Very satisfied",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "whoqol_bref_18": {
+    "Description": "How satisfied are you with your capacity for work?",
+    "Levels": {
+      "1": "Very dissatisfied",
+      "2": "Dissatisfied",
+      "3": "Neither satisfied nor dissatisfied",
+      "4": "Satisfied",
+      "5": "Very satisfied",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "whoqol_bref_19": {
+    "Description": "How satisfied are you with yourself?",
+    "Levels": {
+      "1": "Very dissatisfied",
+      "2": "Dissatisfied",
+      "3": "Neither satisfied nor dissatisfied",
+      "4": "Satisfied",
+      "5": "Very satisfied",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "whoqol_bref_20": {
+    "Description": "How satisfied are you with your personal relationships?",
+    "Levels": {
+      "1": "Very dissatisfied",
+      "2": "Dissatisfied",
+      "3": "Neither satisfied nor dissatisfied",
+      "4": "Satisfied",
+      "5": "Very satisfied",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "whoqol_bref_21": {
+    "Description": "How satisfied are you with your sex life?",
+    "Levels": {
+      "1": "Very dissatisfied",
+      "2": "Dissatisfied",
+      "3": "Neither satisfied nor dissatisfied",
+      "4": "Satisfied",
+      "5": "Very satisfied",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "whoqol_bref_22": {
+    "Description": "How satisfied are you with the support you get from your friends?",
+    "Levels": {
+      "1": "Very dissatisfied",
+      "2": "Dissatisfied",
+      "3": "Neither satisfied nor dissatisfied",
+      "4": "Satisfied",
+      "5": "Very satisfied",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "whoqol_bref_23": {
+    "Description": "How satisfied are you with the conditions of your living place?",
+    "Levels": {
+      "1": "Very dissatisfied",
+      "2": "Dissatisfied",
+      "3": "Neither satisfied nor dissatisfied",
+      "4": "Satisfied",
+      "5": "Very satisfied",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "whoqol_bref_24": {
+    "Description": "How satisfied are you with your access to health services?",
+    "Levels": {
+      "1": "Very dissatisfied",
+      "2": "Dissatisfied",
+      "3": "Neither satisfied nor dissatisfied",
+      "4": "Satisfied",
+      "5": "Very satisfied",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "whoqol_bref_25": {
+    "Description": "How satisfied are you with your transport?",
+    "Levels": {
+      "1": "Very dissatisfied",
+      "2": "Dissatisfied",
+      "3": "Neither satisfied nor dissatisfied",
+      "4": "Satisfied",
+      "5": "Very satisfied",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "whoqol_bref_26": {
+    "Description": "How often do you have negative feelings such as blue mood, despair, anxiety, depression?",
+    "Levels": {
+      "1": "Never",
+      "2": "Seldom",
+      "3": "Quite often",
+      "4": "Very often",
+      "5": "Always",
+      "n/a": "Missing or not applicable"
+    }
+  }
+}

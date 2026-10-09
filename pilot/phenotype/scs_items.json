@@ -1,0 +1,395 @@
+{
+  "participant_id": {
+    "Description": "Participant identifier"
+  },
+  "SCS_1": {
+    "Description": "I have respect for the authority figures with whom I interact",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_2": {
+    "Description": "It is important for me to maintain harmony within my group",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_3": {
+    "Description": "My happiness depends on the happiness of those around me",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_4": {
+    "Description": "I would offer my seat in a bus to my professor (or my boss)",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_5": {
+    "Description": "I respect people who are modest about themselves",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_6": {
+    "Description": "I will sacrifice my self-interest for the benefit of the group I am in",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_7": {
+    "Description": "I often have the feeling that my relationships with others are more important than my own accomplishments",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_8": {
+    "Description": "I should take into consideration my parents' advice when making education/career plans",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_9": {
+    "Description": "It is important to me to respect decisions made by the group",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_10": {
+    "Description": "I will stay in a group if they need me, even when I am not happy with the group",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_11": {
+    "Description": "If my brother or sister fails, I feel responsible",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_12": {
+    "Description": "Even when I strongly disagree with group members, I avoid an argument",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_13": {
+    "Description": "I'd rather say \"No\" directly, than risk being misunderstood",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_14": {
+    "Description": "Speaking up during a class (or a meeting) is not a problem for me",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_15": {
+    "Description": "Having a lively imagination is important to me",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_16": {
+    "Description": "I am comfortable with being singled out for praise or rewards",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_17": {
+    "Description": "I act the same way at home that I do at school (or work)",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_18": {
+    "Description": "Being able to take care of myself is a primary concern for me",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_19": {
+    "Description": "I act the same way no matter who I am with",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_20": {
+    "Description": "I can talk openly with a person who I meet for the first time, even when  this person is much older than I am",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_21": {
+    "Description": "I prefer to be direct and forthright when dealing with people I've just met",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_22": {
+    "Description": "I enjoy being unique and different from others in many respects",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_23": {
+    "Description": "My personal identity, independent of others, is very important to me",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_24": {
+    "Description": "I value being in good health above everything",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_25": {
+    "Description": "I do my own thing, regardless of what others think",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_26": {
+    "Description": "I feel it is important for me to act as an independent person",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_27": {
+    "Description": "I feel my fate is intertwined with the fate of those around me",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_28": {
+    "Description": "I feel good when I cooperate with others",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_29": {
+    "Description": "I try to do what is best for me, regardless of how that might affect others",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "SCS_30": {
+    "Description": "I usually go along with what others want to do, even when I would rather do something different",
+    "Levels": {
+      "1": "Strongly disagree",
+      "2": "Disagree",
+      "3": "Somewhat disagree",
+      "4": "Neither agree nor disagree",
+      "5": "Somewhat agree",
+      "6": "Agree",
+      "7": "Strongly agree",
+      "n/a": "Missing or not applicable"
+    }
+  }
+}
