@@ -1,0 +1,13 @@
+Sample	Variable	Score_column	N_alpha	Alpha
+Questionnaire only	AQ total	aq_sum	294	0.850168280014858
+Questionnaire only	Social Skill	aq_social	294	0.771084489809799
+Questionnaire only	Attention Switching	aq_att_switch	294	0.630353265358018
+Questionnaire only	Attention to Detail	aq_detail	294	0.63495071838616
+Questionnaire only	Communication	aq_communication	294	0.744821136801845
+Questionnaire only	Imagination	aq_imagination	294	0.696382441096924
+Laboratory completed	AQ total	aq_sum	51	0.927253242683834
+Laboratory completed	Social Skill	aq_social	51	0.860173859106623
+Laboratory completed	Attention Switching	aq_att_switch	51	0.745281839770029
+Laboratory completed	Attention to Detail	aq_detail	51	0.643558088002532
+Laboratory completed	Communication	aq_communication	51	0.795306532441442
+Laboratory completed	Imagination	aq_imagination	51	0.775075779396234

@@ -1,0 +1,9 @@
+Sample	Variable	Score_column	N_alpha	Alpha
+Questionnaire only	Total CAT-Q	catq_total	290	0.902853529275826
+Questionnaire only	Compensation	catq_compensation	290	0.869556709149278
+Questionnaire only	Masking	catq_masking	294	0.789870763470928
+Questionnaire only	Assimilation	catq_assimilation	294	0.847830210287788
+Laboratory completed	Total CAT-Q	catq_total	51	0.952355660388926
+Laboratory completed	Compensation	catq_compensation	51	0.912928809957499
+Laboratory completed	Masking	catq_masking	51	0.867375632701058
+Laboratory completed	Assimilation	catq_assimilation	51	0.909231569295114
