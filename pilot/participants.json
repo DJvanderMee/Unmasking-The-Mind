@@ -1,0 +1,115 @@
+{
+  "subject_id": {
+    "Description": "Participant identifier"
+  },
+  "batch": {
+    "Description": "Data-collection batch",
+    "Levels": {
+      "2025": "2025 batch"
+    }
+  },
+  "participation_type": {
+    "Description": "Participation group",
+    "Levels": {
+      "laboratory_completed": "Completed a laboratory session",
+      "questionnaire_only": "Did not complete a laboratory session"
+    }
+  },
+  "age": {
+    "Description": "Age in years",
+    "Levels": {
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "gender": {
+    "Description": "Gender",
+    "Levels": {
+      "Man / Male": "Male",
+      "Non-binair / Non-binary": "Non-binary",
+      "Vrouw / Female": "Female",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "autistic": {
+    "Description": "Autism indicated",
+    "Levels": {
+      "0": "Autism not indicated",
+      "1": "Autism indicated",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "high_aq": {
+    "Description": "AQ total at or above 26",
+    "Levels": {
+      "0": "AQ total <26",
+      "1": "AQ total >=26",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "neurodivergence_other": {
+    "Description": "Other neurodivergent characteristics; multiple selections separated by semicolons",
+    "Levels": {
+      "n/a": "Not selected or unavailable"
+    }
+  },
+  "mental_health": {
+    "Description": "Mental-health conditions or experiences; multiple selections separated by semicolons",
+    "Levels": {
+      "n/a": "Not selected or unavailable"
+    }
+  },
+  "dutch_native": {
+    "Description": "Dutch is the first language",
+    "Levels": {
+      "Ja / Yes": "Yes",
+      "Nee / No": "No",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "first_language_other": {
+    "Description": "Other first language",
+    "Levels": {
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "partner_id": {
+    "Description": "Conversation partner identifier",
+    "Levels": {
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "dyad_id": {
+    "Description": "Dyad identifier",
+    "Levels": {
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "know_partner": {
+    "Description": "Familiarity with conversation partner",
+    "Levels": {
+      "Ja, we zijn kennissen / Yes, we are acquantences": "Yes, we are acquantences",
+      "Ja, we zijn vrienden / Yes, we are friends": "Yes, we are friends",
+      "Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before": "No, I have never seen this person before",
+      "Nee, maar ik heb de persoon wel eens eerder gezien / No, but I have seen the person before": "No, but I have seen the person before",
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "experiment_about": {
+    "Description": "Perceived purpose of the experiment",
+    "Levels": {
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "q1_date": {
+    "Description": "Screening-questionnaire date (YYYY-MM-DD)",
+    "Levels": {
+      "n/a": "Missing or not applicable"
+    }
+  },
+  "lab_date": {
+    "Description": "Laboratory-session date (YYYY-MM-DD)",
+    "Levels": {
+      "n/a": "Missing or not applicable"
+    }
+  }
+}
