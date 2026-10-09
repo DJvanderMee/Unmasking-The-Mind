@@ -1,0 +1,497 @@
+---
+title: "Autism-Spectrum Quotient scoring and descriptive statistics"
+author: "Denise J. van der Mee"
+subtitle: "Unmasking the Mind - pilot batch 2025"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+    number_sections: true
+    code_folding: show
+params:
+  project_root: ".."
+  batch: "2025"
+---
+
+# Purpose and how to run this report
+
+This report reads `phenotype/aq_items.tsv` and calculates the AQ total and five ten-item subscale scores. It reports **questionnaire-only** and
+**laboratory-completed** participants separately, using `participants.tsv` to
+identify the groups and select pilot batch 2025. Original recruits who did not
+complete the laboratory session belong to the questionnaire-only group.
+
+Table 4 includes mean, median, sample SD, minimum, maximum, range, adjusted
+skewness, adjusted excess kurtosis and raw Cronbach's alpha. N and N_alpha show
+the numbers contributing to the descriptive statistics and reliability.
+No conclusion about normality or acceptable reliability is built into the report.
+
+Keep this file in the repository's `code` folder and click **Knit** in RStudio.
+Alternatively, from the GitHub data directory run:
+
+```r
+rmarkdown::render("code/UTM_Questionnaire_AQ_Descriptive_Statistics_20260511.Rmd",
+                  params = list(project_root = normalizePath("."), batch = "2025"))
+```
+
+Knitting needs `rmarkdown`, `knitr`, and Pandoc (included with RStudio).
+The calculations also run with base R via `Rscript code/run_AQ_descriptives.R .`.
+Excel export additionally needs `writexl`. Install it once in the R console with
+`install.packages("writexl")`. If it is unavailable, the TSV and HTML outputs
+are still produced and a message explains that Excel was not refreshed.
+
+Outputs are saved under `derivates/Questionnaire scores/`,
+`results/tables/AQ/`, and `results/figures/AQ/`. Input files are never overwritten.
+
+# Read the inputs and check their structure
+
+```{r setup, include=FALSE}
+# project_root is the GitHub data directory, not the directory containing this Rmd.
+root <- normalizePath(params$project_root, mustWork = TRUE)
+score_dir <- file.path(root, "derivates", "Questionnaire scores")
+table_dir <- file.path(root, "results", "tables", "AQ")
+figure_dir <- file.path(root, "results", "figures", "AQ")
+for (path in c(score_dir, table_dir, figure_dir)) {
+  dir.create(path, recursive = TRUE, showWarnings = FALSE)
+}
+
+# Read n/a as missing, not as a response category. quote="" preserves literal
+# quotation marks in participant free-text fields; these are not analysed here.
+read_tsv <- function(path) {
+  read.delim(path, na.strings = "n/a", quote = "", comment.char = "",
+             check.names = FALSE, stringsAsFactors = FALSE, fileEncoding = "UTF-8")
+}
+write_tsv <- function(x, path) {
+  write.table(x, path, sep = "\t", quote = FALSE, row.names = FALSE,
+              na = "n/a", fileEncoding = "UTF-8")
+}
+show_table <- function(x, digits = 2) {
+  if (isTRUE(getOption("knitr.in.progress"))) {
+    print(knitr::kable(x, digits = digits, row.names = FALSE))
+  } else {
+    print(x, row.names = FALSE, digits = max(3, digits))
+  }
+}
+item_data <- read_tsv(file.path(root, "phenotype", "aq_items.tsv"))
+participants <- read_tsv(file.path(root, "participants.tsv"))
+```
+
+## Check identifiers, values and group membership
+
+The participant table currently calls its identifier `subject_id`; the item file
+calls it `participant_id`. The **values** are the same. We standardise the name
+in memory, without changing either input. Missing identifiers, duplicate rows,
+unmatched questionnaire IDs or unexpected response codes stop the analysis.
+
+Every nonmissing response must be an integer from 1 through 4. The item file
+already contains the original response codes; the source correction from code 6 to code 1 has already been applied.
+Do not repeat source cleaning or participant selection here.
+
+```{r input_checks}
+if (!"participant_id" %in% names(participants)) {
+  stopifnot("subject_id" %in% names(participants))
+  names(participants)[names(participants) == "subject_id"] <- "participant_id"
+}
+item_names <- paste0("aq_", 1:50)
+stopifnot(identical(names(item_data), c("participant_id", item_names)),
+          all(c("participant_id", "batch", "participation_type") %in% names(participants)))
+for (ids in list(item_data$participant_id, participants$participant_id)) {
+  stopifnot(!anyNA(ids), all(nzchar(ids)), !anyDuplicated(ids))
+}
+matched <- match(item_data$participant_id, participants$participant_id)
+stopifnot(!anyNA(matched), !anyNA(participants$batch[matched]))
+
+# Select the requested batch using participant metadata, not the ID prefix.
+keep <- as.character(participants$batch[matched]) == as.character(params$batch)
+item_data <- item_data[keep, , drop = FALSE]
+matched <- matched[keep]
+stopifnot(nrow(item_data) > 0)
+group <- participants$participation_type[matched]
+group_codes <- c("questionnaire_only", "laboratory_completed")
+group_labels <- c("Questionnaire only", "Laboratory completed")
+stopifnot(!anyNA(group), all(group %in% group_codes))
+for (name in item_names) {
+  values <- item_data[[name]]
+  stopifnot(is.numeric(values), all(is.na(values) | values %in% 1:4))
+}
+raw_items <- item_data[item_names]
+```
+
+# Score the original responses
+
+## Understand the response codes
+
+The input retains four response categories: 1 = definitely agree, 2 = slightly
+agree, 3 = slightly disagree, and 4 = definitely disagree. The published AQ uses
+binary scoring: an answer in the autistic-trait direction receives 1 point,
+whether endorsed slightly or definitely. The opposite direction receives 0.
+
+The key below follows Baron-Cohen et al. (2001), **including the scoring erratum**.
+For item 1, disagreement scores 1. Item membership and direction have been checked
+against `documentation/codebook_items.xlsx`, AQ sheet.
+
+## Align the direction in a working copy
+
+For the 24 agreement-keyed items listed below, calculate `5 - response`.
+This maps 1 to 4, 2 to 3, 3 to 2, and 4 to 1. All other items keep their
+original direction. Missing responses remain missing. This direction alignment
+is done in memory; the original item TSV is not overwritten.
+
+```{r align_item_direction}
+reverse_items <- c(2, 4, 5, 6, 7, 9, 12, 13, 16, 18, 19, 20, 21, 22, 23, 26,
+                   33, 35, 39, 41, 42, 43, 45, 46)
+reverse_columns <- paste0("aq_", reverse_items)
+aligned_items <- raw_items
+for (name in reverse_columns) {
+  aligned_items[[name]] <- 5 - raw_items[[name]]
+}
+stopifnot(identical(raw_items, item_data[item_names]))
+```
+
+## Convert the aligned items to 0 or 1
+
+After alignment, responses 1 and 2 score 0; responses 3 and 4 score 1.
+Using `>= 3` preserves missing values. This is equivalent to scoring original
+agreement responses as 1 for the 24 listed items and original disagreement
+responses as 1 for the other 26 items.
+
+```{r binary_scoring}
+binary_items <- as.data.frame(lapply(aligned_items, function(x) as.integer(x >= 3)))
+names(binary_items) <- item_names
+stopifnot(all(is.na(as.matrix(binary_items)) | as.matrix(binary_items) %in% 0:1))
+```
+
+## Sum the total and five subscales
+
+The total uses all 50 scored items (range 0-50). Each subscale uses its ten
+scored items (range 0-10). Higher scores indicate greater autistic-trait
+endorsement, including the subscales named Social Skill and Communication.
+
+A score requires all of its constituent items: 50 for the total, ten for each
+subscale. This explicit project completeness rule avoids assigning zero to an
+unanswered questionnaire. No missing responses are imputed or prorated. A
+complete subscale can be scored even if a different subscale has missing items.
+
+```{r score_definitions}
+subscale_items <- list(
+  aq_social = c(1, 11, 13, 15, 22, 36, 44, 45, 47, 48),
+  aq_att_switch = c(2, 4, 10, 16, 25, 32, 34, 37, 43, 46),
+  aq_detail = c(5, 6, 9, 12, 19, 23, 28, 29, 30, 49),
+  aq_communication = c(7, 17, 18, 26, 27, 31, 33, 35, 38, 39),
+  aq_imagination = c(3, 8, 14, 20, 21, 24, 40, 41, 42, 50)
+)
+stopifnot(all(lengths(subscale_items) == 10),
+          all(sort(unlist(subscale_items, use.names = FALSE)) == 1:50))
+score_items <- c(list(aq_sum = 1:50), subscale_items)
+score_columns <- lapply(score_items, function(x) paste0("aq_", x))
+score_labels <- c(aq_sum = "AQ total", aq_social = "Social Skill",
+                  aq_att_switch = "Attention Switching", aq_detail = "Attention to Detail",
+                  aq_communication = "Communication", aq_imagination = "Imagination")
+scores <- data.frame(participant_id = item_data$participant_id)
+for (name in names(score_items)) {
+  # na.rm = FALSE ensures an incomplete set is not silently scored as a low sum.
+  scores[[name]] <- rowSums(binary_items[score_columns[[name]]], na.rm = FALSE)
+}
+answered_total <- rowSums(!is.na(raw_items))
+
+# Export a transparent item-by-item key for Excel, using the same direction list.
+scoring_key <- data.frame(
+  Item = item_names,
+  Subscale = vapply(1:50, function(i) {
+    unname(score_labels[names(subscale_items)[vapply(subscale_items, function(x) i %in% x, logical(1))]])
+  }, character(1)),
+  Reverse_before_binary = ifelse(1:50 %in% reverse_items, "Yes: 5 - response", "No"),
+  Original_1_score = ifelse(1:50 %in% reverse_items, 1L, 0L),
+  Original_2_score = ifelse(1:50 %in% reverse_items, 1L, 0L),
+  Original_3_score = ifelse(1:50 %in% reverse_items, 0L, 1L),
+  Original_4_score = ifelse(1:50 %in% reverse_items, 0L, 1L)
+)
+write_tsv(scoring_key, file.path(table_dir, "aq_item_scoring_key.tsv"))
+```
+
+# Describe the two samples
+
+The metadata counts include people with no questionnaire row. The analysis
+counts include questionnaire rows only. This distinction keeps the three
+laboratory completers who never filled in the questionnaire visible, without
+inventing their responses. A row with 50 missing answers is also distinguished
+from a person with no row at all.
+
+```{r sample_flow}
+sample_flow <- do.call(rbind, lapply(seq_along(group_codes), function(i) {
+  code <- group_codes[i]
+  in_group <- group == code
+  metadata_n <- sum(as.character(participants$batch) == as.character(params$batch) &
+                    participants$participation_type == code, na.rm = TRUE)
+  data.frame(Sample = group_labels[i], Participants_in_metadata = metadata_n,
+             Questionnaire_rows = sum(in_group),
+             No_questionnaire_row = metadata_n - sum(in_group),
+             All_items_missing = sum(answered_total[in_group] == 0),
+             Partial_questionnaire = sum(answered_total[in_group] > 0 & answered_total[in_group] < 50),
+             Complete_questionnaire = sum(answered_total[in_group] == 50))
+}))
+show_table(sample_flow)
+write_tsv(sample_flow, file.path(table_dir, "aq_sample_counts.tsv"))
+```
+
+# Calculate descriptive statistics and reliability
+
+## Distribution statistics
+
+SD uses the sample denominator, `n - 1`. Range is the observed maximum minus
+minimum. Skewness is the adjusted Fisher-Pearson coefficient; kurtosis is the
+bias-adjusted **excess** kurtosis (a normal distribution has excess kurtosis 0).
+These correspond to type 2 skewness and kurtosis. They require at least 3 and 4
+observations respectively and are undefined when the score has zero variance.
+Missing scores are omitted separately for each row of the table.
+
+```{r descriptive_function}
+describe_score <- function(x) {
+  x <- x[!is.na(x)]
+  n <- length(x)
+  if (n == 0) {
+    return(c(N = 0, Mean = NA, Median = NA, SD = NA, Min = NA, Max = NA,
+             Range = NA, Skewness = NA, Kurtosis = NA))
+  }
+  average <- mean(x)
+  deviation <- if (n > 1) sd(x) else NA_real_
+  skewness <- kurtosis <- NA_real_
+  if (n >= 3 && is.finite(deviation) && deviation > 0) {
+    z <- (x - average) / deviation
+    skewness <- n / ((n - 1) * (n - 2)) * sum(z^3)
+    if (n >= 4) {
+      kurtosis <- n * (n + 1) / ((n - 1) * (n - 2) * (n - 3)) * sum(z^4) -
+                  3 * (n - 1)^2 / ((n - 2) * (n - 3))
+    }
+  }
+  c(N = n, Mean = average, Median = median(x), SD = deviation,
+    Min = min(x), Max = max(x), Range = max(x) - min(x),
+    Skewness = skewness, Kurtosis = kurtosis)
+}
+```
+
+## Cronbach's alpha
+
+Alpha uses the binary-scored item responses for the total, each subscale and group. It is
+raw covariance-based alpha, without standardising the items. Only participants
+with all responses for the relevant score are included. Therefore N_alpha matches
+N under the complete-score rule. No responses are imputed. There is no automatic key reversal during alpha
+estimation: the published key has already been applied to binary_items.
+
+The formula is `k / (k - 1) * (1 - sum(item variances) / variance(item sum))`.
+Alpha is undefined for fewer than two participants or zero total-score variance.
+Negative alpha is retained. Alpha alone does not establish validity or a single
+underlying factor.
+
+```{r alpha_function}
+cronbach_alpha <- function(values) {
+  values <- as.data.frame(values)
+  values <- values[complete.cases(values), , drop = FALSE]
+  n <- nrow(values)
+  k <- ncol(values)
+  if (k < 2 || n < 2) return(c(N_alpha = n, Alpha = NA_real_))
+  sum_variance <- var(rowSums(values))
+  if (!is.finite(sum_variance) || sum_variance <= 0) {
+    return(c(N_alpha = n, Alpha = NA_real_))
+  }
+  item_variances <- vapply(values, var, numeric(1))
+  alpha <- k / (k - 1) * (1 - sum(item_variances) / sum_variance)
+  c(N_alpha = n, Alpha = alpha)
+}
+```
+
+# Table 4 - Distribution and internal consistency of autistic traits
+
+The total ranges from 0-50 and each subscale from 0-10. Statistics are rounded only for
+display. The TSV retains full precision. Missing counts refer to people with a
+questionnaire row but no valid score. The sample-coverage table also
+shows participants who have no questionnaire row at all.
+
+```{r table_4, results='asis'}
+table_rows <- list()
+for (i in seq_along(group_codes)) {
+  in_group <- group == group_codes[i]
+  for (name in names(score_labels)) {
+    statistics <- describe_score(scores[[name]][in_group])
+    reliability <- cronbach_alpha(binary_items[in_group, score_columns[[name]], drop = FALSE])
+    row <- data.frame(Sample = group_labels[i], Variable = unname(score_labels[name]),
+                      Score_column = name, as.list(statistics), as.list(reliability),
+                      check.names = FALSE)
+    row$Missing <- sum(in_group) - row$N
+    table_rows[[length(table_rows) + 1]] <- row
+  }
+}
+table_4 <- do.call(rbind, table_rows)
+display_columns <- c("Variable", "Mean", "Median", "SD", "Min", "Max", "Range",
+                     "Skewness", "Kurtosis", "Alpha", "N", "N_alpha", "Missing")
+for (sample in group_labels) {
+  cat("\n\n## ", sample, "\n\n", sep = "")
+  show_table(table_4[table_4$Sample == sample, display_columns], digits = 2)
+}
+write_tsv(table_4, file.path(table_dir, "aq_table4.tsv"))
+# Refresh the established table filenames as well, so old cohort summaries do not remain.
+write_tsv(table_4[c("Sample", "Variable", "Score_column", "N", "Mean", "Median", "SD",
+                    "Min", "Max", "Range", "Skewness", "Kurtosis", "Missing")],
+          file.path(table_dir, "aq_descriptive_statistics.tsv"))
+write_tsv(table_4[c("Sample", "Variable", "Score_column", "N_alpha", "Alpha")],
+          file.path(table_dir, "aq_internal_consistency.tsv"))
+item_missingness <- do.call(rbind, lapply(seq_along(group_codes), function(i) {
+  values <- raw_items[group == group_codes[i], , drop = FALSE]
+  data.frame(Sample = group_labels[i], Item = item_names,
+             Available = colSums(!is.na(values)), Missing = colSums(is.na(values)))
+}))
+write_tsv(item_missingness, file.path(table_dir, "aq_item_missingness.tsv"))
+```
+
+## Export Table 4 to Excel
+
+The workbook has one sheet per group and a Scoring key sheet showing all 50
+items, their direction flags and the final point for each original response code. Numeric values are preserved, so cells
+can be copied directly into Word. Close the workbook before rerunning this chunk.
+Excel export errors are reported without discarding the other analysis outputs.
+
+```{r excel_export}
+excel_tables <- setNames(lapply(group_labels, function(sample) {
+  table_4[table_4$Sample == sample, display_columns, drop = FALSE]
+}), group_labels)
+excel_tables[["Scoring key"]] <- scoring_key
+if (requireNamespace("writexl", quietly = TRUE)) {
+  tryCatch(
+    writexl::write_xlsx(excel_tables, file.path(table_dir, "aq_table4.xlsx")),
+    error = function(e) warning("Excel was not updated: ", conditionMessage(e))
+  )
+} else {
+  message("Excel was not updated. Install writexl and rerun. TSV and HTML outputs are available.")
+}
+```
+
+# Inspect score distributions
+
+Use histograms, Q-Q plots, skewness and excess kurtosis together when assessing
+approximate normality. Bounded questionnaire scores need not be exactly normal.
+
+```{r distribution_plots, fig.width=18, fig.height=7}
+plot_names <- names(score_items)
+draw_distributions <- function(qq = FALSE) {
+  old_parameters <- par(mfrow = c(2, 6), mar = c(4, 4, 3, 1), cex.main = 0.8)
+  on.exit(par(old_parameters))
+  for (i in seq_along(group_codes)) {
+    for (name in plot_names) {
+      x <- scores[[name]][group == group_codes[i]]
+      x <- x[!is.na(x)]
+      plot_title <- paste(group_labels[i], score_labels[name], sep = "\n")
+      if (length(x) < 2) {
+        plot.new(); title(main = plot_title); text(0.5, 0.5, "Insufficient data")
+      } else if (qq) {
+        qqnorm(x, main = plot_title, pch = 16, cex = 0.6); qqline(x, col = "steelblue4")
+      } else {
+        hist(x, breaks = seq(-0.5, lengths(score_items)[[name]] + 0.5, 1),
+             xlim = c(-0.5, lengths(score_items)[[name]] + 0.5), main = plot_title,
+             xlab = paste0("Sum score (0-", lengths(score_items)[[name]], ")"), col = "lightsteelblue", border = "white")
+      }
+    }
+  }
+}
+png(file.path(figure_dir, "aq_score_distributions.png"), width = 2700, height = 1000, res = 150)
+draw_distributions(); dev.off()
+png(file.path(figure_dir, "aq_qqplots.png"), width = 2700, height = 1000, res = 150)
+draw_distributions(qq = TRUE); dev.off()
+if (isTRUE(getOption("knitr.in.progress"))) {
+  draw_distributions()
+  draw_distributions(qq = TRUE)
+}
+```
+
+# Save the scores and their definitions
+
+The derivative TSV contains participant_id and six sum scores. JSON contains
+only score labels, coding and the missing-value label. Scoring details belong in
+this script and the derivatives codebook. Participant metadata are not duplicated.
+
+```{r export_scores}
+for (name in names(score_labels)) {
+  stopifnot(all(is.na(scores[[name]]) | (scores[[name]] >= 0 &
+                scores[[name]] <= length(score_items[[name]]))))
+}
+write_tsv(scores, file.path(score_dir, "aq_scores.tsv"))
+entries <- c('  "participant_id": {"Description": "Participant identifier"}')
+for (name in names(score_labels)) {
+  entries <- c(entries, paste0('  "', name, '": {"Description": "', score_labels[[name]],
+     ' (sum, 0-', length(score_items[[name]]), ')", "Levels": {"n/a": "Missing"}}'))
+}
+writeLines(c("{", paste(entries, collapse = ",\n"), "}"),
+           file.path(score_dir, "aq_scores.json"), useBytes = TRUE)
+definitions <- data.frame(
+  Variable = names(score_labels), Label = unname(score_labels),
+  Items = vapply(score_columns, paste, collapse = ", ", FUN.VALUE = character(1)),
+  Reverse_items = vapply(score_items, function(x) paste(intersect(x, reverse_items), collapse = ", "), character(1)),
+  Calculation = "Sum of binary items after published direction alignment",
+  Range = paste0("0-", lengths(score_items)),
+  Missing_rule = paste0("All ", lengths(score_items), " constituent items required; otherwise n/a"),
+  Alpha_basis = "Complete binary-scored constituent items; raw covariance-based alpha",
+  File = "derivates/Questionnaire scores/aq_scores.tsv", stringsAsFactors = FALSE)
+show_table(definitions[c("Label", "Items", "Calculation", "Range", "Missing_rule")])
+write_tsv(definitions, file.path(table_dir, "aq_scoring_definitions.tsv"))
+input_paths <- file.path(root, c("participants.tsv", "phenotype/aq_items.tsv"))
+writeLines(c(paste("Batch:", params$batch), paste("Run time:", Sys.time()),
+             paste("Input MD5:", names(tools::md5sum(input_paths)), tools::md5sum(input_paths))),
+           file.path(table_dir, "aq_run_info.txt"))
+capture.output(sessionInfo(), file = file.path(table_dir, "aq_session_info.txt"))
+```
+
+# Interpretation and traceability
+
+Use the current Table 4 and figures to write the results. The earlier manuscript
+used a combined sample and recruitment cohorts, and type-3 skewness and kurtosis.
+This report follows the current WHOQOL and SCS convention: two mutually exclusive
+participation groups and type-2 adjusted skewness and excess kurtosis. Differences
+from the older table should not be interpreted as changes to the item responses.
+
+The script starts after the documented participant-selection and source-coding
+corrections. It does not reopen the source exports, select repeated records again,
+or change participant identifiers. Detailed cleaning history remains in
+`documentation/cleaning_notes.docx`. Some historical paths and scored-item
+descriptions in those notes refer to earlier versions. The current shared item
+file contains original 1-4 responses; binary scoring happens here.
+
+The existing `high_aq` field in participants.tsv remains participant metadata.
+This script neither changes it nor uses it to define the analysis groups.
+
+# References
+
+- Baron-Cohen et al. (2001), original AQ and five-domain item membership:
+  https://docs.autismresearchcentre.com/papers/2001_BCetal_AQ.pdf
+- Published scoring correction (especially item 1):
+  https://s3.eu-west-1.amazonaws.com/docs.autismresearchcentre.com/papers/2001_BCetal_AQ_%20Errata.pdf
+- Project `documentation/codebook_items.xlsx`, AQ sheet, for original coding,
+  direction flags and item membership. `codebook_derivates.xlsx`, AQ sheet,
+  records the six derivative score definitions.
+
+```{r standalone_html_summary, include=FALSE}
+# A small HTML result page is also written when using the base-R runner.
+# It contains the same results, not a separate scoring implementation.
+html_escape <- function(x) {
+  x <- gsub("&", "&amp;", as.character(x), fixed = TRUE)
+  x <- gsub("<", "&lt;", x, fixed = TRUE)
+  gsub(">", "&gt;", x, fixed = TRUE)
+}
+html_table <- function(x) {
+  x[] <- lapply(x, function(v) if (is.numeric(v)) ifelse(is.na(v), "n/a", format(round(v, 2), trim = TRUE)) else v)
+  header <- paste0("<tr>", paste0("<th>", html_escape(names(x)), "</th>", collapse = ""), "</tr>")
+  body <- vapply(seq_len(nrow(x)), function(i) paste0("<tr>", paste0("<td>", html_escape(unlist(x[i, ])), "</td>", collapse = ""), "</tr>"), character(1))
+  paste0("<div class='table'><table>", header, paste(body, collapse = ""), "</table></div>")
+}
+html <- c("<!doctype html><html lang='en'><meta charset='utf-8'><title>Autism-Spectrum Quotient results</title>",
+          "<style>body{font:16px system-ui;max-width:1300px;margin:40px auto;padding:0 20px;color:#19252d}table{border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #ccc;text-align:right}td:first-child,th:first-child{text-align:left}.table{overflow-x:auto}img{max-width:100%}</style>",
+          "<h1>Autism-Spectrum Quotient results</h1>", paste0("<p>Unmasking the Mind  -  batch ", params$batch, "</p>"),
+          "<p>Total: 0-50. Five subscales: 0-10. All scores use binary-scored items and the published direction key.</p>",
+          "<h2>Sample coverage</h2>", html_table(sample_flow),
+          "<h2>Table 4 - Distribution and internal consistency</h2><p>All constituent items are required for each score. Kurtosis is bias-adjusted excess kurtosis. Alpha uses complete binary-scored item responses.</p>")
+for (sample in group_labels) {
+  html <- c(html, paste0("<h3>", sample, "</h3>"), html_table(table_4[table_4$Sample == sample, display_columns]))
+}
+html <- c(html, "<h2>Scoring definitions</h2>", html_table(definitions[c("Label", "Items", "Calculation", "Missing_rule")]),
+          "<h2>Distribution checks</h2><p>Inspect these plots before making a normality claim.</p>",
+          "<img src='../../figures/AQ/aq_score_distributions.png' alt='Score histograms'>",
+          "<img src='../../figures/AQ/aq_qqplots.png' alt='Normal quantile plots'>", "</html>")
+writeLines(html, file.path(table_dir, "aq_results.html"), useBytes = TRUE)
+```

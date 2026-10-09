@@ -1,0 +1,526 @@
+---
+title: "WHOQOL-BREF scoring and descriptive statistics"
+subtitle: "Unmasking the Mind - pilot batch 2025"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+    number_sections: true
+    code_folding: show
+params:
+  project_root: ".."
+  batch: "2025"
+---
+
+# What this report does
+
+This report starts from the **original-direction, corrected 1-5 item responses**
+in `phenotype/who_qol_items.tsv`. It calculates four WHOQOL-BREF domain scores,
+reports the two global questions separately, and describes two mutually exclusive groups:
+
+- **Questionnaire only:** `participation_type = questionnaire_only`, including
+  original laboratory recruits who never completed a laboratory session.
+- **Laboratory completed:** `participation_type = laboratory_completed`.
+
+There is no overlapping full-sample row. All group information comes from
+`participants.tsv`, joined by identifier rather than by row position.
+
+For each score and group, Table 2 reports mean, median, sample standard deviation,
+minimum, maximum, observed range, skewness, excess kurtosis, and Cronbach's alpha.
+Separate columns show how many observations contribute to the descriptive
+statistics and to alpha. No assumption that results are normal or that reliability
+is acceptable is built into this report.
+
+## How to run this file
+
+Keep the `code`, `phenotype`, `documentation`, and `derivates` folders together.
+Open this file in RStudio and click **Knit**, or run:
+
+```r
+rmarkdown::render(
+  "code/WHOQOL_BREF_scoring_and_descriptives.Rmd",
+  params = list(project_root = normalizePath("."), batch = "2025")
+)
+```
+
+The example assumes the working directory is the GitHub data folder.
+Knitting requires the R packages `rmarkdown` and `knitr`, plus Pandoc (included
+with RStudio). The calculations themselves use base R. They can also be run
+without knitting: `Rscript code/run_WHOQOL_descriptives.R .`.
+
+The original files are read-only inputs. Outputs go to:
+
+- `derivates/Questionnaire scores/who_qol_scores.tsv` and `.json`;
+- `results/tables/WHOQOL/` for tables, scoring definitions and a readable HTML summary;
+- `results/figures/WHOQOL/` for histograms and normal Q-Q plots.
+
+# Set up paths and read the inputs
+
+```{r setup, include=FALSE}
+# project_root is the GitHub data directory, not the directory containing this Rmd.
+root <- normalizePath(params$project_root, mustWork = TRUE)
+score_dir <- file.path(root, "derivates", "Questionnaire scores")
+table_dir <- file.path(root, "results", "tables", "WHOQOL")
+figure_dir <- file.path(root, "results", "figures", "WHOQOL")
+for (path in c(score_dir, table_dir, figure_dir)) {
+  dir.create(path, recursive = TRUE, showWarnings = FALSE)
+}
+
+# Read n/a as missing, not as a response category. quote="" preserves literal
+# quotation marks in participant free-text fields; these are not analysed here.
+read_tsv <- function(path) {
+  read.delim(path, na.strings = "n/a", quote = "", comment.char = "",
+             check.names = FALSE, stringsAsFactors = FALSE, fileEncoding = "UTF-8")
+}
+write_tsv <- function(x, path) {
+  write.table(x, path, sep = "\t", quote = FALSE, row.names = FALSE,
+              na = "n/a", fileEncoding = "UTF-8")
+}
+show_table <- function(x, digits = 2) {
+  if (isTRUE(getOption("knitr.in.progress"))) {
+    print(knitr::kable(x, digits = digits, row.names = FALSE))
+  } else {
+    print(x, row.names = FALSE, digits = max(3, digits))
+  }
+}
+item_data <- read_tsv(file.path(root, "phenotype", "who_qol_items.tsv"))
+participants <- read_tsv(file.path(root, "participants.tsv"))
+```
+
+## Check identifiers, values and group membership
+
+The participant table currently calls its identifier `subject_id`; the item file
+calls it `participant_id`. The **values** are the same. We standardise the name
+in memory, without changing either input. Missing identifiers, duplicate rows,
+unmatched questionnaire IDs or unexpected response codes stop the analysis.
+
+The earlier Qualtrics coding errors in items 2 and 26 were already corrected
+during item-file preparation. **Do not apply those corrections again here.**
+Every nonmissing response must now be an integer from 1 through 5.
+
+```{r input_checks}
+if (!"participant_id" %in% names(participants)) {
+  stopifnot("subject_id" %in% names(participants))
+  names(participants)[names(participants) == "subject_id"] <- "participant_id"
+}
+item_names <- sprintf("whoqol_bref_%02d", 1:26)
+stopifnot(identical(names(item_data), c("participant_id", item_names)),
+          all(c("participant_id", "batch", "participation_type") %in% names(participants)))
+for (ids in list(item_data$participant_id, participants$participant_id)) {
+  stopifnot(!anyNA(ids), all(nzchar(ids)), !anyDuplicated(ids))
+}
+matched <- match(item_data$participant_id, participants$participant_id)
+stopifnot(!anyNA(matched), !anyNA(participants$batch[matched]))
+
+# Select the requested batch using participant metadata, not the ID prefix.
+keep <- as.character(participants$batch[matched]) == as.character(params$batch)
+item_data <- item_data[keep, , drop = FALSE]
+matched <- matched[keep]
+stopifnot(nrow(item_data) > 0)
+group <- participants$participation_type[matched]
+group_codes <- c("questionnaire_only", "laboratory_completed")
+group_labels <- c("Questionnaire only", "Laboratory completed")
+stopifnot(!anyNA(group), all(group %in% group_codes))
+for (name in item_names) {
+  values <- item_data[[name]]
+  stopifnot(is.numeric(values), all(is.na(values) | values %in% 1:5))
+}
+raw_items <- item_data[item_names]
+```
+
+# Scoring definitions
+
+## Reverse three items in a working copy
+
+High original responses to pain, need for medical treatment, and negative
+feelings indicate worse quality of life. Reverse standard items **3, 4 and 26**
+using `6 - response`, so high values indicate better quality of life throughout.
+This maps 1→5, 2→4, 3→3, 4→2 and 5→1. Missing values remain missing.
+
+```{r reverse_items}
+scored_items <- raw_items
+reverse_names <- sprintf("whoqol_bref_%02d", c(3, 4, 26))
+for (name in reverse_names) {
+  scored_items[[name]] <- 6 - raw_items[[name]]
+}
+# The input file and raw_items have not been modified.
+stopifnot(identical(raw_items, item_data[item_names]))
+```
+
+## Calculate the four domain scores on a 0-100 scale
+
+The domain membership and minimum response counts below follow the WHO scoring
+syntax. At least 21 of all 26 items must be answered (no more than 20% missing).
+Within an eligible questionnaire, a domain also needs its specified minimum
+number of responses. The mean uses only the available items in that domain;
+we do not fill missing cells in the item matrix. Participants who cannot receive
+a score remain in the output with `n/a`.
+
+The WHO mean-times-four score has range 4-20. Its conversion to 0-100 is
+`(4 * mean - 4) / 16 * 100`, equivalently **`(mean - 1) * 25`**.
+
+```{r domain_definitions}
+domain_items <- list(
+  whoqol_physical = c(3, 4, 10, 15, 16, 17, 18),
+  whoqol_psychological = c(5, 6, 7, 11, 19, 26),
+  whoqol_social = c(20, 21, 22),
+  whoqol_environment = c(8, 9, 12, 13, 14, 23, 24, 25)
+)
+minimum_answered <- c(whoqol_physical = 6, whoqol_psychological = 5,
+                      whoqol_social = 2, whoqol_environment = 6)
+domain_labels <- c(whoqol_physical = "Physical health",
+                   whoqol_psychological = "Psychological wellbeing",
+                   whoqol_social = "Social relationships",
+                   whoqol_environment = "Environment")
+domain_columns <- lapply(domain_items, function(x) sprintf("whoqol_bref_%02d", x))
+domain_definition_table <- data.frame(
+  Domain = unname(domain_labels),
+  Items = vapply(domain_items, paste, collapse = ", ", FUN.VALUE = character(1)),
+  Minimum_answered = unname(minimum_answered),
+  stringsAsFactors = FALSE
+)
+show_table(domain_definition_table)
+```
+
+```{r domain_scores}
+answered_total <- rowSums(!is.na(raw_items))
+eligible <- answered_total >= 21
+scores <- data.frame(participant_id = item_data$participant_id)
+for (name in names(domain_items)) {
+  values <- scored_items[domain_columns[[name]]]
+  answered <- rowSums(!is.na(values))
+  domain_mean <- rowMeans(values, na.rm = TRUE)
+  enough_information <- eligible & answered >= minimum_answered[[name]]
+  domain_mean[!enough_information] <- NA_real_
+  scores[[name]] <- (domain_mean - 1) * 25
+}
+
+# The global questions are individual responses, not multi-item domain scores.
+# Keep their original 1-5 scale and any observed response, even when other items
+# are missing. No reverse scoring is appropriate for these two questions.
+scores$whoqol_global_qol <- raw_items$whoqol_bref_01
+scores$whoqol_global_health <- raw_items$whoqol_bref_02
+```
+
+## Keep the two global items separate
+
+Items 1 and 2 measure overall quality of life and satisfaction with health.
+They are reported individually on their original 1-5 scales. No total score is
+calculated. The four domains and the two global items give six rows per sample.
+
+```{r score_labels}
+score_labels <- c(domain_labels,
+                 whoqol_global_qol = "Overall quality of life (item 1)",
+                 whoqol_global_health = "Satisfaction with health (item 2)")
+scores <- scores[c("participant_id", names(score_labels))]
+```
+
+# Describe the two samples
+
+The metadata counts include people with no questionnaire row. The analysis
+counts include questionnaire rows only. This distinction keeps the three
+laboratory completers who never filled in the questionnaire visible, without
+inventing their responses. A row with 26 missing answers is also distinguished
+from a person with no row at all.
+
+```{r sample_flow}
+sample_flow <- do.call(rbind, lapply(seq_along(group_codes), function(i) {
+  code <- group_codes[i]
+  in_group <- group == code
+  metadata_n <- sum(as.character(participants$batch) == as.character(params$batch) &
+                    participants$participation_type == code, na.rm = TRUE)
+  data.frame(Sample = group_labels[i], Participants_in_metadata = metadata_n,
+             Questionnaire_rows = sum(in_group),
+             No_questionnaire_row = metadata_n - sum(in_group),
+             All_items_missing = sum(answered_total[in_group] == 0),
+             Partial_questionnaire = sum(answered_total[in_group] > 0 & answered_total[in_group] < 26),
+             Complete_questionnaire = sum(answered_total[in_group] == 26))
+}))
+show_table(sample_flow)
+write_tsv(sample_flow, file.path(table_dir, "whoqol_sample_counts.tsv"))
+```
+
+# Calculate descriptive statistics and reliability
+
+## Distribution statistics
+
+SD uses the sample denominator, `n - 1`. Range is the observed maximum minus
+minimum. Skewness is the adjusted Fisher-Pearson coefficient; kurtosis is the
+bias-adjusted **excess** kurtosis (a normal distribution has excess kurtosis 0).
+These correspond to type 2 skewness and kurtosis. They require at least 3 and 4
+observations respectively and are undefined when the score has zero variance.
+Missing scores are omitted separately for each row of the table.
+
+```{r descriptive_function}
+describe_score <- function(x) {
+  x <- x[!is.na(x)]
+  n <- length(x)
+  if (n == 0) {
+    return(c(N = 0, Mean = NA, Median = NA, SD = NA, Min = NA, Max = NA,
+             Range = NA, Skewness = NA, Kurtosis = NA))
+  }
+  average <- mean(x)
+  deviation <- if (n > 1) sd(x) else NA_real_
+  skewness <- kurtosis <- NA_real_
+  if (n >= 3 && is.finite(deviation) && deviation > 0) {
+    z <- (x - average) / deviation
+    skewness <- n / ((n - 1) * (n - 2)) * sum(z^3)
+    if (n >= 4) {
+      kurtosis <- n * (n + 1) / ((n - 1) * (n - 2) * (n - 3)) * sum(z^4) -
+                  3 * (n - 1)^2 / ((n - 2) * (n - 3))
+    }
+  }
+  c(N = n, Mean = average, Median = median(x), SD = deviation,
+    Min = min(x), Max = max(x), Range = max(x) - min(x),
+    Skewness = skewness, Kurtosis = kurtosis)
+}
+```
+
+## Cronbach's alpha
+
+For each domain, alpha uses its direction-aligned item responses, **before**
+transforming the domain to 0-100. It is raw, covariance-based alpha, not alpha
+calculated after standardising individual items. We use complete cases within
+each domain and exclude questionnaires failing the overall completeness rule.
+Thus the number for alpha can differ from the number with a valid domain score.
+
+The formula is `k / (k - 1) * (1 - sum(item variances) / variance(item sum))`.
+No missing responses are filled in for reliability. Single global questions
+cannot have Cronbach's alpha; their table entries are `n/a`. Alpha does not by
+itself establish validity or unidimensionality. A negative alpha is retained
+as a result rather than forced to zero.
+
+```{r alpha_function}
+cronbach_alpha <- function(values) {
+  values <- as.data.frame(values)
+  values <- values[complete.cases(values), , drop = FALSE]
+  n <- nrow(values)
+  k <- ncol(values)
+  if (k < 2 || n < 2) return(c(N_alpha = n, Alpha = NA_real_))
+  sum_variance <- var(rowSums(values))
+  if (!is.finite(sum_variance) || sum_variance <= 0) {
+    return(c(N_alpha = n, Alpha = NA_real_))
+  }
+  item_variances <- vapply(values, var, numeric(1))
+  alpha <- k / (k - 1) * (1 - sum(item_variances) / sum_variance)
+  c(N_alpha = n, Alpha = alpha)
+}
+```
+
+## Table 2 - Distribution and internal consistency of quality of life
+
+Domain scores range from 0 to 100. The two global
+items remain on their original 1-5 scales. Tables are shown separately for each
+sample. Values are rounded only for display; saved TSV statistics retain full
+precision. `N` counts available scores; `N_alpha` counts complete reliability
+observations. The `Alpha` column corresponds to α in the manuscript table.
+
+```{r table_2, results='asis'}
+table_rows <- list()
+for (i in seq_along(group_codes)) {
+  in_group <- group == group_codes[i]
+  for (name in names(score_labels)) {
+    statistics <- describe_score(scores[[name]][in_group])
+    reliability <- c(N_alpha = NA_real_, Alpha = NA_real_)
+    if (name %in% names(domain_items)) {
+      reliability <- cronbach_alpha(scored_items[in_group & eligible,
+                                                 domain_columns[[name]], drop = FALSE])
+    }
+    row <- data.frame(Sample = group_labels[i], Variable = unname(score_labels[name]),
+                      Score_column = name, as.list(statistics), as.list(reliability),
+                      check.names = FALSE)
+    row$Missing <- sum(in_group) - row$N
+    table_rows[[length(table_rows) + 1]] <- row
+  }
+}
+table_2 <- do.call(rbind, table_rows)
+display_columns <- c("Variable", "N", "Mean", "Median", "SD", "Min", "Max",
+                     "Range", "Skewness", "Kurtosis", "N_alpha", "Alpha")
+for (sample in group_labels) {
+  cat("\n\n### ", sample, "\n\n", sep = "")
+  show_table(table_2[table_2$Sample == sample, display_columns], digits = 2)
+}
+write_tsv(table_2, file.path(table_dir, "whoqol_table2.tsv"))
+```
+
+# Inspect distributions rather than assuming normality
+
+Histograms and normal Q-Q plots describe the four domain distributions.
+Approximate normality is a judgement based on these plots and the distribution
+statistics, not an automatic conclusion. The bounded 0-100 scale and sample
+size should be considered. Individual 1-5 global items are ordinal and are
+not expected to have smooth normal distributions.
+
+```{r distribution_plots, fig.width=12, fig.height=7}
+plot_names <- names(domain_items)
+draw_distributions <- function(qq = FALSE) {
+  old_parameters <- par(mfrow = c(2, 4), mar = c(4, 4, 3, 1), cex.main = 0.8)
+  on.exit(par(old_parameters))
+  for (i in seq_along(group_codes)) {
+    for (name in plot_names) {
+      x <- scores[[name]][group == group_codes[i]]
+      x <- x[!is.na(x)]
+      plot_title <- paste(group_labels[i], score_labels[name], sep = "\n")
+      if (length(x) < 2) {
+        plot.new(); title(main = plot_title); text(0.5, 0.5, "Insufficient data")
+      } else if (qq) {
+        qqnorm(x, main = plot_title, pch = 16, cex = 0.6); qqline(x, col = "steelblue4")
+      } else {
+        hist(x, breaks = seq(0, 100, 10), xlim = c(0, 100), main = plot_title,
+             xlab = "Score (0-100)", col = "lightsteelblue", border = "white")
+      }
+    }
+  }
+}
+png(file.path(figure_dir, "whoqol_distributions.png"), width = 1800, height = 1000, res = 150)
+draw_distributions(); dev.off()
+png(file.path(figure_dir, "whoqol_qqplots.png"), width = 1800, height = 1000, res = 150)
+draw_distributions(qq = TRUE); dev.off()
+if (isTRUE(getOption("knitr.in.progress"))) {
+  draw_distributions()
+  draw_distributions(qq = TRUE)
+}
+```
+
+# Save participant scores and a compact dictionary
+
+The score TSV contains only the identifier and the six score variables.
+The JSON contains only labels and coding. Processing explanations belong here
+and in the derivative codebook, not in the JSON. Participant metadata and raw
+items are not duplicated or overwritten.
+
+```{r export_scores}
+for (name in names(score_labels)) {
+  limits <- if (name %in% c("whoqol_global_qol", "whoqol_global_health")) c(1, 5) else c(0, 100)
+  stopifnot(all(is.na(scores[[name]]) | (scores[[name]] >= limits[1] & scores[[name]] <= limits[2])))
+}
+write_tsv(scores, file.path(score_dir, "who_qol_scores.tsv"))
+# Strings below are fixed labels; no external JSON package is needed.
+entries <- c('  "participant_id": {"Description": "Participant identifier"}')
+for (name in names(score_labels)) {
+  bounds <- if (name %in% c("whoqol_global_qol", "whoqol_global_health")) "1-5" else "0-100"
+  # The two single-item outputs retain their original response labels.
+  levels <- '"n/a": "Missing"'
+  if (name == "whoqol_global_qol") {
+    levels <- '"1": "Very poor", "2": "Poor", "3": "Neither poor nor good", "4": "Good", "5": "Very good", "n/a": "Missing"'
+  } else if (name == "whoqol_global_health") {
+    levels <- '"1": "Very dissatisfied", "2": "Dissatisfied", "3": "Neither satisfied nor dissatisfied", "4": "Satisfied", "5": "Very satisfied", "n/a": "Missing"'
+  }
+  entry <- paste0('  "', name, '": {"Description": "', score_labels[[name]],
+                  ' (', bounds, ')", "Levels": {', levels, '}}')
+  entries <- c(entries, entry)
+}
+writeLines(c("{", paste(entries, collapse = ",\n"), "}"),
+           file.path(score_dir, "who_qol_scores.json"), useBytes = TRUE)
+
+definitions <- data.frame(
+  Variable = names(score_labels), Label = unname(score_labels),
+  Items = c(vapply(domain_items, paste, collapse = ", ", FUN.VALUE = character(1)), "1", "2"),
+  Calculation = c(rep("(mean of direction-aligned domain items - 1) * 25", 4),
+                  "Original item 1 response, unchanged", "Original item 2 response, unchanged"),
+  Range = c(rep("0-100", 4), "1-5", "1-5"),
+  Missing_rule = c(paste0("At least 21/26 overall and ", minimum_answered, "/", lengths(domain_items), " domain items"),
+                   "Observed response; otherwise n/a", "Observed response; otherwise n/a"),
+  Alpha_basis = c(rep("Complete direction-aligned domain items; eligible questionnaires only", 4),
+                  "Not defined for a single item", "Not defined for a single item"),
+  File = "derivates/Questionnaire scores/who_qol_scores.tsv",
+  stringsAsFactors = FALSE
+)
+write_tsv(definitions, file.path(table_dir, "whoqol_scoring_definitions.tsv"))
+writeLines(c(paste("Batch:", params$batch),
+             paste("Run time:", Sys.time()),
+             paste("Input MD5:", names(tools::md5sum(file.path(root, c("participants.tsv", "phenotype/who_qol_items.tsv")))),
+                   tools::md5sum(file.path(root, c("participants.tsv", "phenotype/who_qol_items.tsv"))))),
+           file.path(table_dir, "whoqol_run_info.txt"))
+capture.output(sessionInfo(), file = file.path(table_dir, "whoqol_session_info.txt"))
+```
+
+# Read the current results
+
+Use the calculated Table 2 values to revise the manuscript. The earlier prose
+about questionable total reliability, poor social reliability and approximate
+normality was based on earlier processing and must not be carried forward
+without checking the current results. No total score or total-scale alpha is calculated.
+
+# References and scoring decisions
+
+- WHOQOL Group (1998), *Development of the World Health Organization WHOQOL-BREF
+  quality of life assessment*. https://doi.org/10.1017/S0033291798006667
+- WHO, *WHOQOL-BREF introduction, administration, scoring and generic version*,
+  Table 3 scoring syntax: https://iris.who.int/handle/10665/63529 . Domain minimum
+  response counts follow that explicit syntax (6, 5, 2, 6). Global items are
+  reported individually. The overall threshold is at least 21 of 26 responses.
+- Project item codebook and researcher-confirmed item corrections. This report
+  starts after those corrections and does not reapply them.
+
+```{r standalone_html_summary, include=FALSE}
+# A small HTML result page is also written when using the base-R runner.
+# It contains the same results, not a separate scoring implementation.
+html_escape <- function(x) {
+  x <- gsub("&", "&amp;", as.character(x), fixed = TRUE)
+  x <- gsub("<", "&lt;", x, fixed = TRUE)
+  gsub(">", "&gt;", x, fixed = TRUE)
+}
+html_table <- function(x) {
+  x[] <- lapply(x, function(v) if (is.numeric(v)) ifelse(is.na(v), "n/a", format(round(v, 2), trim = TRUE)) else v)
+  header <- paste0("<tr>", paste0("<th>", html_escape(names(x)), "</th>", collapse = ""), "</tr>")
+  body <- vapply(seq_len(nrow(x)), function(i) paste0("<tr>", paste0("<td>", html_escape(unlist(x[i, ])), "</td>", collapse = ""), "</tr>"), character(1))
+  paste0("<div class='table'><table>", header, paste(body, collapse = ""), "</table></div>")
+}
+html <- c("<!doctype html><html lang='en'><meta charset='utf-8'><title>WHOQOL-BREF results</title>",
+          "<style>body{font:16px system-ui;max-width:1300px;margin:40px auto;padding:0 20px;color:#19252d}table{border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #ccc;text-align:right}td:first-child,th:first-child{text-align:left}.table{overflow-x:auto}img{max-width:100%}</style>",
+          "<h1>WHOQOL-BREF results</h1>", paste0("<p>Unmasking the Mind  -  batch ", params$batch, "</p>"),
+          "<p>Four domains and two global items are reported separately. No total score is calculated.</p>",
+          "<h2>Sample coverage</h2>", html_table(sample_flow),
+          "<h2>Table 2 - Distribution and internal consistency</h2><p>Domains: 0-100. Global items: 1-5. Kurtosis is bias-adjusted excess kurtosis. Alpha is undefined for single items. N and N_alpha may differ.</p>")
+for (sample in group_labels) {
+  html <- c(html, paste0("<h3>", sample, "</h3>"), html_table(table_2[table_2$Sample == sample, display_columns]))
+}
+html <- c(html, "<h2>Scoring definitions</h2>", html_table(definitions[c("Label", "Items", "Calculation", "Missing_rule")]),
+          "<h2>Distribution checks</h2><p>Inspect these plots before making a normality claim.</p>",
+          "<img src='../../figures/WHOQOL/whoqol_distributions.png' alt='Score histograms'>",
+          "<img src='../../figures/WHOQOL/whoqol_qqplots.png' alt='Normal quantile plots'>", "</html>")
+writeLines(html, file.path(table_dir, "whoqol_results.html"), useBytes = TRUE)
+```
+
+```{r export_excel}
+# Eenmalig installeren indien nodig:
+# install.packages("writexl")
+
+# De statistieken staan vooraan, gevolgd door de aantallen.
+excel_columns <- c(
+  "Variable", "Mean", "Median", "SD", "Min", "Max",
+  "Range", "Skewness", "Kurtosis", "Alpha",
+  "N", "N_alpha", "Missing"
+)
+
+# Maak één tabel per groep.
+excel_tables <- list(
+  "Questionnaire only" = table_2[
+    table_2$Sample == "Questionnaire only", excel_columns
+  ],
+  "Laboratory completed" = table_2[
+    table_2$Sample == "Laboratory completed", excel_columns
+  ]
+)
+
+# Rond statistieken af op twee decimalen voor kopiëren naar Word.
+# De oorspronkelijke table_2 blijft ongewijzigd.
+statistics_columns <- c(
+  "Mean", "Median", "SD", "Min", "Max",
+  "Range", "Skewness", "Kurtosis", "Alpha"
+)
+
+excel_tables <- lapply(excel_tables, function(x) {
+  x[statistics_columns] <- lapply(
+    x[statistics_columns], round, digits = 2
+  )
+  x
+})
+
+# Sluit een eventueel geopend Excel-uitvoerbestand vóór het opslaan.
+writexl::write_xlsx(
+  excel_tables,
+  path = file.path(table_dir, "whoqol_table2.xlsx")
+)
+```

@@ -1,0 +1,422 @@
+---
+title: "Self-Construal Scale scoring and descriptive statistics"
+subtitle: "Unmasking the Mind - pilot batch 2025"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+    number_sections: true
+    code_folding: show
+params:
+  project_root: ".."
+  batch: "2025"
+---
+
+# Purpose and how to run this report
+
+This report reads `phenotype/scs_items.tsv` and calculates the independent and
+interdependent self-construal subscales. It reports **questionnaire-only** and
+**laboratory-completed** participants separately, using `participants.tsv` to
+identify the groups and select pilot batch 2025. Original recruits who did not
+complete the laboratory session belong to the questionnaire-only group.
+
+Table 3 includes mean, median, sample SD, minimum, maximum, range, adjusted
+skewness, adjusted excess kurtosis and raw Cronbach's alpha. N and N_alpha show
+the numbers contributing to the descriptive statistics and reliability.
+No conclusion about normality or acceptable reliability is built into the report.
+
+Keep this file in the repository's `code` folder and click **Knit** in RStudio.
+Alternatively, from the GitHub data directory run:
+
+```r
+rmarkdown::render("code/SCS_scoring_and_descriptives.Rmd",
+                  params = list(project_root = normalizePath("."), batch = "2025"))
+```
+
+Knitting needs `rmarkdown`, `knitr`, and Pandoc (included with RStudio).
+The calculations also run with base R via `Rscript code/run_SCS_descriptives.R .`.
+Excel export additionally needs `writexl`. Install it once in the R console with
+`install.packages("writexl")`. If it is unavailable, the TSV and HTML outputs
+are still produced and a message explains that Excel was not refreshed.
+
+Outputs are saved under `derivates/Questionnaire scores/`,
+`results/tables/SCS/`, and `results/figures/SCS/`. Input files are never overwritten.
+
+# Read the inputs and check their structure
+
+```{r setup, include=FALSE}
+# project_root is the GitHub data directory, not the directory containing this Rmd.
+root <- normalizePath(params$project_root, mustWork = TRUE)
+score_dir <- file.path(root, "derivates", "Questionnaire scores")
+table_dir <- file.path(root, "results", "tables", "SCS")
+figure_dir <- file.path(root, "results", "figures", "SCS")
+for (path in c(score_dir, table_dir, figure_dir)) {
+  dir.create(path, recursive = TRUE, showWarnings = FALSE)
+}
+
+# Read n/a as missing, not as a response category. quote="" preserves literal
+# quotation marks in participant free-text fields; these are not analysed here.
+read_tsv <- function(path) {
+  read.delim(path, na.strings = "n/a", quote = "", comment.char = "",
+             check.names = FALSE, stringsAsFactors = FALSE, fileEncoding = "UTF-8")
+}
+write_tsv <- function(x, path) {
+  write.table(x, path, sep = "\t", quote = FALSE, row.names = FALSE,
+              na = "n/a", fileEncoding = "UTF-8")
+}
+show_table <- function(x, digits = 2) {
+  if (isTRUE(getOption("knitr.in.progress"))) {
+    print(knitr::kable(x, digits = digits, row.names = FALSE))
+  } else {
+    print(x, row.names = FALSE, digits = max(3, digits))
+  }
+}
+item_data <- read_tsv(file.path(root, "phenotype", "scs_items.tsv"))
+participants <- read_tsv(file.path(root, "participants.tsv"))
+```
+
+## Check identifiers, values and group membership
+
+The participant table currently calls its identifier `subject_id`; the item file
+calls it `participant_id`. The **values** are the same. We standardise the name
+in memory, without changing either input. Missing identifiers, duplicate rows,
+unmatched questionnaire IDs or unexpected response codes stop the analysis.
+
+Every nonmissing response must be an integer from 1 through 7. The item file
+already contains the original response codes; no recoding is needed.
+
+```{r input_checks}
+if (!"participant_id" %in% names(participants)) {
+  stopifnot("subject_id" %in% names(participants))
+  names(participants)[names(participants) == "subject_id"] <- "participant_id"
+}
+item_names <- paste0("SCS_", 1:30)
+stopifnot(identical(names(item_data), c("participant_id", item_names)),
+          all(c("participant_id", "batch", "participation_type") %in% names(participants)))
+for (ids in list(item_data$participant_id, participants$participant_id)) {
+  stopifnot(!anyNA(ids), all(nzchar(ids)), !anyDuplicated(ids))
+}
+matched <- match(item_data$participant_id, participants$participant_id)
+stopifnot(!anyNA(matched), !anyNA(participants$batch[matched]))
+
+# Select the requested batch using participant metadata, not the ID prefix.
+keep <- as.character(participants$batch[matched]) == as.character(params$batch)
+item_data <- item_data[keep, , drop = FALSE]
+matched <- matched[keep]
+stopifnot(nrow(item_data) > 0)
+group <- participants$participation_type[matched]
+group_codes <- c("questionnaire_only", "laboratory_completed")
+group_labels <- c("Questionnaire only", "Laboratory completed")
+stopifnot(!anyNA(group), all(group %in% group_codes))
+for (name in item_names) {
+  values <- item_data[[name]]
+  stopifnot(is.numeric(values), all(is.na(values) | values %in% 1:7))
+}
+raw_items <- item_data[item_names]
+```
+
+# Define and calculate the two subscales
+
+The project uses the 30-item version, with 15 items per subscale. Project item
+numbers differ from the order in Singelis's published questionnaire. The lists
+below follow the **SCS sheet in codebook_items.xlsx**, checked against item wording.
+Do not paste published item numbers directly into these project column names.
+
+**No items are reverse-scored.** Each item is positively keyed to its own
+subscale. The earlier manuscript statement about reverse scoring was incorrect.
+The two subscales are separate constructs; no total or difference is calculated.
+
+The output uses **mean scores (1-7)**. This follows Singelis's instructions to divide each 15-item sum by 15.
+The earlier project table used sums, so its values are on a different scale.
+
+## Missing responses
+
+A score requires all 15 responses in its subscale. This is an explicit project
+rule: the author instructions do not specify a missing-item allowance. We do
+not impute or prorate responses. An entirely unanswered questionnaire remains
+missing, rather than receiving a zero. The other subscale can still be scored
+if its own 15 responses are present.
+
+```{r subscale_definitions}
+subscale_items <- list(
+  scs_independent_mean = c(13:26, 29),
+  scs_interdependent_mean = c(1:12, 27, 28, 30)
+)
+subscale_columns <- lapply(subscale_items, function(x) paste0("SCS_", x))
+score_labels <- c(scs_independent_mean = "Independent self-construal",
+                  scs_interdependent_mean = "Interdependent self-construal")
+# Each of the 30 items must occur once, in exactly one 15-item subscale.
+stopifnot(all(lengths(subscale_items) == 15),
+          all(sort(unlist(subscale_items, use.names = FALSE)) == 1:30))
+
+scores <- data.frame(participant_id = item_data$participant_id)
+for (name in names(subscale_items)) {
+  values <- raw_items[subscale_columns[[name]]]
+  # na.rm = FALSE means any missing item makes this subscale score missing.
+  scores[[name]] <- rowMeans(values, na.rm = FALSE)
+}
+answered_total <- rowSums(!is.na(raw_items))
+```
+
+# Describe the two samples
+
+The metadata counts include people with no questionnaire row. The analysis
+counts include questionnaire rows only. This distinction keeps the three
+laboratory completers who never filled in the questionnaire visible, without
+inventing their responses. A row with 30 missing answers is also distinguished
+from a person with no row at all.
+
+```{r sample_flow}
+sample_flow <- do.call(rbind, lapply(seq_along(group_codes), function(i) {
+  code <- group_codes[i]
+  in_group <- group == code
+  metadata_n <- sum(as.character(participants$batch) == as.character(params$batch) &
+                    participants$participation_type == code, na.rm = TRUE)
+  data.frame(Sample = group_labels[i], Participants_in_metadata = metadata_n,
+             Questionnaire_rows = sum(in_group),
+             No_questionnaire_row = metadata_n - sum(in_group),
+             All_items_missing = sum(answered_total[in_group] == 0),
+             Partial_questionnaire = sum(answered_total[in_group] > 0 & answered_total[in_group] < 30),
+             Complete_questionnaire = sum(answered_total[in_group] == 30))
+}))
+show_table(sample_flow)
+write_tsv(sample_flow, file.path(table_dir, "scs_sample_counts.tsv"))
+```
+
+# Calculate descriptive statistics and reliability
+
+## Distribution statistics
+
+SD uses the sample denominator, `n - 1`. Range is the observed maximum minus
+minimum. Skewness is the adjusted Fisher-Pearson coefficient; kurtosis is the
+bias-adjusted **excess** kurtosis (a normal distribution has excess kurtosis 0).
+These correspond to type 2 skewness and kurtosis. They require at least 3 and 4
+observations respectively and are undefined when the score has zero variance.
+Missing scores are omitted separately for each row of the table.
+
+```{r descriptive_function}
+describe_score <- function(x) {
+  x <- x[!is.na(x)]
+  n <- length(x)
+  if (n == 0) {
+    return(c(N = 0, Mean = NA, Median = NA, SD = NA, Min = NA, Max = NA,
+             Range = NA, Skewness = NA, Kurtosis = NA))
+  }
+  average <- mean(x)
+  deviation <- if (n > 1) sd(x) else NA_real_
+  skewness <- kurtosis <- NA_real_
+  if (n >= 3 && is.finite(deviation) && deviation > 0) {
+    z <- (x - average) / deviation
+    skewness <- n / ((n - 1) * (n - 2)) * sum(z^3)
+    if (n >= 4) {
+      kurtosis <- n * (n + 1) / ((n - 1) * (n - 2) * (n - 3)) * sum(z^4) -
+                  3 * (n - 1)^2 / ((n - 2) * (n - 3))
+    }
+  }
+  c(N = n, Mean = average, Median = median(x), SD = deviation,
+    Min = min(x), Max = max(x), Range = max(x) - min(x),
+    Skewness = skewness, Kurtosis = kurtosis)
+}
+```
+
+## Cronbach's alpha
+
+Alpha uses the original 15 item responses for each subscale and group. It is
+raw covariance-based alpha, without standardising the items. Only participants
+with all 15 responses in that subscale are included. Therefore N_alpha matches
+N under the complete-subscale scoring rule. No responses are imputed.
+
+The formula is `k / (k - 1) * (1 - sum(item variances) / variance(item sum))`.
+Alpha is undefined for fewer than two participants or zero total-score variance.
+Negative alpha is retained. Alpha alone does not establish validity or a single
+underlying factor.
+
+```{r alpha_function}
+cronbach_alpha <- function(values) {
+  values <- as.data.frame(values)
+  values <- values[complete.cases(values), , drop = FALSE]
+  n <- nrow(values)
+  k <- ncol(values)
+  if (k < 2 || n < 2) return(c(N_alpha = n, Alpha = NA_real_))
+  sum_variance <- var(rowSums(values))
+  if (!is.finite(sum_variance) || sum_variance <= 0) {
+    return(c(N_alpha = n, Alpha = NA_real_))
+  }
+  item_variances <- vapply(values, var, numeric(1))
+  alpha <- k / (k - 1) * (1 - sum(item_variances) / sum_variance)
+  c(N_alpha = n, Alpha = alpha)
+}
+```
+
+# Table 3 - Distribution and internal consistency of self-construal
+
+Both subscales use mean scores from 1-7. Statistics are rounded only for
+display. The TSV retains full precision. Missing counts refer to people with a
+questionnaire row but no valid subscale score. The sample-coverage table also
+shows participants who have no questionnaire row at all.
+
+```{r table_3, results='asis'}
+table_rows <- list()
+for (i in seq_along(group_codes)) {
+  in_group <- group == group_codes[i]
+  for (name in names(score_labels)) {
+    statistics <- describe_score(scores[[name]][in_group])
+    reliability <- cronbach_alpha(raw_items[in_group, subscale_columns[[name]], drop = FALSE])
+    row <- data.frame(Sample = group_labels[i], Variable = unname(score_labels[name]),
+                      Score_column = name, as.list(statistics), as.list(reliability),
+                      check.names = FALSE)
+    row$Missing <- sum(in_group) - row$N
+    table_rows[[length(table_rows) + 1]] <- row
+  }
+}
+table_3 <- do.call(rbind, table_rows)
+display_columns <- c("Variable", "Mean", "Median", "SD", "Min", "Max", "Range",
+                     "Skewness", "Kurtosis", "Alpha", "N", "N_alpha", "Missing")
+for (sample in group_labels) {
+  cat("\n\n## ", sample, "\n\n", sep = "")
+  show_table(table_3[table_3$Sample == sample, display_columns], digits = 2)
+}
+write_tsv(table_3, file.path(table_dir, "scs_table3.tsv"))
+```
+
+## Export Table 3 to Excel
+
+The workbook has one sheet per group. Numeric values are preserved, so cells
+can be copied directly into Word. Close the workbook before rerunning this chunk.
+Excel export errors are reported without discarding the other analysis outputs.
+
+```{r excel_export}
+excel_tables <- setNames(lapply(group_labels, function(sample) {
+  table_3[table_3$Sample == sample, display_columns, drop = FALSE]
+}), group_labels)
+if (requireNamespace("writexl", quietly = TRUE)) {
+  tryCatch(
+    writexl::write_xlsx(excel_tables, file.path(table_dir, "scs_table3.xlsx")),
+    error = function(e) warning("Excel was not updated: ", conditionMessage(e))
+  )
+} else {
+  message("Excel was not updated. Install writexl and rerun. TSV and HTML outputs are available.")
+}
+```
+
+# Inspect score distributions
+
+Use histograms, Q-Q plots, skewness and excess kurtosis together when assessing
+approximate normality. Bounded questionnaire scores need not be exactly normal.
+
+```{r distribution_plots, fig.width=12, fig.height=7}
+plot_names <- names(subscale_items)
+draw_distributions <- function(qq = FALSE) {
+  old_parameters <- par(mfrow = c(2, 2), mar = c(4, 4, 3, 1), cex.main = 0.8)
+  on.exit(par(old_parameters))
+  for (i in seq_along(group_codes)) {
+    for (name in plot_names) {
+      x <- scores[[name]][group == group_codes[i]]
+      x <- x[!is.na(x)]
+      plot_title <- paste(group_labels[i], score_labels[name], sep = "\n")
+      if (length(x) < 2) {
+        plot.new(); title(main = plot_title); text(0.5, 0.5, "Insufficient data")
+      } else if (qq) {
+        qqnorm(x, main = plot_title, pch = 16, cex = 0.6); qqline(x, col = "steelblue4")
+      } else {
+        hist(x, breaks = seq(1, 7, length.out = 13), xlim = c(1, 7), main = plot_title,
+             xlab = "Mean score (1-7)", col = "lightsteelblue", border = "white")
+      }
+    }
+  }
+}
+png(file.path(figure_dir, "scs_distributions.png"), width = 1800, height = 1000, res = 150)
+draw_distributions(); dev.off()
+png(file.path(figure_dir, "scs_qqplots.png"), width = 1800, height = 1000, res = 150)
+draw_distributions(qq = TRUE); dev.off()
+if (isTRUE(getOption("knitr.in.progress"))) {
+  draw_distributions()
+  draw_distributions(qq = TRUE)
+}
+```
+
+# Save scores and document the calculation
+
+The score file contains only participant_id and the two calculated scores.
+The compact JSON gives labels, the score range and the missing code. Scoring
+decisions and references are recorded here and in the derivatives codebook.
+
+```{r export_scores}
+for (name in names(score_labels)) {
+  stopifnot(all(is.na(scores[[name]]) | (scores[[name]] >= 1 & scores[[name]] <= 7)))
+}
+write_tsv(scores, file.path(score_dir, "scs_scores.tsv"))
+entries <- c('  "participant_id": {"Description": "Participant identifier"}')
+for (name in names(score_labels)) {
+  entries <- c(entries, paste0('  "', name, '": {"Description": "', score_labels[[name]],
+                ' (mean, 1-7)", "Levels": {"n/a": "Missing"}}'))
+}
+writeLines(c("{", paste(entries, collapse = ",\n"), "}"),
+           file.path(score_dir, "scs_scores.json"), useBytes = TRUE)
+definitions <- data.frame(
+  Variable = names(score_labels), Label = unname(score_labels),
+  Items = vapply(subscale_columns, paste, collapse = ", ", FUN.VALUE = character(1)),
+  Calculation = "Mean of 15 original-direction item responses",
+  Range = "1-7", Missing_rule = "All 15 subscale responses required; otherwise n/a",
+  Alpha_basis = "Complete original-direction subscale responses; raw covariance-based alpha",
+  File = "derivates/Questionnaire scores/scs_scores.tsv", stringsAsFactors = FALSE)
+show_table(definitions[c("Label", "Items", "Calculation", "Range", "Missing_rule")])
+write_tsv(definitions, file.path(table_dir, "scs_scoring_definitions.tsv"))
+input_paths <- file.path(root, c("participants.tsv", "phenotype/scs_items.tsv"))
+writeLines(c(paste("Batch:", params$batch), paste("Run time:", Sys.time()),
+             paste("Input MD5:", names(tools::md5sum(input_paths)), tools::md5sum(input_paths))),
+           file.path(table_dir, "scs_run_info.txt"))
+capture.output(sessionInfo(), file = file.path(table_dir, "scs_session_info.txt"))
+```
+
+# Interpretation and source notes
+
+Use the current Table 3 and distribution plots to revise the manuscript. Previous
+claims about normality and reliability should not be reused without checking.
+The manuscript example wording is illustrative; the administered Dutch wording
+is recorded in the item codebook.
+
+There is a wording discrepancy for project item SCS_20: its Dutch text describes
+using a newly met person's first name (the original item), whereas the English
+codebook text follows the author's replacement about talking openly. Both belong
+to the independent subscale. This analysis preserves the administered responses
+and existing item metadata; wording harmonisation needs verification against the
+administered questionnaire, not a scoring change.
+
+- Singelis, T. M. (1994). The measurement of independent and interdependent
+  self-construals. https://doi.org/10.1177/0146167294205014
+- Singelis, author-provided 30-item questionnaire and scoring instructions:
+  https://uwaterloo.ca/wisdom-and-culture-lab/sites/default/files/uploads/files/singelis_update_singelis_2007_english.pdf
+- Project `documentation/codebook_items.xlsx`, SCS sheet, for project-specific
+  item membership and original coding. `codebook_derivates.xlsx`, SCS sheet,
+  records the scoring convention used here.
+
+```{r standalone_html_summary, include=FALSE}
+# A small HTML result page is also written when using the base-R runner.
+# It contains the same results, not a separate scoring implementation.
+html_escape <- function(x) {
+  x <- gsub("&", "&amp;", as.character(x), fixed = TRUE)
+  x <- gsub("<", "&lt;", x, fixed = TRUE)
+  gsub(">", "&gt;", x, fixed = TRUE)
+}
+html_table <- function(x) {
+  x[] <- lapply(x, function(v) if (is.numeric(v)) ifelse(is.na(v), "n/a", format(round(v, 2), trim = TRUE)) else v)
+  header <- paste0("<tr>", paste0("<th>", html_escape(names(x)), "</th>", collapse = ""), "</tr>")
+  body <- vapply(seq_len(nrow(x)), function(i) paste0("<tr>", paste0("<td>", html_escape(unlist(x[i, ])), "</td>", collapse = ""), "</tr>"), character(1))
+  paste0("<div class='table'><table>", header, paste(body, collapse = ""), "</table></div>")
+}
+html <- c("<!doctype html><html lang='en'><meta charset='utf-8'><title>Self-Construal Scale results</title>",
+          "<style>body{font:16px system-ui;max-width:1300px;margin:40px auto;padding:0 20px;color:#19252d}table{border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #ccc;text-align:right}td:first-child,th:first-child{text-align:left}.table{overflow-x:auto}img{max-width:100%}</style>",
+          "<h1>Self-Construal Scale results</h1>", paste0("<p>Unmasking the Mind  -  batch ", params$batch, "</p>"),
+          "<p>Two subscales are reported as mean scores (1-7). No items are reversed.</p>",
+          "<h2>Sample coverage</h2>", html_table(sample_flow),
+          "<h2>Table 3 - Distribution and internal consistency</h2><p>Subscales: 1-7. All 15 items are required per subscale. Kurtosis is bias-adjusted excess kurtosis. Alpha uses complete subscale item responses.</p>")
+for (sample in group_labels) {
+  html <- c(html, paste0("<h3>", sample, "</h3>"), html_table(table_3[table_3$Sample == sample, display_columns]))
+}
+html <- c(html, "<h2>Scoring definitions</h2>", html_table(definitions[c("Label", "Items", "Calculation", "Missing_rule")]),
+          "<h2>Distribution checks</h2><p>Inspect these plots before making a normality claim.</p>",
+          "<img src='../../figures/SCS/scs_distributions.png' alt='Score histograms'>",
+          "<img src='../../figures/SCS/scs_qqplots.png' alt='Normal quantile plots'>", "</html>")
+writeLines(html, file.path(table_dir, "scs_results.html"), useBytes = TRUE)
+```
