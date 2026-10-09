@@ -1,0 +1,7 @@
+{
+  "participant_id": {"Description": "Participant identifier"},
+  "catq_total": {"Description": "Total CAT-Q (sum, 25-175)", "Levels": {"n/a": "Missing"}},
+  "catq_compensation": {"Description": "Compensation (sum, 9-63)", "Levels": {"n/a": "Missing"}},
+  "catq_masking": {"Description": "Masking (sum, 8-56)", "Levels": {"n/a": "Missing"}},
+  "catq_assimilation": {"Description": "Assimilation (sum, 8-56)", "Levels": {"n/a": "Missing"}}
+}
