@@ -1,9 +1,0 @@
-{
-  "participant_id": {"Description": "Participant identifier"},
-  "whoqol_physical": {"Description": "Physical health (0-100)", "Levels": {"n/a": "Missing"}},
-  "whoqol_psychological": {"Description": "Psychological wellbeing (0-100)", "Levels": {"n/a": "Missing"}},
-  "whoqol_social": {"Description": "Social relationships (0-100)", "Levels": {"n/a": "Missing"}},
-  "whoqol_environment": {"Description": "Environment (0-100)", "Levels": {"n/a": "Missing"}},
-  "whoqol_global_qol": {"Description": "Overall quality of life (item 1) (1-5)", "Levels": {"1": "Very poor", "2": "Poor", "3": "Neither poor nor good", "4": "Good", "5": "Very good", "n/a": "Missing"}},
-  "whoqol_global_health": {"Description": "Satisfaction with health (item 2) (1-5)", "Levels": {"1": "Very dissatisfied", "2": "Dissatisfied", "3": "Neither satisfied nor dissatisfied", "4": "Satisfied", "5": "Very satisfied", "n/a": "Missing"}}
-}
