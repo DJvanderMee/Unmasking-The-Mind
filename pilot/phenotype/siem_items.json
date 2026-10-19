@@ -1,0 +1,103 @@
+{
+  "participant_id": {
+    "Description": "Participant identifier"
+  },
+  "SIEM1_1": {
+    "Description": "Intimacy",
+    "Levels": {
+      "1": "Oppervlakkig / Superficial",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "Betekenisvol / Meaningful",
+      "n/a": "Missing response"
+    }
+  },
+  "SIEM23_1": {
+    "Description": "Self-disclosure",
+    "Levels": {
+      "1": "Heel weinig / Very little",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "Heel veel / A great Deal",
+      "n/a": "Missing response"
+    }
+  },
+  "SIEM23_2": {
+    "Description": "Partner disclosure",
+    "Levels": {
+      "1": "Heel weinig / Very little",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "Heel veel / A great Deal",
+      "n/a": "Missing response"
+    }
+  },
+  "SIEM23_3": {
+    "Description": "Conflict",
+    "Levels": {
+      "1": "Heel weinig / Very little",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "Heel veel / A great Deal",
+      "n/a": "Missing response"
+    }
+  },
+  "SIEM4_1": {
+    "Description": "Quality",
+    "Levels": {
+      "1": "Onplezierig / Unpleasant",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "Plezierig / Pleasant",
+      "n/a": "Missing response"
+    }
+  },
+  "SIEM5_1": {
+    "Description": "Initiation",
+    "Levels": {
+      "1": "ik initieerde / I Initiated",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "Andere initieerde / Other initiated",
+      "n/a": "Missing response"
+    }
+  },
+  "SIEM6_1": {
+    "Description": "Influence",
+    "Levels": {
+      "1": "ik beïnvloedde meer / I influenced more",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "Andere beïnvloedde meer / Other influenced more",
+      "n/a": "Missing response"
+    }
+  }
+}

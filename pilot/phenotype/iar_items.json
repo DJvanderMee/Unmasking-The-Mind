@@ -1,0 +1,148 @@
+{
+  "participant_id": {
+    "Description": "Participant identifier"
+  },
+  "partner1_1": {
+    "Description": "I liked my partner.",
+    "Levels": {
+      "1": "1 - helemaal niet / not at all",
+      "2": "2 - niet veel / niet erg / not much / not very",
+      "3": "3 - neutraal / neutral",
+      "4": "4 - een beetje / a little",
+      "5": "5 - heel erg / zeer / a lot / very",
+      "n/a": "Missing response"
+    }
+  },
+  "partner1_2": {
+    "Description": "I enjoyed talking with my partner.",
+    "Levels": {
+      "1": "1 - helemaal niet / not at all",
+      "2": "2 - niet veel / niet erg / not much / not very",
+      "3": "3 - neutraal / neutral",
+      "4": "4 - een beetje / a little",
+      "5": "5 - heel erg / zeer / a lot / very",
+      "n/a": "Missing response"
+    }
+  },
+  "partner1_3": {
+    "Description": "My partner was friendly.",
+    "Levels": {
+      "1": "1 - helemaal niet / not at all",
+      "2": "2 - niet veel / niet erg / not much / not very",
+      "3": "3 - neutraal / neutral",
+      "4": "4 - een beetje / a little",
+      "5": "5 - heel erg / zeer / a lot / very",
+      "n/a": "Missing response"
+    }
+  },
+  "partner1_4": {
+    "Description": "My partner was talkative.",
+    "Levels": {
+      "1": "1 - helemaal niet / not at all",
+      "2": "2 - niet veel / niet erg / not much / not very",
+      "3": "3 - neutraal / neutral",
+      "4": "4 - een beetje / a little",
+      "5": "5 - heel erg / zeer / a lot / very",
+      "n/a": "Missing response"
+    }
+  },
+  "partner1_5": {
+    "Description": "My partner was attractive.",
+    "Levels": {
+      "1": "1 - helemaal niet / not at all",
+      "2": "2 - niet veel / niet erg / not much / not very",
+      "3": "3 - neutraal / neutral",
+      "4": "4 - een beetje / a little",
+      "5": "5 - heel erg / zeer / a lot / very",
+      "n/a": "Missing response"
+    }
+  },
+  "partner1_6": {
+    "Description": "My partner and I got along easily.",
+    "Levels": {
+      "1": "1 - helemaal niet / not at all",
+      "2": "2 - niet veel / niet erg / not much / not very",
+      "3": "3 - neutraal / neutral",
+      "4": "4 - een beetje / a little",
+      "5": "5 - heel erg / zeer / a lot / very",
+      "n/a": "Missing response"
+    }
+  },
+  "partner2_1": {
+    "Description": "I would be friends with my partner outside the experiment.",
+    "Levels": {
+      "1": "1 - beslist niet / definitely not",
+      "2": "2 - waarschijnlijk niet / niet echt / probably not / not really",
+      "3": "3 - misschien / maybe",
+      "4": "4 - waarschijnlijk / grotendeels / probably / mostly",
+      "5": "5 - beslist wel / definitely",
+      "n/a": "Missing response"
+    }
+  },
+  "partner2_2": {
+    "Description": "We had similar values.",
+    "Levels": {
+      "1": "1 - beslist niet / definitely not",
+      "2": "2 - waarschijnlijk niet / niet echt / probably not / not really",
+      "3": "3 - misschien / maybe",
+      "4": "4 - waarschijnlijk / grotendeels / probably / mostly",
+      "5": "5 - beslist wel / definitely",
+      "n/a": "Missing response"
+    }
+  },
+  "partner2_3": {
+    "Description": "We had a lot in common.",
+    "Levels": {
+      "1": "1 - beslist niet / definitely not",
+      "2": "2 - waarschijnlijk niet / niet echt / probably not / not really",
+      "3": "3 - misschien / maybe",
+      "4": "4 - waarschijnlijk / grotendeels / probably / mostly",
+      "5": "5 - beslist wel / definitely",
+      "n/a": "Missing response"
+    }
+  },
+  "partner2_4": {
+    "Description": "Our personalities are similar.",
+    "Levels": {
+      "1": "1 - beslist niet / definitely not",
+      "2": "2 - waarschijnlijk niet / niet echt / probably not / not really",
+      "3": "3 - misschien / maybe",
+      "4": "4 - waarschijnlijk / grotendeels / probably / mostly",
+      "5": "5 - beslist wel / definitely",
+      "n/a": "Missing response"
+    }
+  },
+  "partner2_5": {
+    "Description": "Our interests are similar.",
+    "Levels": {
+      "1": "1 - beslist niet / definitely not",
+      "2": "2 - waarschijnlijk niet / niet echt / probably not / not really",
+      "3": "3 - misschien / maybe",
+      "4": "4 - waarschijnlijk / grotendeels / probably / mostly",
+      "5": "5 - beslist wel / definitely",
+      "n/a": "Missing response"
+    }
+  },
+  "partner2_6": {
+    "Description": "When interacting with my partner, I behaved like I normally do.",
+    "Levels": {
+      "1": "1 - beslist niet / definitely not",
+      "2": "2 - waarschijnlijk niet / niet echt / probably not / not really",
+      "3": "3 - misschien / maybe",
+      "4": "4 - waarschijnlijk / grotendeels / probably / mostly",
+      "5": "5 - beslist wel / definitely",
+      "n/a": "Missing response"
+    }
+  },
+  "partner2_7": {
+    "Description": "When interacting with my partner, I felt uncomfortable or awkward.",
+    "Levels": {
+      "1": "1 - beslist niet / definitely not",
+      "2": "2 - waarschijnlijk niet / niet echt / probably not / not really",
+      "3": "3 - misschien / maybe",
+      "4": "4 - waarschijnlijk / grotendeels / probably / mostly",
+      "5": "5 - beslist wel / definitely",
+      "n/a": "Missing response"
+    }
+  }
+}

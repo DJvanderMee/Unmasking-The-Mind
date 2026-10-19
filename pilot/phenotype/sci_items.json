@@ -1,0 +1,31 @@
+{
+  "participant_id": {
+    "Description": "Participant identifier"
+  },
+  "sci_1": {
+    "Description": "Relative to all your other relationships (both same and opposite sex) how would you characterize your relationship with the person you just talked to?",
+    "Levels": {
+      "1": "Not close at all",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "Very close",
+      "n/a": "Missing response"
+    }
+  },
+  "sci_2": {
+    "Description": "Relative to what you know about other people's close relationships, how would you characterize your relationship with the person you just talked to?",
+    "Levels": {
+      "1": "Not close at all",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "Very close",
+      "n/a": "Missing response"
+    }
+  }
+}
