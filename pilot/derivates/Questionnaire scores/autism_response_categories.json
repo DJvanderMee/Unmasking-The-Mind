@@ -1,0 +1,61 @@
+{
+  "participant_id": {
+    "Description": "Participant identifier"
+  },
+  "eye_contact": {
+    "Description": "Eye-contact differences or difficulties",
+    "Levels": {
+      "0": "Category absent",
+      "1": "Category present",
+      "n/a": "No response"
+    }
+  },
+  "verbal_communication": {
+    "Description": "Verbal communication differences or difficulties",
+    "Levels": {
+      "0": "Category absent",
+      "1": "Category present",
+      "n/a": "No response"
+    }
+  },
+  "focused_interests": {
+    "Description": "Focused or special interests",
+    "Levels": {
+      "0": "Category absent",
+      "1": "Category present",
+      "n/a": "No response"
+    }
+  },
+  "autism_explicitly_discussed": {
+    "Description": "Autism explicitly discussed",
+    "Levels": {
+      "0": "Category absent",
+      "1": "Category present",
+      "n/a": "No response"
+    }
+  },
+  "body_language": {
+    "Description": "Body-language differences",
+    "Levels": {
+      "0": "Category absent",
+      "1": "Category present",
+      "n/a": "No response"
+    }
+  },
+  "stimming": {
+    "Description": "Perceived stimming",
+    "Levels": {
+      "0": "Category absent",
+      "1": "Category present",
+      "n/a": "No response"
+    }
+  },
+  "rapport": {
+    "Description": "Rapport",
+    "Levels": {
+      "0": "Category absent",
+      "1": "Category present",
+      "n/a": "No response"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "participant_id": {
+    "Description": "Participant identifier"
+  },
+  "stress_baseline": {
+    "Description": "How would you rate the amount of stress in right now?",
+    "Levels": {
+      "1": "Geen stress / No stress",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "Extreme stress",
+      "n/a": "Missing response"
+    }
+  },
+  "stress_after_convo": {
+    "Description": "How would you rate the amount of stress in right now?",
+    "Levels": {
+      "1": "Geen stress / No stress",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "Extreme stress",
+      "n/a": "Missing response"
+    }
+  },
+  "stress_convo_retrospect": {
+    "Description": "How would you rate the amount of stress experienced during the social interaction?",
+    "Levels": {
+      "1": "Geen stress / No stress",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "Extreme stress",
+      "n/a": "Missing response"
+    }
+  }
+}
