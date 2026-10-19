@@ -1,0 +1,238 @@
+---
+title: "Self Representation: scoring and exploratory analysis"
+output:
+  html_document:
+    toc: true
+    number_sections: true
+    code_folding: show
+params:
+  project_root: ".."
+  batch: "2025"
+  parallel_iterations: 1000
+  seed: 20251016
+---
+
+# Purpose and how to run the report
+
+This report examines nine state-adapted CAT-Q items from the laboratory
+interaction. These study-specific items are not a validated state CAT-Q scale.
+The analysis describes all nine, examines a two-factor model, then removes eye
+contact (sr_4) and conversational flow (sr_6) from the model and examines seven
+items. Both excluded items remain available as standalone measures.
+
+Two provisional means follow the proposed item grouping: Internalized
+Self-Representation Strain (sr_1, sr_3, sr_7, sr_9) and Impression Management
+Orientation (sr_2, sr_5, sr_8). The analysis shows whether the observed loadings
+support these labels; it does not automatically change item membership.
+Selection and evaluation in the same small sample are exploratory. Tests and
+confidence intervals are unadjusted for dependence between dyad partners.
+
+Open this file in RStudio and Knit. Install psych and writexl for calculations
+and Excel output; knitting additionally requires rmarkdown, knitr and Pandoc.
+From the repository root:
+
+```r
+rmarkdown::render("code/SR_scoring_and_descriptives.Rmd",
+  params=list(project_root=normalizePath("."),batch="2025"))
+```
+
+The companion runner executes these same R chunks without knitting. Missing
+writexl produces an explicit message; TSV results still refresh.
+
+# Inputs and eligible participants
+
+The TSV contains original responses, 1 (strongly disagree) to 7 (strongly agree),
+with n/a for missing. Source selection is documented only in the cleaning notes.
+Only laboratory-completed participants in the selected batch are eligible.
+Questionnaire-only participants are not part of missingness denominators.
+
+```{r setup}
+if(!requireNamespace("psych",quietly=TRUE))stop("Install psych first.")
+if(is.null(params$parallel_iterations))params$parallel_iterations <- 1000L
+if(is.null(params$seed))params$seed <- 20251016L
+root <- normalizePath(params$project_root,mustWork=TRUE)
+td <- file.path(root,"results/tables/SR");fd <- file.path(root,"results/figures/SR")
+sdirectory <- file.path(root,"derivates/Questionnaire scores")
+for(p in c(td,fd,sdirectory))dir.create(p,recursive=TRUE,showWarnings=FALSE)
+read_tsv <- function(p)read.delim(p,na.strings="n/a",quote="",comment.char="",check.names=FALSE,stringsAsFactors=FALSE)
+write_tsv <- function(x,name)write.table(x,file.path(td,paste0(name,".tsv")),sep="\t",quote=FALSE,row.names=FALSE,na="n/a")
+show_table <- function(x){if(isTRUE(getOption("knitr.in.progress")))print(knitr::kable(x,digits=3,row.names=FALSE)) else print(x,row.names=FALSE)}
+items <- paste0("sr_",1:9)
+labels <- c("I monitored my body language or facial expressions so that I appear relaxed.","I thought about the impression I make on my conversation partner.","I felt free to be myself when during the social interaction.","I didn't feel the need to make eye contact with my conversation partner.","I was aware of the impression I made on my conversation partner.","I felt like the conversation flowed naturally.","During the social interaction, I did not pay attention to what my face or body were doing.","I monitored my body language or facial expressions so that I appear interested in my conversation partner","During the social interaction, I feel like I was pretending to be 'normal'.")
+d <- read_tsv(file.path(root,"phenotype/sr_items.tsv"));people <- read_tsv(file.path(root,"participants.tsv"))
+if(!"participant_id" %in% names(people))names(people)[names(people)=="subject_id"] <- "participant_id"
+stopifnot(identical(names(d),c("participant_id",items)))
+for(x in list(d,people))stopifnot(!anyNA(x$participant_id),!anyDuplicated(x$participant_id))
+stopifnot(all(d$participant_id %in% people$participant_id))
+for(v in items)stopifnot(all(is.na(d[[v]])|d[[v]] %in% 1:7))
+eligible <- people[!is.na(people$batch)&as.character(people$batch)==as.character(params$batch)&!is.na(people$participation_type)&people$participation_type=="laboratory_completed",]
+idx <- match(eligible$participant_id,d$participant_id)
+original <- d[idx,items,drop=FALSE];rownames(original) <- NULL
+stopifnot(nrow(eligible)>0)
+```
+
+# Response availability, original descriptives and reversal
+
+Table 12 describes the original direction. For factor analyses and scores,
+reverse sr_3, sr_4, sr_6 and sr_7 using **8 - response**. Higher analysis values
+then indicate less authenticity/flow, greater felt need for eye contact, or more
+attention to one's nonverbal behaviour. Reversal changes interpretation; it
+does not establish that these experiences all reflect masking or distress.
+Original wording is preserved; reversed items are explicitly marked in tables.
+
+```{r descriptives}
+describe <- function(x,label) {
+ missing <- sum(is.na(x));x <- x[!is.na(x)];n <- length(x);s <- if(n>1)sd(x) else NA_real_;sk <- ku <- NA_real_
+ if(n>2 && is.finite(s) && s>0) {z <- (x-mean(x))/s;sk <- n/((n-1)*(n-2))*sum(z^3)
+ if(n>3)ku <- n*(n+1)/((n-1)*(n-2)*(n-3))*sum(z^4)-3*(n-1)^2/((n-2)*(n-3))}
+ data.frame(Variable=label,N=n,Mean=if(n)mean(x) else NA_real_,Median=if(n)median(x) else NA_real_,SD=s,
+ Min=if(n)min(x) else NA_real_,Max=if(n)max(x) else NA_real_,Range=if(n)diff(range(x)) else NA_real_,Skewness=sk,Kurtosis=ku,Missing=missing)
+}
+table12 <- do.call(rbind,lapply(seq_along(items),function(i)cbind(Item=items[i],describe(original[[items[i]]],labels[i]))))
+scored <- original;reverse <- c("sr_3","sr_4","sr_6","sr_7")
+for(v in reverse)scored[[v]] <- 8-original[[v]]
+key <- data.frame(Item=items,Reverse=items %in% reverse,Item_file_range="1-7")
+for(k in 1:7)key[[paste0("Response_",k,"_analysis")]] <- ifelse(key$Reverse,8-k,k)
+answered <- rowSums(!is.na(original))
+flow <- data.frame(Category=c("Eligible laboratory participants","No SR item row","Item row but no responses","Partial response","Complete nine-item response"),N=c(nrow(eligible),sum(is.na(idx)),sum(!is.na(idx)&answered==0),sum(answered>0&answered<9),sum(answered==9)))
+freq <- do.call(rbind,lapply(items,function(v)data.frame(Item=v,Response=1:7,N=tabulate(original[[v]],nbins=7))))
+show_table(table12);show_table(key);show_table(flow);write_tsv(freq,"sr_item_frequencies")
+```
+
+# Nine-item and seven-item models
+
+Use complete cases for each model; do not remove a participant because an
+unrelated questionnaire is missing. Standardisation leaves Pearson correlations
+unchanged and does not fix skewness. KMO, item MSA and Bartlett's test describe
+factorability. Parallel analysis uses 1,000 iterations, a fixed seed and a 95th-
+percentile criterion, with ML extraction. Both two-factor models are fitted for
+comparison even if parallel analysis recommends one factor. We also fit one-
+factor models as a sensitivity check; the recommendation is never hidden.
+
+Oblimin allows factors to correlate. Factor 1 is aligned to sr_1. Factor 2 is
+aligned to reversed flow in the nine-item model and sr_5 in the seven-item model.
+The factors have different content across stages; their labels are provisional.
+All loadings are exported, including those below .30.
+A weakly defined factor is not the same as a formally underidentified model.
+Inspect uniqueness, fit, cross-loadings and content before interpreting factors.
+
+```{r models}
+stages <- list(Nine_items=items,Seven_items=setdiff(items,c("sr_4","sr_6")))
+models <- parallels <- datasets <- list()
+fits <- loads <- factorability <- msa <- cors <- pas <- residuals <- list()
+val <- function(z,i=1)if(length(z)>=i)as.numeric(z[i]) else NA_real_
+# Align only the displayed representation, preserving the fitted covariance.
+align <- function(m){
+ L <- unclass(m$loadings);order <- c(which.max(abs(L["sr_1",])),setdiff(1:2,which.max(abs(L["sr_1",]))))
+ L <- L[,order,drop=FALSE];P <- if(is.null(m$Phi))diag(2) else m$Phi[order,order]
+ signs <- sign(c(L["sr_1",1],L[if("sr_6" %in% rownames(L))"sr_6" else "sr_5",2]));signs[signs==0] <- 1
+ L <- sweep(L,2,signs,"*");P <- diag(signs)%*%P%*%diag(signs)
+ list(L=L,P=P)
+}
+options(mc.cores=1);set.seed(params$seed)
+for(name in names(stages)){
+ source <- scored
+ x <- source[complete.cases(source[stages[[name]]]),stages[[name]],drop=FALSE]
+ stopifnot(nrow(x)>ncol(x),all(vapply(x,sd,numeric(1))>0))
+ # z-scores reproduce the earlier workflow; cor(x) is already scale invariant.
+ x <- as.data.frame(scale(x));datasets[[name]] <- x;R <- cor(x)
+ stopifnot(min(eigen(R,symmetric=TRUE)$values)>0)
+ k <- psych::KMO(R);b <- psych::cortest.bartlett(R,n=nrow(x))
+ factorability[[name]] <- data.frame(Stage=name,N=nrow(x),Items=ncol(x),KMO=k$MSA,Bartlett_chisq=b$chisq,df=b$df,P_unadjusted=b$p.value)
+ msa[[name]] <- data.frame(Stage=name,Item=names(k$MSAi),MSA=unname(k$MSAi))
+ ij <- which(upper.tri(R),arr.ind=TRUE)
+ cors[[name]] <- data.frame(Stage=name,Item1=rownames(R)[ij[,1]],Item2=colnames(R)[ij[,2]],r=R[ij])
+ png(file.path(fd,paste0("sr_parallel_",name,".png")),1000,750,res=130)
+ pa <- psych::fa.parallel(x,fm="ml",fa="fa",n.iter=params$parallel_iterations,quant=.95,sim=TRUE,SMC=FALSE,main=name);dev.off()
+ parallels[[name]] <- pa
+ pas[[name]] <- data.frame(Stage=name,Factor=seq_len(ncol(x)),Observed=pa$fa.values,Simulated_mean=pa$fa.sim,Resampled_mean=pa$fa.simr,Simulated_95th=apply(pa$values[,paste0("Fsim",seq_len(ncol(x))),drop=FALSE],2,quantile,.95),Resampled_95th=apply(pa$values[,paste0("F",seq_len(ncol(x))),drop=FALSE],2,quantile,.95),Recommended_factors=pa$nfact)
+ m <- psych::fa(x,nfactors=2,fm="ml",rotate="oblimin",scores="regression");models[[name]] <- m
+ a <- align(m);L <- a$L;P <- a$P;h <- diag(L%*%P%*%t(L));res <- R-L%*%P%*%t(L)
+ loads[[name]] <- data.frame(Stage=name,Item=colnames(x),Factor1=L[,1],Factor2=L[,2],Communality=h,Uniqueness=1-h,Complexity=as.numeric(m$complexity))
+ fits[[name]] <- data.frame(Stage=name,N=nrow(x),Items=ncol(x),RMSR=val(m$rms),Corrected_RMSR=val(m$crms),ML_chisq=val(m$STATISTIC),df=val(m$dof),P_unadjusted=val(m$PVAL),RMSEA=val(m$RMSEA),RMSEA_low=val(m$RMSEA,2),RMSEA_high=val(m$RMSEA,3),TLI=val(m$TLI),BIC=val(m$BIC),Factor_correlation=P[1,2],Boundary_uniqueness=sum(1-h<=.0051),Negative_uniqueness=sum(1-h<0))
+ residuals[[name]] <- data.frame(Stage=name,Item1=rownames(R)[ij[,1]],Item2=colnames(R)[ij[,2]],Residual=res[ij])
+ capture.output(print(m),file=file.path(td,paste0("sr_model_",name,".txt")))
+}
+loadings <- do.call(rbind,loads);fit <- do.call(rbind,fits);diagnostics <- do.call(rbind,factorability)
+item_msa <- do.call(rbind,msa);correlations <- do.call(rbind,cors);parallel_table <- do.call(rbind,pas);residual_table <- do.call(rbind,residuals)
+for(z in list(loadings,fit,diagnostics,parallel_table))show_table(z)
+```
+
+# Model comparisons and item-level diagnostics
+
+Eye contact and flow are set aside to examine the seven-item structure. Their
+MSA and loading patterns are reported here, without assuming the proposed
+exclusion is necessarily supported. Factor signs are arbitrary, so cross-loadings
+are counted by absolute magnitude. Scores below retain the proposed groupings.
+
+```{r comparisons}
+one_models <- one_rows <- list()
+for(name in names(stages)){
+ m <- psych::fa(datasets[[name]],nfactors=1,fm="ml",rotate="none")
+ one_models[[name]] <- m
+ one_rows[[name]] <- data.frame(Stage=name,N=nrow(datasets[[name]]),ML_chisq=val(m$STATISTIC),df=val(m$dof),P_unadjusted=val(m$PVAL),RMSEA=val(m$RMSEA),RMSEA_low=val(m$RMSEA,2),RMSEA_high=val(m$RMSEA,3),TLI=val(m$TLI),BIC=val(m$BIC),RMSR=val(m$rms))
+}
+one_fit <- do.call(rbind,one_rows)
+decisions <- loadings[loadings$Stage=="Nine_items"&loadings$Item %in% c("sr_4","sr_6"),]
+decisions$MSA <- item_msa$MSA[match(paste(decisions$Stage,decisions$Item),paste(item_msa$Stage,item_msa$Item))]
+decisions$Action <- "Retain as standalone; exclude from proposed seven-item model"
+cor9 <- correlations$r[correlations$Stage=="Nine_items"]
+cor_summary <- data.frame(Pairs=length(cor9),Minimum=min(cor9),Maximum=max(cor9),Low=sum(abs(cor9)<.30),Moderate=sum(abs(cor9)>=.30&abs(cor9)<.50),Strong=sum(abs(cor9)>=.50))
+show_table(one_fit);show_table(decisions);show_table(cor_summary)
+saveRDS(list(models=models,parallel=parallels,one_factor=one_models),file.path(td,"sr_models.rds"))
+```
+
+# Scores and internal consistency
+
+Internalized Self-Representation Strain is the mean of sr_1, reversed sr_3,
+reversed sr_7 and sr_9. Impression Management Orientation is the mean of sr_2,
+sr_5 and sr_8. Every constituent response is required; no imputation is used.
+Standalone eye-contact need and lack of conversational flow use reversed sr_4
+and sr_6. These names describe the scored direction, not the administered wording.
+All scores range 1–7. Raw alpha uses the same explicitly scored items; automatic
+key reversal is never applied. Single-item measures have no alpha.
+
+```{r scores}
+strain <- c("sr_1","sr_3","sr_7","sr_9");impression <- c("sr_2","sr_5","sr_8")
+scores <- data.frame(participant_id=eligible$participant_id,sr_internalized_strain_mean=rowMeans(scored[strain],na.rm=FALSE),sr_impression_management_mean=rowMeans(scored[impression],na.rm=FALSE),sr_eye_contact_need=scored$sr_4,sr_lack_conversational_flow=scored$sr_6)
+alpha_raw <- function(x){x <- x[complete.cases(x),,drop=FALSE];k <- ncol(x);if(nrow(x)<2||var(rowSums(x))==0)return(NA_real_);k/(k-1)*(1-sum(vapply(x,var,numeric(1)))/var(rowSums(x)))}
+composite <- do.call(rbind,lapply(names(scores)[-1],function(v)describe(scores[[v]],v)))
+composite$Raw_alpha <- c(alpha_raw(scored[strain]),alpha_raw(scored[impression]),NA,NA)
+show_table(composite)
+write.table(scores,file.path(sdirectory,"sr_scores.tsv"),sep="\t",quote=FALSE,row.names=FALSE,na="n/a")
+metadata <- c('"participant_id":{"Description":"Participant identifier"}',paste0('"',names(scores)[-1],'":{"Description":"',c('Provisional Internalized Self-Representation Strain mean','Provisional Impression Management Orientation mean','Felt need for eye contact','Lack of conversational flow'),'; 1-7; higher = greater endorsement; n/a = missing."}'))
+writeLines(paste0('{',paste(metadata,collapse=','),'}'),file.path(sdirectory,"sr_scores.json"))
+```
+
+# Tables, figures and reproducibility
+
+Sample SD uses N−1; skewness and excess kurtosis are adjusted type-2 moments.
+Excel contains Table 12, loadings for Tables 13–14 and supporting diagnostics.
+Raw item distributions and scored standalone distributions are clearly separated.
+Histograms and Q–Q plots describe distributions; they do not establish normality.
+
+```{r exports}
+tables <- list(Table12=table12,Composites=composite,Loadings=loadings,Model_fit=fit,One_factor_fit=one_fit,Factorability=diagnostics,Item_MSA=item_msa,Parallel_analysis=parallel_table,Decision_review=decisions,Residuals=residual_table,Correlations=correlations,Correlation_summary=cor_summary,Scoring_key=key,Sample_flow=flow)
+for(name in names(tables))write_tsv(tables[[name]],paste0("sr_",tolower(name)))
+if(requireNamespace("writexl",quietly=TRUE))writexl::write_xlsx(tables,file.path(td,"sr_tables.xlsx")) else message("Excel not refreshed: install writexl and rerun. TSV results are current.")
+png(file.path(fd,"sr_item_distributions.png"),1500,1200,res=130);par(mfrow=c(3,3),mar=c(4,4,3,1))
+for(v in items)barplot(tabulate(original[[v]],nbins=7),names.arg=1:7,main=v,xlab="Original direction",ylab="N",col="#A9C6D4");dev.off()
+png(file.path(fd,"sr_score_distributions.png"),1400,1700,res=130);par(mfrow=c(4,2),mar=c(4,4,3,1))
+for(v in names(scores)[-1]){x <- na.omit(scores[[v]]);hist(x,breaks=seq(.9,7.1,.2),main=gsub("sr_","",v),xlab="Score (1-7)",col="#A9C6D4");qqnorm(x,main="Q-Q plot");qqline(x,col="#B85938")};dev.off()
+html_table <- function(d){for(v in names(d))if(is.numeric(d[[v]]))d[[v]] <- ifelse(is.na(d[[v]]),"n/a",format(signif(d[[v]],4),trim=TRUE));paste0('<table><tr>',paste0('<th>',names(d),'</th>',collapse=''),'</tr>',paste(apply(d,1,function(r)paste0('<tr>',paste0('<td>',r,'</td>',collapse=''),'</tr>')),collapse=''),'</table>')}
+html <- c('<!doctype html><meta charset="utf-8"><title>Self Representation</title><style>body{font-family:Arial;margin:3em}table{border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #ddd}img{max-width:100%}</style><h1>Self Representation</h1><p>Laboratory-only pilot. Provisional scores; conventional tests unadjusted for dyadic dependence.</p>')
+for(name in names(tables))html <- c(html,paste0('<h2>',name,'</h2>'),html_table(tables[[name]]))
+for(file in list.files(fd,pattern="png$")){html <- c(html,paste0('<img src="../../figures/SR/',file,'">'));if(isTRUE(getOption("knitr.in.progress")))print(knitr::include_graphics(file.path(fd,file)))}
+writeLines(html,file.path(td,"sr_summary.html"));capture.output(sessionInfo(),file=file.path(td,"sr_session_info.txt"))
+files <- c("participants.tsv","phenotype/sr_items.tsv");write_tsv(data.frame(File=files,MD5=unname(tools::md5sum(file.path(root,files)))),"sr_input_hashes")
+```
+
+# References
+
+Hull et al. (2019). Development and Validation of the Camouflaging Autistic
+Traits Questionnaire (CAT-Q). https://doi.org/10.1007/s10803-018-3792-6
+The state-adapted items include content from Masking and Assimilation; the two
+proposed state composites are not original CAT-Q subscales.
+
+Software: https://personality-project.org/r/psych/help/fa.html and
+https://personality-project.org/r/psych/help/fa.parallel.html.

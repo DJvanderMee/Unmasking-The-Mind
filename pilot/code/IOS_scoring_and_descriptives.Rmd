@@ -1,0 +1,205 @@
+---
+title: "Inclusion of Other in the Self: descriptive statistics"
+output:
+  html_document:
+    toc: true
+    number_sections: true
+    code_folding: show
+params:
+  project_root: ".."
+  batch: "2025"
+---
+
+# Purpose and how to run this report
+
+This report describes the single IOS response recorded immediately after the
+laboratory interaction. Only participants marked `laboratory_completed` in the
+selected batch are eligible. Questionnaire-only participants did not receive
+this measure and do not enter missing-data denominators.
+
+Keep this file in `code/` and click **Knit** in RStudio. Alternatively, from the
+repository root:
+
+```r
+rmarkdown::render("code/IOS_scoring_and_descriptives.Rmd",
+  params=list(project_root=normalizePath("."), batch="2025"))
+```
+
+Knitting requires rmarkdown, knitr and Pandoc. The companion runner executes the
+same calculation chunks with base R: `Rscript code/run_IOS_descriptives.R .`.
+Excel export requires writexl, installed once with `install.packages("writexl")`.
+The script reads original item files, never overwrites them, and computes the
+SCI mean directly from its two original items for the association analysis.
+
+# Read and check the inputs
+
+IOS is a single pictorial response coded 1–7. It needs no reversal, sum, mean or
+transformation. A separate score file retains this same value for convenience,
+explicitly labelled as an unchanged item response. Missing responses stay missing.
+The source selection follows the reviewed SVS1 records, including the confirmed
+13 January submission for utm032. Do not repeat duplicate selection here.
+
+```{r setup}
+root <- normalizePath(params$project_root,mustWork=TRUE)
+table_dir <- file.path(root,"results","tables","IOS")
+figure_dir <- file.path(root,"results","figures","IOS")
+score_dir <- file.path(root,"derivates","Questionnaire scores")
+for(p in c(table_dir,figure_dir,score_dir)) dir.create(p,recursive=TRUE,showWarnings=FALSE)
+read_tsv <- function(p) read.delim(p,na.strings="n/a",quote="",comment.char="",check.names=FALSE,stringsAsFactors=FALSE)
+write_tsv <- function(x,p) write.table(x,p,sep="\t",quote=FALSE,row.names=FALSE,na="n/a")
+show_table <- function(x) {
+ if(isTRUE(getOption("knitr.in.progress"))) print(knitr::kable(x,digits=3,row.names=FALSE)) else print(x,row.names=FALSE)
+}
+people <- read_tsv(file.path(root,"participants.tsv"))
+if(!"participant_id" %in% names(people)) names(people)[names(people)=="subject_id"] <- "participant_id"
+ios <- read_tsv(file.path(root,"phenotype","ios_items.tsv"))
+sci <- read_tsv(file.path(root,"phenotype","sci_items.tsv"))
+stopifnot(identical(names(ios),c("participant_id","ios")),identical(names(sci),c("participant_id","sci_1","sci_2")))
+for(d in list(people,ios,sci)) stopifnot(!anyNA(d$participant_id),!any(d$participant_id==""),!anyDuplicated(d$participant_id))
+stopifnot(all(ios$participant_id %in% people$participant_id),all(sci$participant_id %in% people$participant_id))
+for(x in list(ios$ios,sci$sci_1,sci$sci_2)) stopifnot(all(is.na(x)|x %in% 1:7))
+eligible <- people[!is.na(people$batch)&as.character(people$batch)==as.character(params$batch)&
+ !is.na(people$participation_type)&people$participation_type=="laboratory_completed",]
+stopifnot(nrow(eligible)>0)
+i <- match(eligible$participant_id,ios$participant_id)
+j <- match(eligible$participant_id,sci$participant_id)
+analysis <- data.frame(participant_id=eligible$participant_id,ios=ios$ios[i],sci_1=sci$sci_1[j],sci_2=sci$sci_2[j])
+# Both SCI items are required. na.rm=FALSE prevents scoring an incomplete pair.
+analysis$sci_mean <- rowMeans(analysis[c("sci_1","sci_2")],na.rm=FALSE)
+```
+
+# Account for missing data and save the unchanged IOS score
+
+The sample-flow table distinguishes no IOS row, an item row without an answer,
+and an observed answer. The association uses only people with IOS and both SCI
+items; its N can differ from the IOS descriptive N. Missingness is not treated
+as zero. The researcher confirmed substantial IOS missingness due to human error during
+administration. Missing responses are retained as missing. The available-response
+results need not represent all laboratory participants.
+
+```{r availability_and_score}
+paired <- complete.cases(analysis[c("ios","sci_mean")])
+flow <- data.frame(Category=c("Laboratory completed in selected batch","No IOS item-file row",
+ "IOS row with missing answer","Observed IOS response","Both IOS and complete SCI"),
+ N=c(nrow(analysis),sum(is.na(i)),sum(!is.na(i)&is.na(analysis$ios)),sum(!is.na(analysis$ios)),sum(paired)))
+show_table(flow)
+write_tsv(flow,file.path(table_dir,"ios_sample_flow.tsv"))
+scores <- data.frame(participant_id=analysis$participant_id,ios_score=analysis$ios)
+write_tsv(scores,file.path(score_dir,"ios_scores.tsv"))
+writeLines(c('{','  "participant_id": {"Description": "Participant identifier"},',
+ '  "ios_score": {"Description": "IOS diagram number, unchanged from the item response; higher values indicate greater overlap.",',
+ '    "Levels": {"1": "Diagram 1", "2": "Diagram 2", "3": "Diagram 3", "4": "Diagram 4", "5": "Diagram 5", "6": "Diagram 6", "7": "Diagram 7", "n/a": "Missing response"}}',
+ '}'),file.path(score_dir,"ios_scores.json"))
+```
+
+# Describe the IOS responses
+
+We report sample SD (denominator N−1), adjusted type-2 skewness and adjusted excess
+kurtosis. A normal distribution has excess kurtosis zero. IOS has seven ordered
+response categories, so a frequency plot is especially useful. A Q–Q plot is
+provided for comparison with the other reports; ties are expected and the script
+does not use it to declare the ordinal response normally distributed.
+
+```{r descriptives}
+describe <- function(x) {
+ missing <- sum(is.na(x)); x <- x[!is.na(x)]; n <- length(x)
+ s <- if(n>1) sd(x) else NA_real_; skew <- kurt <- NA_real_
+ if(n>2 && is.finite(s) && s>0) {
+  z <- (x-mean(x))/s; skew <- n/((n-1)*(n-2))*sum(z^3)
+  if(n>3) kurt <- n*(n+1)/((n-1)*(n-2)*(n-3))*sum(z^4)-3*(n-1)^2/((n-2)*(n-3))
+ }
+ data.frame(Variable="IOS",N=n,Mean=if(n)mean(x) else NA_real_,Median=if(n)median(x) else NA_real_,
+ SD=s,Min=if(n)min(x) else NA_real_,Max=if(n)max(x) else NA_real_,Range=if(n)diff(range(x)) else NA_real_,
+ Skewness=skew,Kurtosis=kurt,Missing=missing)
+}
+descriptives <- describe(analysis$ios)
+counts <- tabulate(analysis$ios,nbins=7)
+frequencies <- data.frame(Diagram=1:7,N=counts,Percent_valid=if(sum(counts))100*counts/sum(counts) else NA_real_)
+show_table(descriptives);show_table(frequencies)
+write_tsv(descriptives,file.path(table_dir,"ios_descriptives.tsv"))
+write_tsv(frequencies,file.path(table_dir,"ios_frequencies.tsv"))
+```
+
+# Association with subjective closeness
+
+Pearson's correlation is retained for comparability with the original analysis.
+Spearman's rank correlation provides a sensitivity check for IOS's ordered
+categories. Both use the same complete participants, joined by participant ID.
+The SCI mean is calculated above rather than read from a potentially stale score
+file. A positive association is consistent with shared closeness content, but
+does not alone establish validity of the adapted measures.
+
+P values and the Pearson Fisher confidence interval are conventional estimates
+assuming independent participants. They are labelled unadjusted for dependence
+between interaction partners. Spearman uses an asymptotic test (`exact=FALSE`)
+because tied response values occur. Cronbach's alpha and Spearman–Brown reliability
+are not calculated for the single IOS item.
+
+```{r correlation}
+x <- analysis$ios[paired]; y <- analysis$sci_mean[paired]; n <- length(x)
+r <- rho <- pearson_p <- spearman_p <- lo <- hi <- NA_real_
+if(n>=3 && sd(x)>0 && sd(y)>0) {
+ a <- cor.test(x,y,method="pearson");b <- cor.test(x,y,method="spearman",exact=FALSE)
+ r <- unname(a$estimate);rho <- unname(b$estimate);pearson_p <- a$p.value;spearman_p <- b$p.value
+ if(length(a$conf.int)==2) {lo <- a$conf.int[1];hi <- a$conf.int[2]}
+}
+association <- data.frame(Method=c("Pearson","Spearman"),N_pairs=n,
+ Correlation=c(r,rho),df=c(if(n>=3)n-2 else NA_real_,NA_real_),
+ P_unadjusted=c(pearson_p,spearman_p),CI95_low_unadjusted=c(lo,NA_real_),CI95_high_unadjusted=c(hi,NA_real_))
+show_table(association)
+write_tsv(association,file.path(table_dir,"ios_sci_association.tsv"))
+```
+
+# Plots and output tables
+
+The frequency bars include every permitted category, even if no participant
+selected it. The association plot uses point size to show repeated response pairs,
+so overlapping points are not hidden. These plots describe the observed sample.
+
+```{r figures}
+png(file.path(figure_dir,"ios_distribution.png"),width=1300,height=650,res=130)
+par(mfrow=c(1,2),mar=c(4,4,3,1))
+barplot(counts,names.arg=1:7,xlab="IOS diagram",ylab="Participants",main="IOS response frequencies",col="#A9C6D4")
+observed <- na.omit(analysis$ios)
+if(length(observed)>1) {qqnorm(observed,main="IOS Q-Q plot (ordinal)",pch=19);qqline(observed,col="#B85938")} else plot.new()
+dev.off()
+png(file.path(figure_dir,"ios_sci_association.png"),width=800,height=650,res=130)
+if(n) {
+ dots <- aggregate(rep(1,n),list(IOS=x,SCI=y),sum)
+ plot(dots$IOS,dots$SCI,xlim=c(1,7),ylim=c(1,7),xlab="IOS diagram",ylab="SCI mean",
+ main="IOS and SCI",pch=21,bg="#A9C6D4",cex=sqrt(dots$x))
+} else {plot.new();title("No paired responses")}
+dev.off()
+if(isTRUE(getOption("knitr.in.progress"))) {
+ print(knitr::include_graphics(file.path(figure_dir,"ios_distribution.png")))
+ print(knitr::include_graphics(file.path(figure_dir,"ios_sci_association.png")))
+}
+if(requireNamespace("writexl",quietly=TRUE)) {
+ writexl::write_xlsx(list(Descriptives=descriptives,Frequencies=frequencies,Association=association,Sample_flow=flow),file.path(table_dir,"ios_table.xlsx"))
+} else message("Excel not refreshed: install writexl and rerun; TSV results are current.")
+html_table <- function(d) {
+ for(v in names(d)) if(is.numeric(d[[v]])) d[[v]] <- ifelse(is.na(d[[v]]),"n/a",format(signif(d[[v]],4),trim=TRUE))
+ paste0("<table><tr>",paste0("<th>",names(d),"</th>",collapse=""),"</tr>",
+ paste(apply(d,1,function(row)paste0("<tr>",paste0("<td>",row,"</td>",collapse=""),"</tr>")),collapse=""),"</table>")
+}
+writeLines(c('<!doctype html><meta charset="utf-8"><title>IOS results</title>',
+ '<style>body{font-family:Arial;margin:3em}table{border-collapse:collapse;margin:1em 0}td,th{padding:10px;border-bottom:1px solid #ddd}th{background:#e8eff2}img{max-width:100%}</style>',
+ '<h1>IOS: laboratory participants</h1>',paste0('<p>Batch ',params$batch,'. Original response; no scoring transformation.</p>'),
+ '<h2>Response availability</h2>',html_table(flow),'<h2>Descriptives</h2>',html_table(descriptives),
+ '<h2>Response frequencies</h2>',html_table(frequencies),'<h2>Association with SCI</h2>',html_table(association),
+ '<p>P and CI are unadjusted for dyad dependence. No internal-consistency coefficient applies to a single item.</p>',
+ '<img src="../../figures/IOS/ios_distribution.png"><img src="../../figures/IOS/ios_sci_association.png">'),file.path(table_dir,"ios_summary.html"))
+files <- c("participants.tsv","phenotype/ios_items.tsv","phenotype/sci_items.tsv")
+write_tsv(data.frame(File=files,MD5=unname(tools::md5sum(file.path(root,files)))),file.path(table_dir,"ios_input_hashes.tsv"))
+capture.output(sessionInfo(),file=file.path(table_dir,"ios_session_info.txt"))
+```
+
+# References
+
+Aron, A., Aron, E. N., & Smollan, D. (1992). Inclusion of Other in the Self Scale
+and the structure of interpersonal closeness. *Journal of Personality and Social
+Psychology, 63*(4), 596–612. https://doi.org/10.1037/0022-3514.63.4.596
+
+Gächter, S., Starmer, C., & Tufano, F. (2015). Measuring the closeness of relationships:
+A comprehensive evaluation of the Inclusion of the Other in the Self Scale.
+*PLOS ONE, 10*(6), e0129478. https://doi.org/10.1371/journal.pone.0129478

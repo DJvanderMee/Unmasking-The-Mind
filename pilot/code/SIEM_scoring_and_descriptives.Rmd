@@ -1,0 +1,302 @@
+---
+title: "SIEM: item descriptions and staged exploratory factor analysis"
+output:
+  html_document:
+    toc: true
+    number_sections: true
+    code_folding: show
+params:
+  project_root: ".."
+  batch: "2025"
+  parallel_iterations: 1000
+  seed: 20251016
+---
+
+# Purpose and analysis plan
+
+This report reproduces the previously specified SIEM exploration, checking each
+stage against the current data. It is not an independent validation. Only
+laboratory-completed participants in batch 2025 are included; questionnaire-only
+participants did not receive this measure.
+
+The planned sequence is: describe all seven original items; inspect conflict's
+floor concentration; examine correlations and KMO for six items without conflict;
+inspect influence's item MSA; examine five items without influence; run parallel
+analysis and a one-factor maximum-likelihood EFA; inspect initiation's loading;
+then examine the proposed four-item model and its provisional composite.
+
+The named removals reproduce the earlier exploration. They are explicit choices,
+not an algorithm that silently removes whichever item fits worst. Updated
+diagnostics are reported even when they do not support an earlier rationale.
+Conflict, initiation and influence remain in the shared item file.
+
+The final proposed composite contains **four**, not five, items: intimacy, self-
+disclosure, partner disclosure and quality. A factor model fitted after selecting
+items in this same small sample cannot establish a validated scale. Dyadic
+dependence and ordinal responses further limit conventional ML fit tests.
+
+## Running the report
+
+Keep this file in `code/` and Knit in RStudio. Install `psych`, `rmarkdown`, `knitr`
+and `writexl` once if needed. Pandoc comes with RStudio. From the repository root:
+
+```r
+rmarkdown::render("code/SIEM_scoring_and_descriptives.Rmd",
+  params=list(project_root=normalizePath("."),batch="2025",
+              parallel_iterations=1000,seed=20251016))
+```
+
+The companion runner evaluates these same chunks without knitting. It requires
+psych. Excel export uses writexl; a missing package produces an explicit message
+that the Excel workbook was not refreshed. TSV and HTML results still refresh.
+
+# Inputs and original coding
+
+```{r setup}
+if(!requireNamespace("psych",quietly=TRUE)) stop("Install psych before running this report.")
+if(is.null(params$parallel_iterations)) params$parallel_iterations <- 1000L
+if(is.null(params$seed)) params$seed <- 20251016L
+root <- normalizePath(params$project_root,mustWork=TRUE)
+td <- file.path(root,"results","tables","SIEM");fd <- file.path(root,"results","figures","SIEM")
+sdirectory <- file.path(root,"derivates","Questionnaire scores")
+for(p in c(td,fd,sdirectory)) dir.create(p,recursive=TRUE,showWarnings=FALSE)
+read_tsv <- function(p) read.delim(p,na.strings="n/a",quote="",comment.char="",check.names=FALSE,stringsAsFactors=FALSE)
+write_tsv <- function(x,name) write.table(x,file.path(td,paste0(name,".tsv")),sep="\t",quote=FALSE,row.names=FALSE,na="n/a")
+show_table <- function(x) {if(isTRUE(getOption("knitr.in.progress"))) print(knitr::kable(x,digits=3,row.names=FALSE)) else print(x,row.names=FALSE)}
+items <- c("SIEM1_1","SIEM23_1","SIEM23_2","SIEM23_3","SIEM4_1","SIEM5_1","SIEM6_1")
+labels <- c("Intimacy","Self-disclosure","Partner disclosure","Conflict","Quality","Initiation by self","Influence by self")
+d <- read_tsv(file.path(root,"phenotype","siem_items.tsv"));people <- read_tsv(file.path(root,"participants.tsv"))
+if(!"participant_id" %in% names(people)) names(people)[names(people)=="subject_id"] <- "participant_id"
+stopifnot(identical(names(d),c("participant_id",items)))
+for(x in list(d,people)) stopifnot(!anyNA(x$participant_id),!anyDuplicated(x$participant_id),!any(x$participant_id==""))
+stopifnot(all(d$participant_id %in% people$participant_id))
+for(v in items) stopifnot(all(is.na(d[[v]])|d[[v]] %in% 1:8))
+eligible <- people[!is.na(people$batch)&as.character(people$batch)==as.character(params$batch)&
+ !is.na(people$participation_type)&people$participation_type=="laboratory_completed",]
+idx <- match(eligible$participant_id,d$participant_id)
+original <- d[idx,items,drop=FALSE];rownames(original) <- NULL
+stopifnot(nrow(eligible)>0)
+```
+
+The intimacy export error (top category stored as 10) was corrected to 8 during
+item preparation, as documented in the cleaning notes. Do not repeat that
+correction here. All seven items are now in their original 1–8 response direction.
+Their endpoints differ: intimacy is superficial to meaningful; quality is
+unpleasant to pleasant; disclosure/conflict are very little to a great deal.
+Initiation and influence run from self to other, so high raw scores do not mean
+greater self-initiation or self-influence.
+
+# Explicit analysis recodes and response availability
+
+For comparability with the earlier analysis, reverse initiation and influence
+using `9 - response`. This makes high values indicate more initiation/influence
+by the participant. It does not turn these into measures of interaction quality.
+No other item is reversed, and the original file is unchanged.
+
+```{r recodes}
+scored <- original
+for(v in c("SIEM5_1","SIEM6_1")) scored[[v]] <- 9-original[[v]]
+key <- data.frame(Item=items,Label=labels,Reverse=items %in% c("SIEM5_1","SIEM6_1"),
+ Included_in_composite=items %in% c("SIEM1_1","SIEM23_1","SIEM23_2","SIEM4_1"))
+for(k in 1:8) key[[paste0("Original_",k,"_analysis")]] <- ifelse(key$Reverse,9-k,k)
+show_table(key);write_tsv(key,"siem_scoring_key")
+answered <- rowSums(!is.na(original))
+flow <- data.frame(Category=c("Laboratory completed in batch","No SIEM item row","Item row with no answers",
+ "Partial seven-item response","Complete seven-item response"),
+ N=c(nrow(eligible),sum(is.na(idx)),sum(!is.na(idx)&answered==0),sum(answered>0&answered<7),sum(answered==7)))
+show_table(flow);write_tsv(flow,"siem_sample_flow")
+```
+
+# Stage 1: all seven item distributions
+
+Both original-direction and analysis-direction descriptives are exported. Table 6
+uses the analysis direction, so its initiation/influence labels refer to self.
+SD uses N−1. Skewness and excess kurtosis use adjusted type-2 moment estimates.
+Normality is not inferred from a small set of summary statistics.
+
+```{r descriptives}
+describe <- function(x,label) {
+ missing <- sum(is.na(x));x <- x[!is.na(x)];n <- length(x);s <- if(n>1)sd(x) else NA_real_;sk <- ku <- NA_real_
+ if(n>2 && is.finite(s) && s>0) {z <- (x-mean(x))/s;sk <- n/((n-1)*(n-2))*sum(z^3)
+ if(n>3)ku <- n*(n+1)/((n-1)*(n-2)*(n-3))*sum(z^4)-3*(n-1)^2/((n-2)*(n-3))}
+ data.frame(Variable=label,N=n,Mean=if(n)mean(x) else NA_real_,Median=if(n)median(x) else NA_real_,SD=s,
+ Min=if(n)min(x) else NA_real_,Max=if(n)max(x) else NA_real_,Range=if(n)diff(range(x)) else NA_real_,Skewness=sk,Kurtosis=ku,Missing=missing)
+}
+table6 <- do.call(rbind,lapply(seq_along(items),function(i)describe(scored[[items[i]]],labels[i])))
+raw_table <- do.call(rbind,lapply(items,function(v)describe(original[[v]],v)))
+show_table(table6);write_tsv(table6,"siem_table6");write_tsv(raw_table,"siem_original_descriptives")
+freq <- do.call(rbind,lapply(items,function(v){n <- sum(!is.na(original[[v]]));counts <- tabulate(original[[v]],nbins=8)
+ data.frame(Item=v,Response=1:8,N=counts,Percent_valid=if(n)100*counts/n else NA_real_)}))
+show_table(freq[freq$Item=="SIEM23_3",]);write_tsv(freq,"siem_item_frequencies")
+```
+
+# Stage 2: six items without conflict
+
+The earlier path excluded conflict for its floor concentration. Retain it in the
+descriptive table and inspect its observed frequencies above; low variability
+limits its contribution here but does not make conflict conceptually irrelevant.
+Use complete cases within each stage and record that N. We do not remove someone
+because an unrelated questionnaire is missing.
+
+```{r six_items}
+six <- setdiff(items,"SIEM23_3");five <- setdiff(six,"SIEM6_1");four <- setdiff(five,"SIEM5_1")
+stages <- list(Six_items=six,Five_items=five,Four_items=four)
+stage_data <- lapply(stages,function(v)scored[complete.cases(scored[v]),v,drop=FALSE])
+stopifnot(all(vapply(stage_data,nrow,integer(1))>ncol(stage_data$Six_items)))
+diagnostics <- item_msa <- correlations <- list()
+for(name in names(stages)) {
+ x <- stage_data[[name]];R <- cor(x)
+ if(min(eigen(R,symmetric=TRUE)$values)<=0) stop("Non-positive-definite correlation matrix: ",name)
+ kmo <- psych::KMO(R);bt <- psych::cortest.bartlett(R,n=nrow(x))
+ diagnostics[[name]] <- data.frame(Stage=name,N=nrow(x),Items=ncol(x),KMO=kmo$MSA,
+ Bartlett_chisq=bt$chisq,df=bt$df,P_unadjusted=bt$p.value)
+ item_msa[[name]] <- data.frame(Stage=name,Item=names(kmo$MSAi),MSA=unname(kmo$MSAi))
+ pairs <- which(upper.tri(R),arr.ind=TRUE)
+ correlations[[name]] <- data.frame(Stage=name,Item1=rownames(R)[pairs[,1]],Item2=colnames(R)[pairs[,2]],r=R[pairs])
+ write_tsv(data.frame(Item=rownames(R),R,check.names=FALSE),paste0("siem_correlation_",name))
+}
+diagnostics <- do.call(rbind,diagnostics);item_msa <- do.call(rbind,item_msa);correlations <- do.call(rbind,correlations)
+show_table(diagnostics);show_table(item_msa)
+write_tsv(diagnostics,"siem_factorability");write_tsv(item_msa,"siem_item_msa");write_tsv(correlations,"siem_correlations")
+r6 <- correlations$r[correlations$Stage=="Six_items"]
+cor_summary <- data.frame(N_correlations=length(r6),Minimum=min(r6),Maximum=max(r6),
+ Low=sum(abs(r6)<.30),Moderate=sum(abs(r6)>=.30&abs(r6)<.50),Strong=sum(abs(r6)>=.50))
+show_table(cor_summary);write_tsv(cor_summary,"siem_correlation_summary")
+```
+
+# Stages 3–4: parallel analysis and five- then four-item ML models
+
+Influence is removed at the planned five-item stage. Compare its six-item MSA
+with the other items and the overall KMO before/after removal. KMO and Bartlett
+describe factorability; they do not guarantee a valid factor model.
+
+Parallel analysis compares observed factor eigenvalues with 1,000 simulated
+normal-data and resampled-data solutions. The random seed and 95th-percentile
+criterion are explicit. The analysis uses Pearson correlations and ML extraction
+to reproduce the earlier path. This does not treat the small ordinal sample as
+ideal for ML. The one-factor models below are fitted as the planned comparison
+even if parallel analysis recommends a different factor count.
+
+With one factor there is no rotation. The four-item model removes initiation as
+specified in the earlier path. Loadings, communalities, uniqueness, variance,
+fit and factor-score adequacy are exported for both models; none is hard-coded
+from the old manuscript. In-sample fit after item selection is preliminary.
+
+```{r factor_models}
+set.seed(params$seed);options(mc.cores=1)
+models <- parallels <- list();fit_rows <- loading_rows <- pa_rows <- adequacy_rows <- list()
+for(name in c("Five_items","Four_items")) {
+ x <- stage_data[[name]]
+ png(file.path(fd,paste0("siem_parallel_",name,".png")),width=1000,height=750,res=130)
+ pa <- psych::fa.parallel(x,fm="ml",fa="fa",n.iter=params$parallel_iterations,
+ quant=.95,sim=TRUE,SMC=FALSE,plot=TRUE,main=paste("SIEM parallel analysis:",name))
+ dev.off();parallels[[name]] <- pa
+ model <- psych::fa(x,nfactors=1,fm="ml",rotate="none",scores="regression",warnings=TRUE)
+ models[[name]] <- model
+ # Factor signs are arbitrary. Align the displayed loadings with intimacy.
+ L <- as.numeric(model$loadings[,1]);if(L[1]<0)L <- -L
+ loading_rows[[name]] <- data.frame(Stage=name,Item=colnames(x),Loading=L,
+ Communality=as.numeric(model$communality),Uniqueness=as.numeric(model$uniquenesses),Complexity=as.numeric(model$complexity))
+ val <- function(z,i=1)if(length(z)>=i)as.numeric(z[i]) else NA_real_
+ fit_rows[[name]] <- data.frame(Stage=name,N=nrow(x),Items=ncol(x),SS_loadings=sum(L^2),
+ Proportion_variance=sum(L^2)/ncol(x),RMSR=val(model$rms),DF_corrected_RMSR=val(model$crms),
+ ML_chisq=val(model$STATISTIC),df=val(model$dof),P_unadjusted=val(model$PVAL),
+ RMSEA=val(model$RMSEA),RMSEA_low=val(model$RMSEA,2),RMSEA_high=val(model$RMSEA,3),TLI=val(model$TLI),BIC=val(model$BIC))
+ pa_rows[[name]] <- data.frame(Stage=name,Factor=seq_along(pa$fa.values),Observed=pa$fa.values,
+ Simulated_mean=pa$fa.sim,Resampled_mean=pa$fa.simr,
+ Simulated_95th=apply(pa$values[,paste0("Fsim",seq_len(ncol(x))),drop=FALSE],2,quantile,.95),
+ Resampled_95th=apply(pa$values[,paste0("F",seq_len(ncol(x))),drop=FALSE],2,quantile,.95),Recommended_factors=pa$nfact,
+ Iterations=params$parallel_iterations,Seed=params$seed)
+ adequacy_rows[[name]] <- data.frame(Stage=name,Score_factor_correlation=sqrt(val(model$R2)),
+ R_squared=val(model$R2),Minimum_possible_correlation=2*val(model$R2)-1)
+ capture.output(print(model),file=file.path(td,paste0("siem_model_",name,".txt")))
+}
+loadings <- do.call(rbind,loading_rows);fit <- do.call(rbind,fit_rows);parallel_table <- do.call(rbind,pa_rows);adequacy <- do.call(rbind,adequacy_rows)
+show_table(loadings);show_table(fit);show_table(adequacy);show_table(parallel_table)
+write_tsv(loadings,"siem_loadings");write_tsv(fit,"siem_model_fit");write_tsv(adequacy,"siem_factor_score_adequacy");write_tsv(parallel_table,"siem_parallel_analysis")
+saveRDS(list(models=models,parallel=parallels),file.path(td,"siem_models.rds"))
+```
+
+# Check the earlier item-selection rationales explicitly
+
+The table below records actual diagnostics beside the planned decisions. The
+.50 MSA and .30 loading thresholds are descriptive flags, not validated automatic
+selection rules. A negative loading and a small absolute loading are distinct.
+Parallel-analysis recommendations and possible boundary uniqueness estimates
+must be inspected before claiming a clear factor structure.
+
+```{r decisions}
+conflict <- original$SIEM23_3;floor_pct <- 100*mean(conflict==1,na.rm=TRUE)
+influence_msa <- item_msa$MSA[item_msa$Stage=="Six_items"&item_msa$Item=="SIEM6_1"]
+init_loading <- loadings$Loading[loadings$Stage=="Five_items"&loadings$Item=="SIEM5_1"]
+decisions <- data.frame(Item=c("Conflict","Influence","Initiation"),
+ Planned_action=c("Exclude after seven-item descriptives","Exclude before five-item EFA","Exclude before four-item EFA"),
+ Diagnostic=c("Percent at minimum (1)","Six-item MSA","Five-item ML loading"),
+ Observed=c(floor_pct,influence_msa,init_loading),
+ Interpretation=c("Inspect floor concentration; no automatic cutoff",if(influence_msa<.50)"MSA below .50" else "MSA not below .50",
+ if(abs(init_loading)<.30)"Absolute loading below .30" else "Absolute loading not below .30"))
+show_table(decisions);write_tsv(decisions,"siem_decision_review")
+```
+
+# Provisional four-item Interaction Quality mean
+
+The composite is the mean of intimacy, self-disclosure, partner disclosure and
+quality. None of these four items needs reversal. Require all four responses;
+do not substitute zero or average a smaller subset. The score ranges from 1–8.
+It is a proposed study-specific score, not a standard validated SIEM total.
+Raw alpha is calculated on these four items using complete cases, without
+automatic reversal. Factor-score adequacy above concerns regression factor
+scores; it must not be presented as reliability of this arithmetic mean.
+
+```{r composite}
+score <- rowMeans(scored[four],na.rm=FALSE)
+scores <- data.frame(participant_id=eligible$participant_id,siem_interaction_quality_mean=score)
+write.table(scores,file.path(sdirectory,"siem_scores.tsv"),sep="\t",quote=FALSE,row.names=FALSE,na="n/a")
+writeLines(c('{',' "participant_id": {"Description": "Participant identifier"},',
+ ' "siem_interaction_quality_mean": {"Description": "Provisional four-item interaction quality mean, 1 to 8; higher values indicate more positive interaction appraisal. n/a = missing."}','}'),file.path(sdirectory,"siem_scores.json"))
+composite <- describe(score,"Provisional four-item Interaction Quality")
+matrix4 <- stage_data$Four_items
+alpha <- if(var(rowSums(matrix4))>0)4/3*(1-sum(vapply(matrix4,var,numeric(1)))/var(rowSums(matrix4))) else NA_real_
+composite$N_alpha <- nrow(matrix4);composite$Raw_alpha <- alpha
+show_table(composite);write_tsv(composite,"siem_composite_descriptives")
+```
+
+# Plots and reproducible exports
+
+```{r output}
+png(file.path(fd,"siem_item_distributions.png"),width=1600,height=900,res=120);par(mfrow=c(2,4),mar=c(4,4,3,1))
+for(i in seq_along(items))barplot(tabulate(scored[[items[i]]],nbins=8),names.arg=1:8,main=labels[i],xlab="Analysis response",ylab="N",col="#A9C6D4")
+plot.new();dev.off()
+png(file.path(fd,"siem_composite_distribution.png"),width=1200,height=600,res=120);par(mfrow=c(1,2))
+hist(score,breaks=seq(.875,8.125,.25),main="Provisional Interaction Quality",xlab="Mean (1-8)",col="#A9C6D4")
+qqnorm(na.omit(score),main="Composite Q-Q plot");qqline(na.omit(score),col="#B85938");dev.off()
+tables <- list(Item_descriptives=table6,Composite=composite,Factorability=diagnostics,Item_MSA=item_msa,
+ Loadings=loadings,Model_fit=fit,Parallel_analysis=parallel_table,Score_adequacy=adequacy,
+ Decision_review=decisions,Correlations=correlations,Scoring_key=key,Sample_flow=flow)
+if(requireNamespace("writexl",quietly=TRUE))writexl::write_xlsx(tables,file.path(td,"siem_table6.xlsx")) else message("Excel not refreshed: install writexl and rerun; TSV outputs are current.")
+html_table <- function(d) {
+ for(v in names(d))if(is.numeric(d[[v]]))d[[v]] <- ifelse(is.na(d[[v]]),"n/a",format(signif(d[[v]],4),trim=TRUE))
+ paste0("<table><tr>",paste0("<th>",names(d),"</th>",collapse=""),"</tr>",paste(apply(d,1,function(r)paste0("<tr>",paste0("<td>",r,"</td>",collapse=""),"</tr>")),collapse=""),"</table>")
+}
+html <- c('<!doctype html><meta charset="utf-8"><title>SIEM staged analysis</title>',
+ '<style>body{font-family:Arial;margin:3em}table{border-collapse:collapse;margin:1em 0}td,th{padding:8px;border-bottom:1px solid #ddd}th{background:#e8eff2}img{max-width:100%}</style>',
+ '<h1>SIEM staged exploratory analysis</h1><p>Laboratory participants only. Four-item composite is provisional; fit and P values are unadjusted for dyad dependence.</p>')
+for(name in names(tables))html <- c(html,paste0('<h2>',name,'</h2>'),html_table(tables[[name]]))
+for(file in c("siem_item_distributions.png","siem_parallel_Five_items.png","siem_parallel_Four_items.png","siem_composite_distribution.png")){
+ html <- c(html,paste0('<img src="../../figures/SIEM/',file,'">'))
+ if(isTRUE(getOption("knitr.in.progress")))print(knitr::include_graphics(file.path(fd,file)))
+}
+writeLines(html,file.path(td,"siem_summary.html"))
+capture.output(sessionInfo(),file=file.path(td,"siem_session_info.txt"))
+files <- c("participants.tsv","phenotype/siem_items.tsv")
+write_tsv(data.frame(File=files,MD5=unname(tools::md5sum(file.path(root,files)))),"siem_input_hashes")
+```
+
+# Reference
+
+Berry, D. S., & Hansen, J. S. (1996). Positive affect, negative affect, and social
+interaction. *Journal of Personality and Social Psychology, 71*, 796–809.
+https://doi.org/10.1037/0022-3514.71.4.796
+
+Software: Revelle, W. *psych: Procedures for Psychological, Psychometric, and
+Personality Research*. The package version is recorded in session information.

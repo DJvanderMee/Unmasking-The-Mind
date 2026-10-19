@@ -1,0 +1,257 @@
+---
+title: "Interaction Affiliation and Rapport: staged exploratory analysis"
+output:
+  html_document:
+    toc: true
+    number_sections: true
+    code_folding: show
+params:
+  project_root: ".."
+  batch: "2025"
+  parallel_iterations: 1000
+  seed: 20251016
+---
+
+# Purpose and reading guide
+
+This report reproduces and checks the earlier exploration of the 13 Interaction
+Affiliation and Rapport items. It uses only laboratory-completed participants
+in pilot batch 2025. Questionnaire-only participants did not receive these items.
+
+The specified sequence is: describe 13 items; exclude friendliness and similar
+values for the 11-item model; set willingness for friendship aside for the
+10-item model; then set behavioural self-consistency aside for the 9-item model.
+The latter two items remain standalone measures. All 13 items remain shared.
+These are deliberate replications of earlier choices, not automatic selection.
+The report shows updated evidence even when it contradicts the earlier text.
+
+The six-item Interaction Quality and three-item Interpersonal Similarity means
+are provisional, study-specific composites. Same-sample selection is not
+independent validation. The sample is small, responses are ordinal and partners
+are dependent. Conventional ML tests and confidence intervals below are not
+adjusted for dyadic dependence. Standardisation does not remove skewness or
+ceiling effects and does not change Pearson correlations.
+
+## Running this report
+
+Keep the script in `code/`. In RStudio install `psych`, `writexl`, `rmarkdown`
+and `knitr`, then Knit. From the repository root you can also run:
+
+```r
+rmarkdown::render("code/IAR_scoring_and_descriptives.Rmd",
+  params=list(project_root=normalizePath("."),batch="2025"))
+```
+
+The companion `run_IAR_descriptives.R` executes these same calculation chunks
+without knitting. Excel requires writexl; other results still refresh if it is
+unavailable, with an explicit message. Factor analysis requires psych.
+
+# Read and validate the corrected item responses
+
+All items in the shared TSV use five categories, 1–5. The source SPSS stored
+partner2 categories as 2–6 despite labels numbered 1–5. Following the researcher's
+check of Qualtrics, subtracting one was confirmed as a source-coding correction
+and applied during item preparation. **Do not subtract one again here.**
+The awkwardness item retains its negative direction in the item file.
+
+```{r setup}
+if(!requireNamespace("psych",quietly=TRUE))stop("Install psych first.")
+if(is.null(params$parallel_iterations))params$parallel_iterations <- 1000L
+if(is.null(params$seed))params$seed <- 20251016L
+root <- normalizePath(params$project_root,mustWork=TRUE)
+td <- file.path(root,"results/tables/IAR");fd <- file.path(root,"results/figures/IAR")
+sdirectory <- file.path(root,"derivates/Questionnaire scores")
+for(p in c(td,fd,sdirectory))dir.create(p,recursive=TRUE,showWarnings=FALSE)
+read_tsv <- function(p)read.delim(p,na.strings="n/a",quote="",comment.char="",check.names=FALSE,stringsAsFactors=FALSE)
+write_tsv <- function(x,name)write.table(x,file.path(td,paste0(name,".tsv")),sep="\t",quote=FALSE,row.names=FALSE,na="n/a")
+show_table <- function(x){if(isTRUE(getOption("knitr.in.progress")))print(knitr::kable(x,digits=3,row.names=FALSE)) else print(x,row.names=FALSE)}
+items <- c(paste0("partner1_",1:6),paste0("partner2_",1:7))
+labels <- c("I liked my partner.","I enjoyed talking with my partner.","My partner was friendly.","My partner was talkative.","My partner was attractive.","My partner and I got along easily.","I would be friends with my partner outside the experiment.","We had similar values.","We had a lot in common.","Our personalities are similar.","Our interests are similar.","When interacting with my partner, I behaved like I normally do.","When interacting with my partner, I felt uncomfortable or awkward.")
+d <- read_tsv(file.path(root,"phenotype/iar_items.tsv"));people <- read_tsv(file.path(root,"participants.tsv"))
+if(!"participant_id" %in% names(people))names(people)[names(people)=="subject_id"] <- "participant_id"
+stopifnot(identical(names(d),c("participant_id",items)))
+for(x in list(d,people))stopifnot(!anyNA(x$participant_id),!anyDuplicated(x$participant_id))
+stopifnot(all(d$participant_id %in% people$participant_id))
+for(v in items)stopifnot(all(is.na(d[[v]])|d[[v]] %in% 1:5))
+eligible <- people[!is.na(people$batch)&as.character(people$batch)==as.character(params$batch)&!is.na(people$participation_type)&people$participation_type=="laboratory_completed",]
+idx <- match(eligible$participant_id,d$participant_id)
+original <- d[idx,items,drop=FALSE];rownames(original) <- NULL
+stopifnot(nrow(eligible)>0)
+```
+
+# Original item distributions and analysis scoring key
+
+Table 7 describes the corrected items in their original response direction,
+including awkwardness. All seven partner2 items were shifted by the same one
+point; this changes means but not correlations or SDs. Only awkwardness is
+reversed for the later models and Interaction Quality mean: `6 - response`.
+We never change its original wording to pretend a positive item was administered.
+Sample SD uses N−1; skewness and excess kurtosis use adjusted type-2 moments.
+
+```{r descriptives}
+describe <- function(x,label) {
+ missing <- sum(is.na(x));x <- x[!is.na(x)];n <- length(x);s <- if(n>1)sd(x) else NA_real_;sk <- ku <- NA_real_
+ if(n>2 && is.finite(s) && s>0) {z <- (x-mean(x))/s;sk <- n/((n-1)*(n-2))*sum(z^3)
+ if(n>3)ku <- n*(n+1)/((n-1)*(n-2)*(n-3))*sum(z^4)-3*(n-1)^2/((n-2)*(n-3))}
+ data.frame(Variable=label,N=n,Mean=if(n)mean(x) else NA_real_,Median=if(n)median(x) else NA_real_,SD=s,
+ Min=if(n)min(x) else NA_real_,Max=if(n)max(x) else NA_real_,Range=if(n)diff(range(x)) else NA_real_,Skewness=sk,Kurtosis=ku,Missing=missing)
+}
+table7 <- do.call(rbind,lapply(seq_along(items),function(i)cbind(Item=items[i],describe(original[[items[i]]],labels[i]))))
+scored <- original;scored$partner2_7 <- 6-original$partner2_7
+key <- data.frame(Item=items,Reverse=items=="partner2_7",Item_file_range="1-5")
+for(k in 1:5)key[[paste0("Response_",k,"_analysis")]] <- ifelse(key$Reverse,6-k,k)
+answered <- rowSums(!is.na(original))
+flow <- data.frame(Category=c("Eligible laboratory participants","No exit item row","Item row but no responses","Partial response","Complete 13-item response"),N=c(nrow(eligible),sum(is.na(idx)),sum(!is.na(idx)&answered==0),sum(answered>0&answered<13),sum(answered==13)))
+freq <- do.call(rbind,lapply(items,function(v)data.frame(Item=v,Response=1:5,N=tabulate(original[[v]],nbins=5))))
+show_table(table7);show_table(key);show_table(flow)
+write_tsv(table7,"iar_table7");write_tsv(key,"iar_scoring_key");write_tsv(flow,"iar_sample_flow");write_tsv(freq,"iar_item_frequencies")
+```
+
+# Reproduce the 11 → 10 → 9-item exploratory path
+
+The first model excludes friendliness and similar values, reflecting the earlier
+restricted-variance rationale. Inspect their frequencies in Table 7; do not claim
+that every item has a restricted observed range without checking it.
+The initial 11-item model uses the original awkwardness direction to reproduce
+the original negative loading. The 10-item model removes willingness for
+friendship and reverses awkwardness; the 9-item model additionally removes
+behavioural self-consistency. Reversal changes direction, not model fit.
+
+Each stage uses complete cases for its own items. KMO and Bartlett assess the
+correlation matrix. Parallel analysis is run at each stage (1,000 iterations,
+95th percentile, fixed seed). Two-factor ML models are fitted as the prespecified
+comparison even if parallel analysis recommends otherwise. Oblimin allows the
+factors to correlate. Factors are reordered and signs aligned using liking and
+having a lot in common as anchors, so tables can be compared across stages.
+
+```{r models}
+eleven <- setdiff(items,c("partner1_3","partner2_2"))
+ten <- setdiff(eleven,"partner2_1");nine <- setdiff(ten,"partner2_6")
+stages <- list(Eleven_items=eleven,Ten_items=ten,Nine_items=nine)
+models <- parallels <- datasets <- list()
+fits <- loads <- factorability <- msa <- cors <- pas <- residuals <- list()
+val <- function(z,i=1)if(length(z)>=i)as.numeric(z[i]) else NA_real_
+# Align only the displayed representation, preserving the fitted covariance.
+align <- function(m){
+ L <- unclass(m$loadings);order <- c(which.max(abs(L["partner1_1",])),which.min(abs(L["partner1_1",])))
+ L <- L[,order,drop=FALSE];P <- if(is.null(m$Phi))diag(2) else m$Phi[order,order]
+ signs <- sign(c(L["partner1_1",1],L["partner2_3",2]));signs[signs==0] <- 1
+ L <- sweep(L,2,signs,"*");P <- diag(signs)%*%P%*%diag(signs)
+ list(L=L,P=P)
+}
+options(mc.cores=1);set.seed(params$seed)
+for(name in names(stages)){
+ source <- if(name=="Eleven_items")original else scored
+ x <- source[complete.cases(source[stages[[name]]]),stages[[name]],drop=FALSE]
+ stopifnot(nrow(x)>ncol(x),all(vapply(x,sd,numeric(1))>0))
+ # z-scores reproduce the earlier workflow; cor(x) is already scale invariant.
+ x <- as.data.frame(scale(x));datasets[[name]] <- x;R <- cor(x)
+ stopifnot(min(eigen(R,symmetric=TRUE)$values)>0)
+ k <- psych::KMO(R);b <- psych::cortest.bartlett(R,n=nrow(x))
+ factorability[[name]] <- data.frame(Stage=name,N=nrow(x),Items=ncol(x),KMO=k$MSA,Bartlett_chisq=b$chisq,df=b$df,P_unadjusted=b$p.value)
+ msa[[name]] <- data.frame(Stage=name,Item=names(k$MSAi),MSA=unname(k$MSAi))
+ ij <- which(upper.tri(R),arr.ind=TRUE)
+ cors[[name]] <- data.frame(Stage=name,Item1=rownames(R)[ij[,1]],Item2=colnames(R)[ij[,2]],r=R[ij])
+ png(file.path(fd,paste0("iar_parallel_",name,".png")),1000,750,res=130)
+ pa <- psych::fa.parallel(x,fm="ml",fa="fa",n.iter=params$parallel_iterations,quant=.95,sim=TRUE,SMC=FALSE,main=name);dev.off()
+ parallels[[name]] <- pa
+ pas[[name]] <- data.frame(Stage=name,Factor=seq_len(ncol(x)),Observed=pa$fa.values,Simulated_mean=pa$fa.sim,Resampled_mean=pa$fa.simr,Simulated_95th=apply(pa$values[,paste0("Fsim",seq_len(ncol(x))),drop=FALSE],2,quantile,.95),Resampled_95th=apply(pa$values[,paste0("F",seq_len(ncol(x))),drop=FALSE],2,quantile,.95),Recommended_factors=pa$nfact)
+ m <- psych::fa(x,nfactors=2,fm="ml",rotate="oblimin",scores="regression");models[[name]] <- m
+ a <- align(m);L <- a$L;P <- a$P;h <- diag(L%*%P%*%t(L));res <- R-L%*%P%*%t(L)
+ loads[[name]] <- data.frame(Stage=name,Item=colnames(x),Interaction_quality=L[,1],Similarity=L[,2],Communality=h,Uniqueness=1-h,Complexity=as.numeric(m$complexity))
+ fits[[name]] <- data.frame(Stage=name,N=nrow(x),Items=ncol(x),RMSR=val(m$rms),Corrected_RMSR=val(m$crms),ML_chisq=val(m$STATISTIC),df=val(m$dof),P_unadjusted=val(m$PVAL),RMSEA=val(m$RMSEA),RMSEA_low=val(m$RMSEA,2),RMSEA_high=val(m$RMSEA,3),TLI=val(m$TLI),BIC=val(m$BIC),Factor_correlation=P[1,2],Boundary_uniqueness=sum(1-h<=.0051),Negative_uniqueness=sum(1-h<0))
+ residuals[[name]] <- data.frame(Stage=name,Item1=rownames(R)[ij[,1]],Item2=colnames(R)[ij[,2]],Residual=res[ij])
+ capture.output(print(m),file=file.path(td,paste0("iar_model_",name,".txt")))
+}
+loadings <- do.call(rbind,loads);fit <- do.call(rbind,fits);diagnostics <- do.call(rbind,factorability)
+item_msa <- do.call(rbind,msa);correlations <- do.call(rbind,cors);parallel_table <- do.call(rbind,pas);residual_table <- do.call(rbind,residuals)
+for(z in list(loadings,fit,diagnostics,parallel_table))show_table(z)
+```
+
+# Rotation comparison and checks of the earlier decisions
+
+Fit indices do not change under rotation of the same extracted solution.
+Compare pattern loadings, cross-loadings (both absolute loadings ≥ .30), and
+factor correlations instead. A pattern coefficient above 1 in an oblique model
+does not alone establish a Heywood case: inspect communalities and uniquenesses.
+A uniqueness near the lower fitting bound signals instability and is not evidence
+of an exceptionally good item. Report it transparently. The full loading tables
+retain small coefficients rather than hiding them.
+
+```{r rotations}
+rotation_models <- list();rotation_rows <- rotation_loadings <- list()
+for(rotation in c("oblimin","promax","varimax")){
+ m <- if(rotation=="oblimin")models$Nine_items else psych::fa(datasets$Nine_items,nfactors=2,fm="ml",rotate=rotation)
+ rotation_models[[rotation]] <- m;a <- align(m);L <- a$L;P <- a$P;h <- diag(L%*%P%*%t(L))
+ # For oblique factors these contributions use pattern * structure coefficients.
+ ss <- colSums(L*(L%*%P))
+ rotation_rows[[rotation]] <- data.frame(Rotation=rotation,RMSEA=val(m$RMSEA),TLI=val(m$TLI),RMSR=val(m$rms),Factor_correlation=P[1,2],SS_quality=ss[1],SS_similarity=ss[2],Cross_loadings=sum(rowSums(abs(L)>=.30)==2),Boundary_uniqueness=sum(1-h<=.0051),Negative_uniqueness=sum(1-h<0))
+ rotation_loadings[[rotation]] <- data.frame(Rotation=rotation,Item=rownames(L),Interaction_quality=L[,1],Similarity=L[,2],Communality=h,Uniqueness=1-h)
+}
+rotations <- do.call(rbind,rotation_rows);rotation_pattern <- do.call(rbind,rotation_loadings)
+friend <- loadings[loadings$Stage=="Eleven_items"&loadings$Item=="partner2_1",]
+local <- residual_table[residual_table$Stage=="Ten_items"&residual_table$Item1=="partner2_6"&residual_table$Item2=="partner2_7",]
+decisions <- data.frame(Item=c("partner1_3","partner2_2","partner2_1","partner2_6"),Action=c("Exclude from EFA; retain original item","Exclude from EFA; retain original item","Standalone friendship item","Standalone self-consistency item"),Diagnostic=c("Percent at top category","Percent at top category","Smaller absolute 11-item loading","10-item residual with awkwardness reversed"),Observed=c(100*mean(original$partner1_3==5,na.rm=TRUE),100*mean(original$partner2_2==5,na.rm=TRUE),min(abs(c(friend$Interaction_quality,friend$Similarity))),local$Residual))
+show_table(rotations);show_table(decisions)
+saveRDS(list(models=models,parallel=parallels,rotations=rotation_models),file.path(td,"iar_models.rds"))
+```
+
+# Provisional means and standalone items
+
+Interaction Quality is the mean of liking, enjoyment, talkativeness, attraction,
+getting along and **reversed awkwardness** (six items). Similarity is the mean
+of having a lot in common, similar personalities and similar interests (three
+items). Friendship and self-consistency retain their corrected 1–5 responses.
+These are arithmetic means, not regression factor scores. Require every item
+within each composite; do not impute or average a changing subset. Raw alpha
+uses those same items after the explicit reversal, without automatic key changes.
+Single-item measures have no Cronbach alpha.
+
+```{r scores}
+quality <- c("partner1_1","partner1_2","partner1_4","partner1_5","partner1_6","partner2_7")
+similarity <- c("partner2_3","partner2_4","partner2_5")
+scores <- data.frame(participant_id=eligible$participant_id,iar_interaction_quality_mean=rowMeans(scored[quality],na.rm=FALSE),iar_interpersonal_similarity_mean=rowMeans(scored[similarity],na.rm=FALSE),iar_willingness_friendship=scored$partner2_1,iar_behavioural_self_consistency=scored$partner2_6)
+alpha_raw <- function(x){x <- x[complete.cases(x),,drop=FALSE];k <- ncol(x);if(nrow(x)<2||var(rowSums(x))==0)return(NA_real_);k/(k-1)*(1-sum(vapply(x,var,numeric(1)))/var(rowSums(x)))}
+composite <- do.call(rbind,lapply(names(scores)[-1],function(v)describe(scores[[v]],v)))
+composite$Raw_alpha <- c(alpha_raw(scored[quality]),alpha_raw(scored[similarity]),NA,NA)
+show_table(composite)
+write.table(scores,file.path(sdirectory,"iar_scores.tsv"),sep="\t",quote=FALSE,row.names=FALSE,na="n/a")
+metadata <- c('"participant_id":{"Description":"Participant identifier"}',paste0('"',names(scores)[-1],'":{"Description":"',c('Provisional six-item Interaction Quality mean','Provisional three-item Interpersonal Similarity mean','Willingness for friendship','Behavioural self-consistency'),'; 1-5, higher = greater endorsement; n/a = missing."}'))
+writeLines(paste0('{',paste(metadata,collapse=','),'}'),file.path(sdirectory,"iar_scores.json"))
+```
+
+# Tables, figures and reproducibility
+
+The Excel workbook provides Table 7, full pattern loadings for Tables 8–10,
+rotation comparison for Table 11, composite descriptives and the supporting
+diagnostics. Numeric precision is retained; round only when reporting.
+Histograms and Q–Q plots describe distributions without establishing normality.
+
+```{r exports}
+tables <- list(Table7=table7,Composites=composite,Loadings=loadings,Model_fit=fit,Rotations=rotations,Rotation_loadings=rotation_pattern,Factorability=diagnostics,Item_MSA=item_msa,Parallel_analysis=parallel_table,Decision_review=decisions,Residuals=residual_table,Correlations=correlations,Scoring_key=key,Sample_flow=flow)
+for(name in names(tables))write_tsv(tables[[name]],paste0("iar_",tolower(name)))
+if(requireNamespace("writexl",quietly=TRUE))writexl::write_xlsx(tables,file.path(td,"iar_tables.xlsx")) else message("Excel not refreshed: install writexl and rerun. TSV results are current.")
+png(file.path(fd,"iar_item_distributions.png"),1800,1300,res=130);par(mfrow=c(4,4),mar=c(4,4,3,1))
+for(v in items)barplot(tabulate(original[[v]],nbins=5),names.arg=1:5,main=v,xlab="Original direction",ylab="N",col="#A9C6D4")
+dev.off()
+png(file.path(fd,"iar_score_distributions.png"),1400,1700,res=130);par(mfrow=c(4,2),mar=c(4,4,3,1))
+for(v in names(scores)[-1]){x <- na.omit(scores[[v]]);hist(x,breaks=seq(.9,5.1,.2),main=gsub("iar_","",v),xlab="Score (1-5)",col="#A9C6D4");qqnorm(x,main="Q-Q plot");qqline(x,col="#B85938")};dev.off()
+html_table <- function(d){for(v in names(d))if(is.numeric(d[[v]]))d[[v]] <- ifelse(is.na(d[[v]]),"n/a",format(signif(d[[v]],4),trim=TRUE));paste0('<table><tr>',paste0('<th>',names(d),'</th>',collapse=''),'</tr>',paste(apply(d,1,function(r)paste0('<tr>',paste0('<td>',r,'</td>',collapse=''),'</tr>')),collapse=''),'</table>')}
+html <- c('<!doctype html><meta charset="utf-8"><title>IAR analysis</title><style>body{font-family:Arial;margin:3em}table{border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #ddd}img{max-width:100%}</style><h1>IAR exploratory analysis</h1><p>Laboratory-only pilot. Provisional scores; conventional tests unadjusted for dyadic dependence.</p>')
+for(name in names(tables))html <- c(html,paste0('<h2>',name,'</h2>'),html_table(tables[[name]]))
+for(file in list.files(fd,pattern="png$")){html <- c(html,paste0('<img src="../../figures/IAR/',file,'">'));if(isTRUE(getOption("knitr.in.progress")))print(knitr::include_graphics(file.path(fd,file)))}
+writeLines(html,file.path(td,"iar_summary.html"))
+capture.output(sessionInfo(),file=file.path(td,"iar_session_info.txt"))
+files <- c("participants.tsv","phenotype/iar_items.tsv")
+write_tsv(data.frame(File=files,MD5=unname(tools::md5sum(file.path(root,files)))),"iar_input_hashes")
+```
+
+# Method references
+
+The item set was supplied by researchers and adapted for this study. An original
+published instrument source has not been established in the supplied materials;
+no standardized validation is claimed.
+
+Software definitions: [psych factor analysis documentation](https://personality-project.org/r/psych/help/fa.html)
+and [parallel analysis documentation](https://personality-project.org/r/psych/help/fa.parallel.html).
+The exact installed versions are saved with the outputs.

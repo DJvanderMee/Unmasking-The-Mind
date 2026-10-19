@@ -1,0 +1,249 @@
+---
+title: "Subjective Closeness Index: scoring and descriptive statistics"
+author: "Denise J. van der Mee"
+output:
+  html_document:
+    toc: true
+    number_sections: true
+    code_folding: show
+params:
+  project_root: ".."
+  batch: "2025"
+---
+
+# Purpose and running the analysis
+
+This report analyses the two Subjective Closeness Index (SCI) items collected
+immediately after the laboratory interaction. It reads `phenotype/sci_items.tsv`
+and uses `participants.tsv` to select laboratory-completed participants in batch
+2025. Questionnaire-only participants were not administered SCI and are excluded
+from both the analysis and its missing-data denominator.
+
+Keep this script in `code/` and click **Knit** in RStudio. Knitting requires
+`rmarkdown`, `knitr` and Pandoc. From the repository root, alternatively run:
+
+```r
+rmarkdown::render("code/SCI_scoring_and_descriptives.Rmd",
+  params = list(project_root = normalizePath("."), batch = "2025"))
+```
+
+The companion `run_SCI_descriptives.R` executes these same calculation chunks
+with base R. Excel export needs `writexl` (install once with
+`install.packages("writexl")`). All data and results are written relative to the
+repository root. The source item file is never changed.
+
+# Read and validate the original items
+
+The item responses retain their administered coding: 1 = not close at all,
+7 = very close. Values 2–6 are intermediate numbered options without additional
+verbal labels. Neither item is reversed. Missing values are stored as `n/a`.
+The participant identifier is the link between files; matching is by identifier,
+never by row position.
+
+```{r setup}
+root <- normalizePath(params$project_root, mustWork = TRUE)
+table_dir <- file.path(root, "results", "tables", "SCI")
+figure_dir <- file.path(root, "results", "figures", "SCI")
+score_dir <- file.path(root, "derivates", "Questionnaire scores")
+for (p in c(table_dir, figure_dir, score_dir)) dir.create(p, recursive=TRUE, showWarnings=FALSE)
+read_tsv <- function(p) read.delim(p, na.strings="n/a", quote="", comment.char="",
+  check.names=FALSE, stringsAsFactors=FALSE)
+write_tsv <- function(x,p) write.table(x,p,sep="\t",quote=FALSE,row.names=FALSE,na="n/a")
+show_table <- function(x) {
+  if (isTRUE(getOption("knitr.in.progress"))) print(knitr::kable(x,digits=3,row.names=FALSE))
+  else print(x,row.names=FALSE)
+}
+items <- read_tsv(file.path(root,"phenotype","sci_items.tsv"))
+people <- read_tsv(file.path(root,"participants.tsv"))
+if (!"participant_id" %in% names(people)) names(people)[names(people)=="subject_id"] <- "participant_id"
+stopifnot(identical(names(items),c("participant_id","sci_1","sci_2")))
+for (d in list(items, people)) {
+  stopifnot(!anyNA(d$participant_id), !any(d$participant_id==""), !anyDuplicated(d$participant_id))
+}
+stopifnot(all(items$participant_id %in% people$participant_id))
+for (v in c("sci_1","sci_2")) {
+  stopifnot(is.numeric(items[[v]]),all(is.na(items[[v]]) | items[[v]] %in% 1:7))
+}
+eligible <- people[!is.na(people$batch) & as.character(people$batch)==as.character(params$batch) &
+  !is.na(people$participation_type) & people$participation_type=="laboratory_completed",]
+stopifnot(nrow(eligible)>0)
+# Start with every eligible laboratory participant, including those without an item row.
+row_index <- match(eligible$participant_id,items$participant_id)
+analysis <- data.frame(participant_id=eligible$participant_id,
+  sci_1=items$sci_1[row_index],sci_2=items$sci_2[row_index])
+```
+
+# Document response availability
+
+The sample-flow table distinguishes an absent questionnaire row from a row with
+no SCI responses. Both are missing SCI data among laboratory participants.
+A person with only one answer remains visible but does not receive a composite.
+
+```{r availability}
+n_answered <- rowSums(!is.na(analysis[c("sci_1","sci_2")]))
+sample_flow <- data.frame(Category=c("Laboratory completed in selected batch",
+ "No SCI item-file row","Item row with both answers missing","One item answered",
+ "Both items answered"),
+ N=c(nrow(analysis),sum(is.na(row_index)),sum(!is.na(row_index)&n_answered==0),
+ sum(n_answered==1),sum(n_answered==2)))
+show_table(sample_flow)
+write_tsv(sample_flow,file.path(table_dir,"sci_sample_flow.tsv"))
+```
+
+# Calculate the SCI mean
+
+We use the arithmetic mean of the two items, keeping the composite on the 1–7
+response scale. Higher values indicate greater perceived closeness. This scoring
+choice is specified before inspecting the correlation. It does not depend on
+whether that correlation is statistically significant.
+
+Both items must be answered. `na.rm = FALSE` deliberately prevents a single
+answer from becoming a two-item composite. There is no imputation, reverse
+scoring or rescaling.
+
+```{r scoring}
+analysis$sci_mean <- rowMeans(analysis[c("sci_1","sci_2")],na.rm=FALSE)
+scores <- analysis[c("participant_id","sci_mean")]
+write_tsv(scores,file.path(score_dir,"sci_scores.tsv"))
+writeLines(c('{',
+ '  "participant_id": {"Description": "Participant identifier"},',
+ '  "sci_mean": {"Description": "Mean subjective closeness score, 1 to 7; higher values indicate greater closeness. n/a = missing."}',
+ '}'),file.path(score_dir,"sci_scores.json"))
+```
+
+# Describe the items and composite
+
+The table reports N, mean, median, sample standard deviation (denominator N−1),
+minimum, maximum, observed range, adjusted skewness and adjusted excess kurtosis.
+Excess kurtosis is zero for a normal distribution. These are type-2 adjusted
+moment estimates, consistent with the updated trait reports. The histogram and
+Q–Q plot help assess shape; the script does not declare the scores normal.
+
+```{r descriptives}
+describe <- function(x,label) {
+  missing <- sum(is.na(x)); x <- x[!is.na(x)]; n <- length(x)
+  s <- if(n>1) sd(x) else NA_real_
+  skew <- kurt <- NA_real_
+  if(n>2 && is.finite(s) && s>0) {
+    z <- (x-mean(x))/s
+    skew <- n/((n-1)*(n-2))*sum(z^3)
+    if(n>3) kurt <- n*(n+1)/((n-1)*(n-2)*(n-3))*sum(z^4) - 3*(n-1)^2/((n-2)*(n-3))
+  }
+  data.frame(Variable=label,N=n,Mean=if(n)mean(x) else NA_real_,
+    Median=if(n)median(x) else NA_real_,SD=s,Min=if(n)min(x) else NA_real_,
+    Max=if(n)max(x) else NA_real_,Range=if(n)diff(range(x)) else NA_real_,
+    Skewness=skew,Kurtosis=kurt,Missing=missing)
+}
+descriptives <- rbind(describe(analysis$sci_1,"SCI item 1"),
+  describe(analysis$sci_2,"SCI item 2"),describe(analysis$sci_mean,"SCI mean"))
+show_table(descriptives)
+write_tsv(descriptives,file.path(table_dir,"sci_descriptives.tsv"))
+```
+
+# Examine association and two-item reliability
+
+Pearson's r describes the association between the two items using participants
+with both answers. The conventional two-sided p value and Fisher 95% confidence
+interval assume independent participants. Interaction partners belong to dyads,
+so these conventional inferential quantities are explicitly labelled unadjusted
+for dyad dependence; they are not a dyad-adjusted hypothesis test.
+
+For this two-item measure, the Spearman–Brown coefficient is `2r / (1+r)`.
+Raw Cronbach's alpha is also reported for consistency with the other tables.
+It uses item variances and the variance of the two-item sum, not the composite
+as an additional item. Alpha and Spearman–Brown need not be identical when the
+two item variances differ. Neither coefficient establishes validity.
+
+```{r reliability}
+pairs <- analysis[complete.cases(analysis[c("sci_1","sci_2")]),c("sci_1","sci_2")]
+n <- nrow(pairs)
+r <- p_value <- lower <- upper <- alpha <- sb <- NA_real_
+if(n>=3 && all(vapply(pairs,sd,numeric(1))>0)) {
+  test <- cor.test(pairs$sci_1,pairs$sci_2,method="pearson")
+  r <- unname(test$estimate); p_value <- test$p.value
+  if(length(test$conf.int)==2) {lower <- test$conf.int[1]; upper <- test$conf.int[2]}
+  if(r > -1) sb <- 2*r/(1+r)
+  sum_variance <- var(rowSums(pairs))
+  if(sum_variance>0) alpha <- 2*(1-sum(vapply(pairs,var,numeric(1)))/sum_variance)
+}
+reliability <- data.frame(N_pairs=n,Pearson_r=r,df=if(n>=3)n-2 else NA_real_,
+ P_unadjusted=p_value,CI95_low_unadjusted=lower,CI95_high_unadjusted=upper,
+ Spearman_Brown=sb,Raw_alpha=alpha)
+show_table(reliability)
+write_tsv(reliability,file.path(table_dir,"sci_reliability.tsv"))
+```
+
+# Inspect distributions
+
+Each point in a Q–Q plot compares an observed score with a normal-distribution
+quantile. A bounded, two-item mean has only a small number of possible values;
+steps and ties are expected. Read these plots alongside the descriptive table.
+
+```{r figures}
+png(file.path(figure_dir,"sci_distributions.png"),width=1500,height=520,res=130)
+par(mfrow=c(1,3),mar=c(4,4,3,1))
+for(v in c("sci_1","sci_2","sci_mean")) {
+  x <- analysis[[v]]; x <- x[!is.na(x)]
+  if(length(x)) hist(x,breaks=seq(0.75,7.25,by=0.5),main=v,xlab="Closeness (1-7)",col="#A9C6D4",border="white")
+  else {plot.new();title(v)}
+}
+dev.off()
+png(file.path(figure_dir,"sci_qqplots.png"),width=1500,height=520,res=130)
+par(mfrow=c(1,3),mar=c(4,4,3,1))
+for(v in c("sci_1","sci_2","sci_mean")) {
+  x <- na.omit(analysis[[v]])
+  if(length(x)>1) {qqnorm(x,main=v,pch=19,col="#26495C");qqline(x,col="#B85938")}
+  else {plot.new();title(v)}
+}
+dev.off()
+if(isTRUE(getOption("knitr.in.progress"))) {
+  print(knitr::include_graphics(file.path(figure_dir,"sci_distributions.png")))
+  print(knitr::include_graphics(file.path(figure_dir,"sci_qqplots.png")))
+}
+```
+
+# Save the Excel table and a compact HTML report
+
+The Excel workbook contains descriptives, association/reliability and sample
+flow. Values remain numeric at full precision so they can be copied to Word.
+If `writexl` is unavailable, the TSV files still refresh, but an existing Excel
+workbook will not refresh: install the package and rerun before using that file.
+
+```{r exports}
+if(requireNamespace("writexl",quietly=TRUE)) {
+  writexl::write_xlsx(list(Descriptives=descriptives,Reliability=reliability,
+    Sample_flow=sample_flow),file.path(table_dir,"sci_table.xlsx"))
+} else message("Excel not refreshed: install writexl and rerun. TSV outputs are current.")
+html_table <- function(x) {
+  cells <- function(r) paste0("<tr>",paste0("<td>",r,"</td>",collapse=""),"</tr>")
+  y <- x
+  for(v in names(y)) if(is.numeric(y[[v]])) y[[v]] <- ifelse(is.na(y[[v]]),"n/a",format(signif(y[[v]],4),trim=TRUE))
+  paste0("<table><tr>",paste0("<th>",names(y),"</th>",collapse=""),"</tr>",
+    paste(apply(y,1,cells),collapse=""),"</table>")
+}
+writeLines(c('<!doctype html><meta charset="utf-8"><title>SCI results</title>',
+ '<style>body{font-family:Arial;margin:3em}table{border-collapse:collapse;margin:1em 0}td,th{padding:10px;border-bottom:1px solid #ddd;text-align:right}th{background:#e8eff2}img{max-width:100%}</style>',
+ '<h1>SCI: laboratory participants</h1>',paste0('<p>Batch ',params$batch,'. Both items required; no reverse scoring.</p>'),
+ '<h2>Response availability</h2>',html_table(sample_flow),'<h2>Descriptives</h2>',html_table(descriptives),
+ '<p>Kurtosis is adjusted excess kurtosis.</p><h2>Association and reliability</h2>',html_table(reliability),
+ '<p>P and confidence interval are conventional participant-level estimates, unadjusted for dyad dependence.</p>',
+ '<img src="../../figures/SCI/sci_distributions.png"><img src="../../figures/SCI/sci_qqplots.png">'),
+ file.path(table_dir,"sci_summary.html"))
+write_tsv(data.frame(File=c("participants.tsv","phenotype/sci_items.tsv"),
+ MD5=unname(tools::md5sum(file.path(root,c("participants.tsv","phenotype/sci_items.tsv"))))),
+ file.path(table_dir,"sci_input_hashes.tsv"))
+capture.output(sessionInfo(),file=file.path(table_dir,"sci_session_info.txt"))
+```
+
+# Measure reference and study adaptation
+
+Berscheid, E., Snyder, M., & Omoto, A. M. (1989). The Relationship Closeness
+Inventory: Assessing the closeness of interpersonal relationships. *Journal of
+Personality and Social Psychology, 57*(5), 792–807.
+https://doi.org/10.1037/0022-3514.57.5.792
+
+The SCI is distinct from the multi-item Relationship Closeness Inventory.
+The administered study wording refers to the person the participant just talked
+to. Exact English/Dutch wording, response anchors and source information are
+retained in the item codebook. Response selection and ID corrections belong in
+the cleaning notes; scoring is performed here from the prepared original items.
