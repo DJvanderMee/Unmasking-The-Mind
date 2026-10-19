@@ -1,0 +1,4 @@
+Item	Variable	N	Mean	Median	SD	Min	Max	Range	Skewness	Kurtosis	Missing
+autism_id_partner_chance	Partner Autistic Likelihood	45	32.3111111111111	17	33.8827002131969	0	100	100	0.912839927192228	-0.606003218585929	9
+autism_knowledge	Perceived Autism Knowledge	46	4.41304347826087	5	1.37559824491054	1	7	6	-0.479784162797612	-0.506709685843148	8
+autism_befriend	Openness to Autistic Friendship	46	7.78260869565217	8.5	1.4439612718454	4	9	5	-0.851422545188624	-0.352524478500765	8

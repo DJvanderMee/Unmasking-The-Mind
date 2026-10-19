@@ -1,0 +1,4 @@
+Item	Variable	N	Mean	Median	SD	Min	Max	Range	Skewness	Kurtosis	Missing
+stress_baseline	Pre-interaction Momentary Stress	42	2.5952380952381	2	1.39789953596805	1	7	6	1.06007061011084	1.10182694417889	12
+stress_after_convo	Post-interaction Momentary Stress	38	2.07894736842105	2	1.07506326519981	1	5	4	1.35128600868708	1.56704004688644	16
+stress_convo_retrospect	Retrospective Interaction Stress	46	2.02173913043478	2	1.37419278018095	1	7	6	1.89309618103412	3.92684131888189	8
