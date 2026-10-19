@@ -1,0 +1,3 @@
+Method	N_pairs	Correlation	df	P_unadjusted	CI95_low_unadjusted	CI95_high_unadjusted
+Pearson	21	0.744656420494834	19	0.000108006861543418	0.46123864717435	0.890185616532933
+Spearman	21	0.72494398772399	n/a	0.000201039438218625	n/a	n/a

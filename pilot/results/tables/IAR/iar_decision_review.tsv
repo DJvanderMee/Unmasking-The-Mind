@@ -1,0 +1,5 @@
+Item	Action	Diagnostic	Observed
+partner1_3	Exclude from EFA; retain original item	Percent at top category	80.4347826086957
+partner2_2	Exclude from EFA; retain original item	Percent at top category	13.0434782608696
+partner2_1	Standalone friendship item	Smaller absolute 11-item loading	0.45380544905915
+partner2_6	Standalone self-consistency item	10-item residual with awkwardness reversed	0.225688135117354

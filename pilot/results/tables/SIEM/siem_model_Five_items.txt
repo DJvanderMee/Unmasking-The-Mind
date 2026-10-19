@@ -1,0 +1,36 @@
+Factor Analysis using method =  ml
+Call: psych::fa(r = x, nfactors = 1, rotate = "none", scores = "regression", 
+    warnings = TRUE, fm = "ml")
+Standardized loadings (pattern matrix) based upon correlation matrix
+          ML1     h2   u2 com
+SIEM1_1  0.62 0.3905 0.61   1
+SIEM23_1 0.92 0.8447 0.16   1
+SIEM23_2 0.80 0.6443 0.36   1
+SIEM4_1  0.67 0.4533 0.55   1
+SIEM5_1  0.08 0.0059 0.99   1
+
+                ML1
+SS loadings    2.34
+Proportion Var 0.47
+
+Mean item complexity =  1
+Test of the hypothesis that 1 factor is sufficient.
+
+df null model =  10  with the objective function =  1.82 with Chi Square =  77.51
+df of  the model are 5  and the objective function was  0.1 
+
+The root mean square of the residuals (RMSR) is  0.06 
+The df corrected root mean square of the residuals is  0.09 
+
+The harmonic n.obs is  46 with the empirical chi square  1.66  with prob <  0.89 
+The total n.obs was  46  with Likelihood Chi Square =  4.08  with prob <  0.54 
+
+Tucker Lewis Index of factoring reliability =  1.028
+RMSEA index =  0  and the 90 % confidence intervals are  0 0.187
+BIC =  -15.06
+Fit based upon off diagonal values = 0.98
+Measures of factor score adequacy             
+                                                   ML1
+Correlation of (regression) scores with factors   0.95
+Multiple R square of scores with factors          0.90
+Minimum correlation of possible factor scores     0.79

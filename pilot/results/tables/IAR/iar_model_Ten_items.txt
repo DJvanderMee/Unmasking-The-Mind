@@ -1,0 +1,49 @@
+Factor Analysis using method =  ml
+Call: psych::fa(r = x, nfactors = 2, rotate = "oblimin", scores = "regression", 
+    fm = "ml")
+Standardized loadings (pattern matrix) based upon correlation matrix
+             ML2   ML1   h2    u2 com
+partner1_1  0.95  0.02 0.92 0.084 1.0
+partner1_2  0.96 -0.10 0.84 0.158 1.0
+partner1_4  0.56  0.05 0.34 0.662 1.0
+partner1_5  0.44  0.11 0.26 0.743 1.1
+partner1_6  0.75  0.29 0.86 0.135 1.3
+partner2_3 -0.04  1.02 1.00 0.005 1.0
+partner2_4  0.20  0.65 0.59 0.409 1.2
+partner2_5  0.07  0.60 0.41 0.592 1.0
+partner2_6  0.82 -0.02 0.66 0.336 1.0
+partner2_7  0.79 -0.04 0.59 0.407 1.0
+
+                       ML2  ML1
+SS loadings           4.40 2.07
+Proportion Var        0.44 0.21
+Cumulative Var        0.44 0.65
+Proportion Explained  0.68 0.32
+Cumulative Proportion 0.68 1.00
+
+ With factor correlations of 
+     ML2  ML1
+ML2 1.00 0.51
+ML1 0.51 1.00
+
+Mean item complexity =  1.1
+Test of the hypothesis that 2 factors are sufficient.
+
+df null model =  45  with the objective function =  8.64 with Chi Square =  352.92
+df of  the model are 26  and the objective function was  1.24 
+
+The root mean square of the residuals (RMSR) is  0.06 
+The df corrected root mean square of the residuals is  0.08 
+
+The harmonic n.obs is  46 with the empirical chi square  7.64  with prob <  1 
+The total n.obs was  46  with Likelihood Chi Square =  48.89  with prob <  0.0043 
+
+Tucker Lewis Index of factoring reliability =  0.866
+RMSEA index =  0.137  and the 90 % confidence intervals are  0.077 0.2
+BIC =  -50.66
+Fit based upon off diagonal values = 0.99
+Measures of factor score adequacy             
+                                                   ML2  ML1
+Correlation of (regression) scores with factors   0.97 0.99
+Multiple R square of scores with factors          0.95 0.99
+Minimum correlation of possible factor scores     0.89 0.98

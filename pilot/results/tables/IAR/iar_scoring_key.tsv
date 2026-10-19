@@ -1,0 +1,14 @@
+Item	Reverse	Item_file_range	Response_1_analysis	Response_2_analysis	Response_3_analysis	Response_4_analysis	Response_5_analysis
+partner1_1	FALSE	1-5	1	2	3	4	5
+partner1_2	FALSE	1-5	1	2	3	4	5
+partner1_3	FALSE	1-5	1	2	3	4	5
+partner1_4	FALSE	1-5	1	2	3	4	5
+partner1_5	FALSE	1-5	1	2	3	4	5
+partner1_6	FALSE	1-5	1	2	3	4	5
+partner2_1	FALSE	1-5	1	2	3	4	5
+partner2_2	FALSE	1-5	1	2	3	4	5
+partner2_3	FALSE	1-5	1	2	3	4	5
+partner2_4	FALSE	1-5	1	2	3	4	5
+partner2_5	FALSE	1-5	1	2	3	4	5
+partner2_6	FALSE	1-5	1	2	3	4	5
+partner2_7	TRUE	1-5	5	4	3	2	1

@@ -1,0 +1,4 @@
+Item	Planned_action	Diagnostic	Observed	Interpretation
+Conflict	Exclude after seven-item descriptives	Percent at minimum (1)	93.4782608695652	Inspect floor concentration; no automatic cutoff
+Influence	Exclude before five-item EFA	Six-item MSA	0.34197300417032	MSA below .50
+Initiation	Exclude before four-item EFA	Five-item ML loading	0.0765253200093288	Absolute loading below .30

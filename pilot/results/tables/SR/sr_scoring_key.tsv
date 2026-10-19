@@ -1,0 +1,10 @@
+Item	Reverse	Item_file_range	Response_1_analysis	Response_2_analysis	Response_3_analysis	Response_4_analysis	Response_5_analysis	Response_6_analysis	Response_7_analysis
+sr_1	FALSE	1-7	1	2	3	4	5	6	7
+sr_2	FALSE	1-7	1	2	3	4	5	6	7
+sr_3	TRUE	1-7	7	6	5	4	3	2	1
+sr_4	TRUE	1-7	7	6	5	4	3	2	1
+sr_5	FALSE	1-7	1	2	3	4	5	6	7
+sr_6	TRUE	1-7	7	6	5	4	3	2	1
+sr_7	TRUE	1-7	7	6	5	4	3	2	1
+sr_8	FALSE	1-7	1	2	3	4	5	6	7
+sr_9	FALSE	1-7	1	2	3	4	5	6	7

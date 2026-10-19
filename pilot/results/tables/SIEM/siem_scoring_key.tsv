@@ -1,0 +1,8 @@
+Item	Label	Reverse	Included_in_composite	Original_1_analysis	Original_2_analysis	Original_3_analysis	Original_4_analysis	Original_5_analysis	Original_6_analysis	Original_7_analysis	Original_8_analysis
+SIEM1_1	Intimacy	FALSE	TRUE	1	2	3	4	5	6	7	8
+SIEM23_1	Self-disclosure	FALSE	TRUE	1	2	3	4	5	6	7	8
+SIEM23_2	Partner disclosure	FALSE	TRUE	1	2	3	4	5	6	7	8
+SIEM23_3	Conflict	FALSE	FALSE	1	2	3	4	5	6	7	8
+SIEM4_1	Quality	FALSE	TRUE	1	2	3	4	5	6	7	8
+SIEM5_1	Initiation by self	TRUE	FALSE	8	7	6	5	4	3	2	1
+SIEM6_1	Influence by self	TRUE	FALSE	8	7	6	5	4	3	2	1
