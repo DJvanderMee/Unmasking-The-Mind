@@ -1,0 +1,44 @@
+participant_id	source_row	StartDate	EndDate	sci_1	sci_2	retained	reason
+sub-utm500	1	2025-08-25 07:57:36	2025-08-25 08:21:45	1.0	1.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm466	2	2025-08-25 08:23:04	2025-08-25 08:30:27	2.0	2.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm366	4	2025-11-07 04:20:39	2025-11-07 04:44:06	n/a	n/a	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm156	5	2025-11-07 04:52:52	2025-11-07 05:00:05	5.0	4.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm082	6	2025-11-11 05:55:08	2025-11-11 06:14:44	n/a	n/a	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm023	7	2025-11-11 06:30:37	2025-11-11 06:40:15	2.0	2.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm316	11	2025-11-13 04:54:33	2025-11-13 05:12:45	1.0	2.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm316	19	2025-11-13 04:41:33	2025-11-13 04:43:55	n/a	n/a	False	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm028	12	2025-11-13 05:15:23	2025-11-13 05:33:13	1.0	2.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm411	13	2025-11-18 06:24:31	2025-11-18 06:51:33	3.0	3.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm381	14	2025-11-18 06:52:41	2025-11-18 07:06:27	2.0	2.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm164	15	2025-11-19 04:03:28	2025-11-19 04:33:09	4.0	4.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm009	16	2025-11-19 04:33:12	2025-11-19 04:52:29	2.0	1.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm144	17	2025-11-20 03:40:28	2025-11-20 04:04:24	4.0	4.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm006	18	2025-11-20 04:11:14	2025-11-20 04:25:36	2.0	3.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm326	20	2025-11-25 06:04:39	2025-11-25 06:19:39	5.0	5.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm290	21	2025-11-25 06:27:22	2025-11-25 06:39:00	1.0	1.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm494	22	2025-12-08 05:51:28	2025-12-08 06:16:14	2.0	2.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm494	23	2025-12-08 06:19:35	2025-12-08 06:31:14	2.0	2.0	False	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm399	24	2025-12-14 03:39:02	2025-12-14 04:07:43	2.0	4.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm200	25	2025-12-14 04:15:15	2025-12-14 04:32:58	2.0	2.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm475	26	2025-12-15 03:51:12	2025-12-15 04:12:42	2.0	2.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm312	27	2025-12-15 04:19:26	2025-12-15 04:36:06	3.0	3.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm263	28	2025-12-16 03:44:20	2025-12-16 04:12:50	2.0	2.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm072	29	2025-12-16 04:19:45	2025-12-16 04:32:06	4.0	3.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm184	30	2026-01-13 04:17:15	2026-01-13 04:35:51	3.0	2.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm032	31	2026-01-13 04:39:16	2026-01-13 04:56:36	2.0	5.0	True	Researcher confirmed 13 January submission; exclude 14 January submission.
+sub-utm032	32	2026-01-13 04:36:44	2026-01-14 06:39:32	2.0	2.0	False	Researcher confirmed 13 January submission; exclude 14 January submission.
+sub-utm201	33	2026-01-14 06:45:48	2026-01-14 06:55:01	2.0	2.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm197	34	2026-01-16 05:55:27	2026-01-16 06:09:42	6.0	6.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm171	35	2026-01-16 06:14:40	2026-01-16 06:27:09	5.0	4.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm403	36	2026-01-20 05:40:29	2026-01-20 06:12:20	2.0	2.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm099	37	2026-01-20 06:12:23	2026-01-20 06:29:35	1.0	1.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm446	38	2026-01-21 03:52:35	2026-01-21 04:11:50	3.0	3.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm166	39	2026-01-21 04:16:06	2026-01-21 04:26:56	4.0	5.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm309	40	2026-01-26 06:11:45	2026-01-26 06:40:47	2.0	1.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm108	41	2026-01-26 06:43:54	2026-01-26 07:02:14	2.0	2.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm384	42	2026-02-13 04:03:12	2026-02-13 04:22:09	3.0	2.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm178	43	2026-02-13 04:22:11	2026-02-13 04:39:53	2.0	2.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm286	44	2026-02-20 08:22:10	2026-02-20 08:36:29	1.0	1.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm190	45	2026-02-20 08:39:40	2026-02-20 08:51:30	2.0	1.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm115	46	2026-02-26 06:58:20	2026-02-26 07:17:25	1.0	1.0	True	First submitted nonempty SCI response, or first empty record if no answers.
+sub-utm103	47	2026-02-26 07:19:09	2026-02-26 07:29:07	2.0	1.0	True	First submitted nonempty SCI response, or first empty record if no answers.
