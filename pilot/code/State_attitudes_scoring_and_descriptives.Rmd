@@ -1,0 +1,134 @@
+---
+title: "State experience and autism perceptions: descriptive statistics"
+output:
+  html_document:
+    toc: true
+    number_sections: true
+    code_folding: show
+params:
+  project_root: ".."
+  batch: "2025"
+---
+
+# Purpose and inputs
+
+This script describes three stress items and three separate closed-response
+autism perception items among laboratory-completed participants. No total score,
+reverse scoring, factor analysis or internal-consistency coefficient applies.
+The retrospective stress item is kept separate from momentary stress. Baseline
+and retrospective stress use 1–7; immediate post-interaction stress uses 1–6.
+Raw pre/post differences do not represent change on an identical scale.
+Friendship uses the confirmed one-to-one 1–10 coding. No responses are rescaled.
+
+Open this file in RStudio and Knit. Install rmarkdown and knitr for knitting,
+and writexl for Excel output. The companion runner evaluates these same chunks
+using base R. From the repository root:
+
+```r
+rmarkdown::render("code/State_attitudes_scoring_and_descriptives.Rmd",
+ params=list(project_root=normalizePath("."),batch="2025"))
+```
+
+```{r setup}
+root <- normalizePath(params$project_root,mustWork=TRUE)
+td <- file.path(root,"results/tables/State_attitudes");fd <- file.path(root,"results/figures/State_attitudes")
+sdirectory <- file.path(root,"derivates/Questionnaire scores")
+for(p in c(td,fd,sdirectory))dir.create(p,recursive=TRUE,showWarnings=FALSE)
+read_tsv <- function(p)read.delim(p,na.strings="n/a",quote="\"",comment.char="",check.names=FALSE,stringsAsFactors=FALSE)
+write_tsv <- function(x,name)write.table(x,file.path(td,paste0(name,".tsv")),sep="\t",quote=FALSE,row.names=FALSE,na="n/a")
+show_table <- function(x){if(isTRUE(getOption("knitr.in.progress")))print(knitr::kable(x,digits=3,row.names=FALSE)) else print(x,row.names=FALSE)}
+p <- read_tsv(file.path(root,"participants.tsv"));if(!"participant_id" %in% names(p))names(p)[names(p)=="subject_id"] <- "participant_id"
+eligible <- p[!is.na(p$batch)&as.character(p$batch)==as.character(params$batch)&!is.na(p$participation_type)&p$participation_type=="laboratory_completed",]
+stress <- read_tsv(file.path(root,"phenotype/stress_items.tsv"));att <- read_tsv(file.path(root,"phenotype/autism_perceptions_items.tsv"))
+for(x in list(p,stress,att))stopifnot(!anyNA(x$participant_id),!anyDuplicated(x$participant_id))
+for(x in list(stress,att))stopifnot(all(x$participant_id %in% p$participant_id))
+sv <- c("stress_baseline","stress_after_convo","stress_convo_retrospect")
+av <- c("autism_id_partner_chance","autism_knowledge","autism_befriend")
+x <- stress[match(eligible$participant_id,stress$participant_id),sv,drop=FALSE]
+y <- att[match(eligible$participant_id,att$participant_id),av,drop=FALSE]
+limits <- list(stress_baseline=1:7,stress_after_convo=1:6,stress_convo_retrospect=1:7,autism_id_partner_chance=0:100,autism_knowledge=1:7,autism_befriend=1:10)
+for(v in sv)stopifnot(all(is.na(x[[v]])|x[[v]] %in% limits[[v]]))
+for(v in av)stopifnot(all(is.na(y[[v]])|y[[v]] %in% limits[[v]]))
+```
+
+# Tables 17 and 18
+
+Missing counts use all laboratory-completed participants in the selected batch,
+including those without a record for an instrument. Questionnaire-only people
+are not counted as missing. Each item uses its available responses. SD uses N−1;
+skewness and excess kurtosis use adjusted type-2 moments. All statistics are
+stored at full precision; round only for display or reporting.
+
+```{r descriptives}
+describe <- function(x,label) {
+ missing <- sum(is.na(x));x <- x[!is.na(x)];n <- length(x);s <- if(n>1)sd(x) else NA_real_;sk <- ku <- NA_real_
+ if(n>2 && is.finite(s) && s>0) {z <- (x-mean(x))/s;sk <- n/((n-1)*(n-2))*sum(z^3)
+ if(n>3)ku <- n*(n+1)/((n-1)*(n-2)*(n-3))*sum(z^4)-3*(n-1)^2/((n-2)*(n-3))}
+ data.frame(Variable=label,N=n,Mean=if(n)mean(x) else NA_real_,Median=if(n)median(x) else NA_real_,SD=s,
+ Min=if(n)min(x) else NA_real_,Max=if(n)max(x) else NA_real_,Range=if(n)diff(range(x)) else NA_real_,Skewness=sk,Kurtosis=ku,Missing=missing)
+}
+sl <- c("Pre-interaction Momentary Stress","Post-interaction Momentary Stress","Retrospective Interaction Stress")
+al <- c("Partner Autistic Likelihood","Perceived Autism Knowledge","Openness to Autistic Friendship")
+table17 <- do.call(rbind,lapply(seq_along(sv),function(i)cbind(Item=sv[i],describe(x[[sv[i]]],sl[i]))))
+table18 <- do.call(rbind,lapply(seq_along(av),function(i)cbind(Item=av[i],describe(y[[av[i]]],al[i]))))
+show_table(table17);show_table(table18)
+```
+
+# Table 19: the researcher's existing manual coding
+
+The input coding file records the researcher's binary category assignments.
+This script counts those assignments; it does not infer categories from text.
+Each nonempty answer must have exactly one coding row, and each coding row must
+belong to an eligible respondent with a nonempty answer. Multiple categories may
+apply. A response assigned zero categories remains part of the denominator.
+Participants without text are missing, not zero, on the coded category variables.
+
+```{r manual_coding}
+codes <- read_tsv(file.path(root,"documentation/Source_Selection/autism_manual_coding.tsv"))
+stopifnot(!anyNA(codes$participant_id),!anyDuplicated(codes$participant_id))
+has_text <- !is.na(att$autism_id_partner_text)&nzchar(trimws(att$autism_id_partner_text))
+respondents <- att$participant_id[has_text&att$participant_id %in% eligible$participant_id]
+codes <- codes[codes$participant_id %in% eligible$participant_id,,drop=FALSE]
+stopifnot(setequal(codes$participant_id,respondents))
+categories <- c("eye_contact","verbal_communication","focused_interests","autism_explicitly_discussed","body_language","stimming","rapport")
+labels <- c("Eye-contact differences or difficulties","Verbal communication differences or difficulties","Focused or special interests","Autism explicitly discussed","Body-language differences","Perceived stimming","Rapport")
+for(v in categories)stopifnot(!anyNA(codes[[v]]),all(codes[[v]] %in% 0:1))
+table19 <- data.frame(Category=labels,N=vapply(codes[categories],sum,numeric(1)),Percent_responses=100*vapply(codes[categories],sum,numeric(1))/length(respondents),N_responses=length(respondents),row.names=NULL)
+show_table(table19)
+```
+
+# Separate score exports
+
+The six numeric single-item scores are identity copies of their prepared item
+responses. No composite or change score is created. Manual category indicators
+are copied from the researcher's assignments; missing answers remain n/a.
+
+```{r scores}
+ss <- data.frame(participant_id=eligible$participant_id,x)
+aa <- data.frame(participant_id=eligible$participant_id,y)
+cc <- data.frame(participant_id=eligible$participant_id,codes[match(eligible$participant_id,codes$participant_id),categories,drop=FALSE])
+for(pair in list(list(ss,"stress_scores"),list(aa,"autism_perceptions_scores"),list(cc,"autism_response_categories")))write.table(pair[[1]],file.path(sdirectory,paste0(pair[[2]],".tsv")),sep="\t",quote=FALSE,row.names=FALSE,na="n/a")
+# Save the matching labels and codes alongside each score file.
+writeLines("{\n  \"participant_id\": {\n    \"Description\": \"Participant identifier\"\n  },\n  \"stress_baseline\": {\n    \"Description\": \"How would you rate the amount of stress in right now?\",\n    \"Levels\": {\n      \"1\": \"Geen stress / No stress\",\n      \"2\": \"2\",\n      \"3\": \"3\",\n      \"4\": \"4\",\n      \"5\": \"5\",\n      \"6\": \"6\",\n      \"7\": \"Extreme stress\",\n      \"n/a\": \"Missing response\"\n    }\n  },\n  \"stress_after_convo\": {\n    \"Description\": \"How would you rate the amount of stress in right now?\",\n    \"Levels\": {\n      \"1\": \"Geen stress / No stress\",\n      \"2\": \"2\",\n      \"3\": \"3\",\n      \"4\": \"4\",\n      \"5\": \"5\",\n      \"6\": \"Extreme stress\",\n      \"n/a\": \"Missing response\"\n    }\n  },\n  \"stress_convo_retrospect\": {\n    \"Description\": \"How would you rate the amount of stress experienced during the social interaction?\",\n    \"Levels\": {\n      \"1\": \"Geen stress / No stress\",\n      \"2\": \"2\",\n      \"3\": \"3\",\n      \"4\": \"4\",\n      \"5\": \"5\",\n      \"6\": \"6\",\n      \"7\": \"Extreme stress\",\n      \"n/a\": \"Missing response\"\n    }\n  }\n}",file.path(sdirectory,"stress_scores.json"),useBytes=TRUE)
+writeLines("{\n  \"participant_id\": {\n    \"Description\": \"Participant identifier\"\n  },\n  \"autism_id_partner_chance\": {\n    \"Description\": \"Based on your conversation, what do you estimate is the probability (in %) that your conversation partner is autistic?\",\n    \"Units\": \"percent\",\n    \"Levels\": {\n      \"n/a\": \"Missing response\"\n    }\n  },\n  \"autism_knowledge\": {\n    \"Description\": \"How much do you think you know about autism?\",\n    \"Levels\": {\n      \"1\": \"Ik weet niks over autisme/ I know nothing about autism\",\n      \"2\": \"2\",\n      \"3\": \"3\",\n      \"4\": \"4\",\n      \"5\": \"5\",\n      \"6\": \"6\",\n      \"7\": \"Ik beschou mijzelf als een autisme expert / I consider myself an autism expert\",\n      \"n/a\": \"Missing response\"\n    }\n  },\n  \"autism_befriend\": {\n    \"Description\": \"Do you think you could be close friends with someone who is autistic?\",\n    \"Levels\": {\n      \"1\": \"Absoluut niet / Absolutely not\",\n      \"2\": \"2\",\n      \"3\": \"3\",\n      \"4\": \"4\",\n      \"5\": \"5\",\n      \"6\": \"6\",\n      \"7\": \"7\",\n      \"8\": \"8\",\n      \"9\": \"9\",\n      \"10\": \"Zeer waarschijnlijk / Very likely\",\n      \"n/a\": \"Missing response\"\n    }\n  }\n}",file.path(sdirectory,"autism_perceptions_scores.json"),useBytes=TRUE)
+writeLines("{\n  \"participant_id\": {\n    \"Description\": \"Participant identifier\"\n  },\n  \"eye_contact\": {\n    \"Description\": \"Eye-contact differences or difficulties\",\n    \"Levels\": {\n      \"0\": \"Category absent\",\n      \"1\": \"Category present\",\n      \"n/a\": \"No response\"\n    }\n  },\n  \"verbal_communication\": {\n    \"Description\": \"Verbal communication differences or difficulties\",\n    \"Levels\": {\n      \"0\": \"Category absent\",\n      \"1\": \"Category present\",\n      \"n/a\": \"No response\"\n    }\n  },\n  \"focused_interests\": {\n    \"Description\": \"Focused or special interests\",\n    \"Levels\": {\n      \"0\": \"Category absent\",\n      \"1\": \"Category present\",\n      \"n/a\": \"No response\"\n    }\n  },\n  \"autism_explicitly_discussed\": {\n    \"Description\": \"Autism explicitly discussed\",\n    \"Levels\": {\n      \"0\": \"Category absent\",\n      \"1\": \"Category present\",\n      \"n/a\": \"No response\"\n    }\n  },\n  \"body_language\": {\n    \"Description\": \"Body-language differences\",\n    \"Levels\": {\n      \"0\": \"Category absent\",\n      \"1\": \"Category present\",\n      \"n/a\": \"No response\"\n    }\n  },\n  \"stimming\": {\n    \"Description\": \"Perceived stimming\",\n    \"Levels\": {\n      \"0\": \"Category absent\",\n      \"1\": \"Category present\",\n      \"n/a\": \"No response\"\n    }\n  },\n  \"rapport\": {\n    \"Description\": \"Rapport\",\n    \"Levels\": {\n      \"0\": \"Category absent\",\n      \"1\": \"Category present\",\n      \"n/a\": \"No response\"\n    }\n  }\n}",file.path(sdirectory,"autism_response_categories.json"),useBytes=TRUE)
+
+```
+
+# Outputs and distributions
+
+These descriptive plots do not test hypotheses or imply normality. No paired
+stress comparison is calculated because the two momentary response scales differ.
+The saved Excel tables are numeric and can be copied into Word.
+
+```{r output}
+tables <- list(Table17=table17,Table18=table18,Table19=table19)
+for(name in names(tables))write_tsv(tables[[name]],paste0("state_",tolower(name)))
+if(requireNamespace("writexl",quietly=TRUE))writexl::write_xlsx(tables,file.path(td,"state_attitudes_tables.xlsx")) else message("Excel not refreshed: install writexl and rerun. TSV outputs are current.")
+png(file.path(fd,"state_attitudes_distributions.png"),1500,1000,res=130);par(mfrow=c(2,3),mar=c(4,4,3,1))
+for(v in sv)hist(x[[v]],breaks=seq(.5,8.5,1),main=v,xlab="Response",col="#A9C6D4")
+for(v in av)hist(y[[v]],main=v,xlab="Response",col="#A9C6D4");dev.off()
+capture.output(sessionInfo(),file=file.path(td,"state_session_info.txt"))
+inputs <- c("participants.tsv","phenotype/stress_items.tsv","phenotype/autism_perceptions_items.tsv","documentation/Source_Selection/autism_manual_coding.tsv")
+write_tsv(data.frame(File=inputs,MD5=unname(tools::md5sum(file.path(root,inputs)))),"state_input_hashes")
+```
