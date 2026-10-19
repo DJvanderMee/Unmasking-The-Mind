@@ -1,0 +1,4 @@
+{
+ "participant_id": {"Description": "Participant identifier"},
+ "siem_interaction_quality_mean": {"Description": "Provisional four-item interaction quality mean, 1 to 8; higher values indicate more positive interaction appraisal. n/a = missing."}
+}

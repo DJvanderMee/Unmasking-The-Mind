@@ -1,0 +1,4 @@
+{
+  "participant_id": {"Description": "Participant identifier"},
+  "sci_mean": {"Description": "Mean subjective closeness score, 1 to 7; higher values indicate greater closeness. n/a = missing."}
+}
