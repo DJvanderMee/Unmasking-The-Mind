@@ -1,0 +1,5 @@
+{
+  "participant_id": {"Description": "Participant identifier"},
+  "ios_score": {"Description": "IOS diagram number, unchanged from the item response; higher values indicate greater overlap.",
+    "Levels": {"1": "Diagram 1", "2": "Diagram 2", "3": "Diagram 3", "4": "Diagram 4", "5": "Diagram 5", "6": "Diagram 6", "7": "Diagram 7", "n/a": "Missing response"}}
+}
