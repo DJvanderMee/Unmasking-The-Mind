@@ -1,4 +1,4 @@
-participant_id	stress_baseline	stress_after_convo	stress_convo_retrospect
+subject_id	stress_baseline	stress_after_convo	stress_convo_retrospect
 sub-utm006	2	1	1
 sub-utm009	5	2	3
 sub-utm023	1	2	1
