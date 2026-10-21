@@ -58,7 +58,7 @@ if(is.null(params$parallel_iterations)) params$parallel_iterations <- 1000L
 if(is.null(params$seed)) params$seed <- 20251016L
 root <- normalizePath(params$project_root,mustWork=TRUE)
 td <- file.path(root,"results","tables","SIEM");fd <- file.path(root,"results","figures","SIEM")
-sdirectory <- file.path(root,"derivates","Questionnaire scores")
+sdirectory <- file.path(root,"derivatives","Questionnaire scores")
 for(p in c(td,fd,sdirectory)) dir.create(p,recursive=TRUE,showWarnings=FALSE)
 read_tsv <- function(p) read.delim(p,na.strings="n/a",quote="",comment.char="",check.names=FALSE,stringsAsFactors=FALSE)
 write_tsv <- function(x,name) write.table(x,file.path(td,paste0(name,".tsv")),sep="\t",quote=FALSE,row.names=FALSE,na="n/a")
@@ -66,21 +66,21 @@ show_table <- function(x) {if(isTRUE(getOption("knitr.in.progress"))) print(knit
 items <- c("SIEM1_1","SIEM23_1","SIEM23_2","SIEM23_3","SIEM4_1","SIEM5_1","SIEM6_1")
 labels <- c("Intimacy","Self-disclosure","Partner disclosure","Conflict","Quality","Initiation by self","Influence by self")
 d <- read_tsv(file.path(root,"phenotype","siem_items.tsv"));people <- read_tsv(file.path(root,"participants.tsv"))
-if(!"participant_id" %in% names(people)) names(people)[names(people)=="subject_id"] <- "participant_id"
-stopifnot(identical(names(d),c("participant_id",items)))
-for(x in list(d,people)) stopifnot(!anyNA(x$participant_id),!anyDuplicated(x$participant_id),!any(x$participant_id==""))
-stopifnot(all(d$participant_id %in% people$participant_id))
+stopifnot("subject_id" %in% names(people))
+stopifnot(identical(names(d),c("subject_id",items)))
+for(x in list(d,people)) stopifnot(!anyNA(x$subject_id),!anyDuplicated(x$subject_id),!any(x$subject_id==""))
+stopifnot(all(d$subject_id %in% people$subject_id))
 for(v in items) stopifnot(all(is.na(d[[v]])|d[[v]] %in% 1:8))
 eligible <- people[!is.na(people$batch)&as.character(people$batch)==as.character(params$batch)&
  !is.na(people$participation_type)&people$participation_type=="laboratory_completed",]
-idx <- match(eligible$participant_id,d$participant_id)
+idx <- match(eligible$subject_id,d$subject_id)
 original <- d[idx,items,drop=FALSE];rownames(original) <- NULL
 stopifnot(nrow(eligible)>0)
 ```
 
 The intimacy export error (top category stored as 10) was corrected to 8 during
 item preparation, as documented in the cleaning notes. Do not repeat that
-correction here. All seven items are now in their original 1–8 response direction.
+correction here. All seven items are now in their original 1Ã¢â‚¬â€œ8 response direction.
 Their endpoints differ: intimacy is superficial to meaningful; quality is
 unpleasant to pleasant; disclosure/conflict are very little to a great deal.
 Initiation and influence run from self to other, so high raw scores do not mean
@@ -111,7 +111,7 @@ show_table(flow);write_tsv(flow,"siem_sample_flow")
 
 Both original-direction and analysis-direction descriptives are exported. Table 6
 uses the analysis direction, so its initiation/influence labels refer to self.
-SD uses N−1. Skewness and excess kurtosis use adjusted type-2 moment estimates.
+SD uses NÃ¢Ë†â€™1. Skewness and excess kurtosis use adjusted type-2 moment estimates.
 Normality is not inferred from a small set of summary statistics.
 
 ```{r descriptives}
@@ -164,7 +164,7 @@ cor_summary <- data.frame(N_correlations=length(r6),Minimum=min(r6),Maximum=max(
 show_table(cor_summary);write_tsv(cor_summary,"siem_correlation_summary")
 ```
 
-# Stages 3–4: parallel analysis and five- then four-item ML models
+# Stages 3Ã¢â‚¬â€œ4: parallel analysis and five- then four-item ML models
 
 Influence is removed at the planned five-item stage. Compare its six-item MSA
 with the other items and the overall KMO before/after removal. KMO and Bartlett
@@ -242,7 +242,7 @@ show_table(decisions);write_tsv(decisions,"siem_decision_review")
 
 The composite is the mean of intimacy, self-disclosure, partner disclosure and
 quality. None of these four items needs reversal. Require all four responses;
-do not substitute zero or average a smaller subset. The score ranges from 1–8.
+do not substitute zero or average a smaller subset. The score ranges from 1Ã¢â‚¬â€œ8.
 It is a proposed study-specific score, not a standard validated SIEM total.
 Raw alpha is calculated on these four items using complete cases, without
 automatic reversal. Factor-score adequacy above concerns regression factor
@@ -250,9 +250,9 @@ scores; it must not be presented as reliability of this arithmetic mean.
 
 ```{r composite}
 score <- rowMeans(scored[four],na.rm=FALSE)
-scores <- data.frame(participant_id=eligible$participant_id,siem_interaction_quality_mean=score)
+scores <- data.frame(subject_id=eligible$subject_id,siem_interaction_quality_mean=score)
 write.table(scores,file.path(sdirectory,"siem_scores.tsv"),sep="\t",quote=FALSE,row.names=FALSE,na="n/a")
-writeLines(c('{',' "participant_id": {"Description": "Participant identifier"},',
+writeLines(c('{',' "subject_id": {"Description": "Participant identifier"},',
  ' "siem_interaction_quality_mean": {"Description": "Provisional four-item interaction quality mean, 1 to 8; higher values indicate more positive interaction appraisal. n/a = missing."}','}'),file.path(sdirectory,"siem_scores.json"))
 composite <- describe(score,"Provisional four-item Interaction Quality")
 matrix4 <- stage_data$Four_items
@@ -295,7 +295,7 @@ write_tsv(data.frame(File=files,MD5=unname(tools::md5sum(file.path(root,files)))
 # Reference
 
 Berry, D. S., & Hansen, J. S. (1996). Positive affect, negative affect, and social
-interaction. *Journal of Personality and Social Psychology, 71*, 796–809.
+interaction. *Journal of Personality and Social Psychology, 71*, 796Ã¢â‚¬â€œ809.
 https://doi.org/10.1037/0022-3514.71.4.796
 
 Software: Revelle, W. *psych: Procedures for Psychological, Psychometric, and

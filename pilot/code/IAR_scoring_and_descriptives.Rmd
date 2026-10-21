@@ -48,8 +48,8 @@ unavailable, with an explicit message. Factor analysis requires psych.
 
 # Read and validate the corrected item responses
 
-All items in the shared TSV use five categories, 1–5. The source SPSS stored
-partner2 categories as 2–6 despite labels numbered 1–5. Following the researcher's
+All items in the shared TSV use five categories, 1Ã¢â‚¬â€œ5. The source SPSS stored
+partner2 categories as 2Ã¢â‚¬â€œ6 despite labels numbered 1Ã¢â‚¬â€œ5. Following the researcher's
 check of Qualtrics, subtracting one was confirmed as a source-coding correction
 and applied during item preparation. **Do not subtract one again here.**
 The awkwardness item retains its negative direction in the item file.
@@ -60,7 +60,7 @@ if(is.null(params$parallel_iterations))params$parallel_iterations <- 1000L
 if(is.null(params$seed))params$seed <- 20251016L
 root <- normalizePath(params$project_root,mustWork=TRUE)
 td <- file.path(root,"results/tables/IAR");fd <- file.path(root,"results/figures/IAR")
-sdirectory <- file.path(root,"derivates/Questionnaire scores")
+sdirectory <- file.path(root,"derivatives/Questionnaire scores")
 for(p in c(td,fd,sdirectory))dir.create(p,recursive=TRUE,showWarnings=FALSE)
 read_tsv <- function(p)read.delim(p,na.strings="n/a",quote="",comment.char="",check.names=FALSE,stringsAsFactors=FALSE)
 write_tsv <- function(x,name)write.table(x,file.path(td,paste0(name,".tsv")),sep="\t",quote=FALSE,row.names=FALSE,na="n/a")
@@ -68,13 +68,13 @@ show_table <- function(x){if(isTRUE(getOption("knitr.in.progress")))print(knitr:
 items <- c(paste0("partner1_",1:6),paste0("partner2_",1:7))
 labels <- c("I liked my partner.","I enjoyed talking with my partner.","My partner was friendly.","My partner was talkative.","My partner was attractive.","My partner and I got along easily.","I would be friends with my partner outside the experiment.","We had similar values.","We had a lot in common.","Our personalities are similar.","Our interests are similar.","When interacting with my partner, I behaved like I normally do.","When interacting with my partner, I felt uncomfortable or awkward.")
 d <- read_tsv(file.path(root,"phenotype/iar_items.tsv"));people <- read_tsv(file.path(root,"participants.tsv"))
-if(!"participant_id" %in% names(people))names(people)[names(people)=="subject_id"] <- "participant_id"
-stopifnot(identical(names(d),c("participant_id",items)))
-for(x in list(d,people))stopifnot(!anyNA(x$participant_id),!anyDuplicated(x$participant_id))
-stopifnot(all(d$participant_id %in% people$participant_id))
+stopifnot("subject_id" %in% names(people))
+stopifnot(identical(names(d),c("subject_id",items)))
+for(x in list(d,people))stopifnot(!anyNA(x$subject_id),!anyDuplicated(x$subject_id))
+stopifnot(all(d$subject_id %in% people$subject_id))
 for(v in items)stopifnot(all(is.na(d[[v]])|d[[v]] %in% 1:5))
 eligible <- people[!is.na(people$batch)&as.character(people$batch)==as.character(params$batch)&!is.na(people$participation_type)&people$participation_type=="laboratory_completed",]
-idx <- match(eligible$participant_id,d$participant_id)
+idx <- match(eligible$subject_id,d$subject_id)
 original <- d[idx,items,drop=FALSE];rownames(original) <- NULL
 stopifnot(nrow(eligible)>0)
 ```
@@ -86,7 +86,7 @@ including awkwardness. All seven partner2 items were shifted by the same one
 point; this changes means but not correlations or SDs. Only awkwardness is
 reversed for the later models and Interaction Quality mean: `6 - response`.
 We never change its original wording to pretend a positive item was administered.
-Sample SD uses N−1; skewness and excess kurtosis use adjusted type-2 moments.
+Sample SD uses NÃ¢Ë†â€™1; skewness and excess kurtosis use adjusted type-2 moments.
 
 ```{r descriptives}
 describe <- function(x,label) {
@@ -107,7 +107,7 @@ show_table(table7);show_table(key);show_table(flow)
 write_tsv(table7,"iar_table7");write_tsv(key,"iar_scoring_key");write_tsv(flow,"iar_sample_flow");write_tsv(freq,"iar_item_frequencies")
 ```
 
-# Reproduce the 11 → 10 → 9-item exploratory path
+# Reproduce the 11 Ã¢â€ â€™ 10 Ã¢â€ â€™ 9-item exploratory path
 
 The first model excludes friendliness and similar values, reflecting the earlier
 restricted-variance rationale. Inspect their frequencies in Table 7; do not claim
@@ -171,7 +171,7 @@ for(z in list(loadings,fit,diagnostics,parallel_table))show_table(z)
 # Rotation comparison and checks of the earlier decisions
 
 Fit indices do not change under rotation of the same extracted solution.
-Compare pattern loadings, cross-loadings (both absolute loadings ≥ .30), and
+Compare pattern loadings, cross-loadings (both absolute loadings Ã¢â€°Â¥ .30), and
 factor correlations instead. A pattern coefficient above 1 in an oblique model
 does not alone establish a Heywood case: inspect communalities and uniquenesses.
 A uniqueness near the lower fitting bound signals instability and is not evidence
@@ -201,7 +201,7 @@ saveRDS(list(models=models,parallel=parallels,rotations=rotation_models),file.pa
 Interaction Quality is the mean of liking, enjoyment, talkativeness, attraction,
 getting along and **reversed awkwardness** (six items). Similarity is the mean
 of having a lot in common, similar personalities and similar interests (three
-items). Friendship and self-consistency retain their corrected 1–5 responses.
+items). Friendship and self-consistency retain their corrected 1Ã¢â‚¬â€œ5 responses.
 These are arithmetic means, not regression factor scores. Require every item
 within each composite; do not impute or average a changing subset. Raw alpha
 uses those same items after the explicit reversal, without automatic key changes.
@@ -210,22 +210,22 @@ Single-item measures have no Cronbach alpha.
 ```{r scores}
 quality <- c("partner1_1","partner1_2","partner1_4","partner1_5","partner1_6","partner2_7")
 similarity <- c("partner2_3","partner2_4","partner2_5")
-scores <- data.frame(participant_id=eligible$participant_id,iar_interaction_quality_mean=rowMeans(scored[quality],na.rm=FALSE),iar_interpersonal_similarity_mean=rowMeans(scored[similarity],na.rm=FALSE),iar_willingness_friendship=scored$partner2_1,iar_behavioural_self_consistency=scored$partner2_6)
+scores <- data.frame(subject_id=eligible$subject_id,iar_interaction_quality_mean=rowMeans(scored[quality],na.rm=FALSE),iar_interpersonal_similarity_mean=rowMeans(scored[similarity],na.rm=FALSE),iar_willingness_friendship=scored$partner2_1,iar_behavioural_self_consistency=scored$partner2_6)
 alpha_raw <- function(x){x <- x[complete.cases(x),,drop=FALSE];k <- ncol(x);if(nrow(x)<2||var(rowSums(x))==0)return(NA_real_);k/(k-1)*(1-sum(vapply(x,var,numeric(1)))/var(rowSums(x)))}
 composite <- do.call(rbind,lapply(names(scores)[-1],function(v)describe(scores[[v]],v)))
 composite$Raw_alpha <- c(alpha_raw(scored[quality]),alpha_raw(scored[similarity]),NA,NA)
 show_table(composite)
 write.table(scores,file.path(sdirectory,"iar_scores.tsv"),sep="\t",quote=FALSE,row.names=FALSE,na="n/a")
-metadata <- c('"participant_id":{"Description":"Participant identifier"}',paste0('"',names(scores)[-1],'":{"Description":"',c('Provisional six-item Interaction Quality mean','Provisional three-item Interpersonal Similarity mean','Willingness for friendship','Behavioural self-consistency'),'; 1-5, higher = greater endorsement; n/a = missing."}'))
+metadata <- c('"subject_id":{"Description":"Participant identifier"}',paste0('"',names(scores)[-1],'":{"Description":"',c('Provisional six-item Interaction Quality mean','Provisional three-item Interpersonal Similarity mean','Willingness for friendship','Behavioural self-consistency'),'; 1-5, higher = greater endorsement; n/a = missing."}'))
 writeLines(paste0('{',paste(metadata,collapse=','),'}'),file.path(sdirectory,"iar_scores.json"))
 ```
 
 # Tables, figures and reproducibility
 
-The Excel workbook provides Table 7, full pattern loadings for Tables 8–10,
+The Excel workbook provides Table 7, full pattern loadings for Tables 8Ã¢â‚¬â€œ10,
 rotation comparison for Table 11, composite descriptives and the supporting
 diagnostics. Numeric precision is retained; round only when reporting.
-Histograms and Q–Q plots describe distributions without establishing normality.
+Histograms and QÃ¢â‚¬â€œQ plots describe distributions without establishing normality.
 
 ```{r exports}
 tables <- list(Table7=table7,Composites=composite,Loadings=loadings,Model_fit=fit,Rotations=rotations,Rotation_loadings=rotation_pattern,Factorability=diagnostics,Item_MSA=item_msa,Parallel_analysis=parallel_table,Decision_review=decisions,Residuals=residual_table,Correlations=correlations,Scoring_key=key,Sample_flow=flow)

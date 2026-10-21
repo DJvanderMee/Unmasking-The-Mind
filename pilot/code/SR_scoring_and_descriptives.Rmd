@@ -52,7 +52,7 @@ if(is.null(params$parallel_iterations))params$parallel_iterations <- 1000L
 if(is.null(params$seed))params$seed <- 20251016L
 root <- normalizePath(params$project_root,mustWork=TRUE)
 td <- file.path(root,"results/tables/SR");fd <- file.path(root,"results/figures/SR")
-sdirectory <- file.path(root,"derivates/Questionnaire scores")
+sdirectory <- file.path(root,"derivatives/Questionnaire scores")
 for(p in c(td,fd,sdirectory))dir.create(p,recursive=TRUE,showWarnings=FALSE)
 read_tsv <- function(p)read.delim(p,na.strings="n/a",quote="",comment.char="",check.names=FALSE,stringsAsFactors=FALSE)
 write_tsv <- function(x,name)write.table(x,file.path(td,paste0(name,".tsv")),sep="\t",quote=FALSE,row.names=FALSE,na="n/a")
@@ -60,13 +60,13 @@ show_table <- function(x){if(isTRUE(getOption("knitr.in.progress")))print(knitr:
 items <- paste0("sr_",1:9)
 labels <- c("I monitored my body language or facial expressions so that I appear relaxed.","I thought about the impression I make on my conversation partner.","I felt free to be myself when during the social interaction.","I didn't feel the need to make eye contact with my conversation partner.","I was aware of the impression I made on my conversation partner.","I felt like the conversation flowed naturally.","During the social interaction, I did not pay attention to what my face or body were doing.","I monitored my body language or facial expressions so that I appear interested in my conversation partner","During the social interaction, I feel like I was pretending to be 'normal'.")
 d <- read_tsv(file.path(root,"phenotype/sr_items.tsv"));people <- read_tsv(file.path(root,"participants.tsv"))
-if(!"participant_id" %in% names(people))names(people)[names(people)=="subject_id"] <- "participant_id"
-stopifnot(identical(names(d),c("participant_id",items)))
-for(x in list(d,people))stopifnot(!anyNA(x$participant_id),!anyDuplicated(x$participant_id))
-stopifnot(all(d$participant_id %in% people$participant_id))
+stopifnot("subject_id" %in% names(people))
+stopifnot(identical(names(d),c("subject_id",items)))
+for(x in list(d,people))stopifnot(!anyNA(x$subject_id),!anyDuplicated(x$subject_id))
+stopifnot(all(d$subject_id %in% people$subject_id))
 for(v in items)stopifnot(all(is.na(d[[v]])|d[[v]] %in% 1:7))
 eligible <- people[!is.na(people$batch)&as.character(people$batch)==as.character(params$batch)&!is.na(people$participation_type)&people$participation_type=="laboratory_completed",]
-idx <- match(eligible$participant_id,d$participant_id)
+idx <- match(eligible$subject_id,d$subject_id)
 original <- d[idx,items,drop=FALSE];rownames(original) <- NULL
 stopifnot(nrow(eligible)>0)
 ```
@@ -189,27 +189,27 @@ reversed sr_7 and sr_9. Impression Management Orientation is the mean of sr_2,
 sr_5 and sr_8. Every constituent response is required; no imputation is used.
 Standalone eye-contact need and lack of conversational flow use reversed sr_4
 and sr_6. These names describe the scored direction, not the administered wording.
-All scores range 1–7. Raw alpha uses the same explicitly scored items; automatic
+All scores range 1Ã¢â‚¬â€œ7. Raw alpha uses the same explicitly scored items; automatic
 key reversal is never applied. Single-item measures have no alpha.
 
 ```{r scores}
 strain <- c("sr_1","sr_3","sr_7","sr_9");impression <- c("sr_2","sr_5","sr_8")
-scores <- data.frame(participant_id=eligible$participant_id,sr_internalized_strain_mean=rowMeans(scored[strain],na.rm=FALSE),sr_impression_management_mean=rowMeans(scored[impression],na.rm=FALSE),sr_eye_contact_need=scored$sr_4,sr_lack_conversational_flow=scored$sr_6)
+scores <- data.frame(subject_id=eligible$subject_id,sr_internalized_strain_mean=rowMeans(scored[strain],na.rm=FALSE),sr_impression_management_mean=rowMeans(scored[impression],na.rm=FALSE),sr_eye_contact_need=scored$sr_4,sr_lack_conversational_flow=scored$sr_6)
 alpha_raw <- function(x){x <- x[complete.cases(x),,drop=FALSE];k <- ncol(x);if(nrow(x)<2||var(rowSums(x))==0)return(NA_real_);k/(k-1)*(1-sum(vapply(x,var,numeric(1)))/var(rowSums(x)))}
 composite <- do.call(rbind,lapply(names(scores)[-1],function(v)describe(scores[[v]],v)))
 composite$Raw_alpha <- c(alpha_raw(scored[strain]),alpha_raw(scored[impression]),NA,NA)
 show_table(composite)
 write.table(scores,file.path(sdirectory,"sr_scores.tsv"),sep="\t",quote=FALSE,row.names=FALSE,na="n/a")
-metadata <- c('"participant_id":{"Description":"Participant identifier"}',paste0('"',names(scores)[-1],'":{"Description":"',c('Provisional Internalized Self-Representation Strain mean','Provisional Impression Management Orientation mean','Felt need for eye contact','Lack of conversational flow'),'; 1-7; higher = greater endorsement; n/a = missing."}'))
+metadata <- c('"subject_id":{"Description":"Participant identifier"}',paste0('"',names(scores)[-1],'":{"Description":"',c('Provisional Internalized Self-Representation Strain mean','Provisional Impression Management Orientation mean','Felt need for eye contact','Lack of conversational flow'),'; 1-7; higher = greater endorsement; n/a = missing."}'))
 writeLines(paste0('{',paste(metadata,collapse=','),'}'),file.path(sdirectory,"sr_scores.json"))
 ```
 
 # Tables, figures and reproducibility
 
-Sample SD uses N−1; skewness and excess kurtosis are adjusted type-2 moments.
-Excel contains Table 12, loadings for Tables 13–14 and supporting diagnostics.
+Sample SD uses NÃ¢Ë†â€™1; skewness and excess kurtosis are adjusted type-2 moments.
+Excel contains Table 12, loadings for Tables 13Ã¢â‚¬â€œ14 and supporting diagnostics.
 Raw item distributions and scored standalone distributions are clearly separated.
-Histograms and Q–Q plots describe distributions; they do not establish normality.
+Histograms and QÃ¢â‚¬â€œQ plots describe distributions; they do not establish normality.
 
 ```{r exports}
 tables <- list(Table12=table12,Composites=composite,Loadings=loadings,Model_fit=fit,One_factor_fit=one_fit,Factorability=diagnostics,Item_MSA=item_msa,Parallel_analysis=parallel_table,Decision_review=decisions,Residuals=residual_table,Correlations=correlations,Correlation_summary=cor_summary,Scoring_key=key,Sample_flow=flow)

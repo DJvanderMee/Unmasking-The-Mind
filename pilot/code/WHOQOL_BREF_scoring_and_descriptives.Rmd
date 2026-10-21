@@ -33,7 +33,7 @@ is acceptable is built into this report.
 
 ## How to run this file
 
-Keep the `code`, `phenotype`, `documentation`, and `derivates` folders together.
+Keep the `code`, `phenotype`, `documentation`, and `derivatives` folders together.
 Open this file in RStudio and click **Knit**, or run:
 
 ```r
@@ -50,7 +50,7 @@ without knitting: `Rscript code/run_WHOQOL_descriptives.R .`.
 
 The original files are read-only inputs. Outputs go to:
 
-- `derivates/Questionnaire scores/who_qol_scores.tsv` and `.json`;
+- `derivatives/Questionnaire scores/who_qol_scores.tsv` and `.json`;
 - `results/tables/WHOQOL/` for tables, scoring definitions and a readable HTML summary;
 - `results/figures/WHOQOL/` for histograms and normal Q-Q plots.
 
@@ -59,7 +59,7 @@ The original files are read-only inputs. Outputs go to:
 ```{r setup, include=FALSE}
 # project_root is the GitHub data directory, not the directory containing this Rmd.
 root <- normalizePath(params$project_root, mustWork = TRUE)
-score_dir <- file.path(root, "derivates", "Questionnaire scores")
+score_dir <- file.path(root, "derivatives", "Questionnaire scores")
 table_dir <- file.path(root, "results", "tables", "WHOQOL")
 figure_dir <- file.path(root, "results", "figures", "WHOQOL")
 for (path in c(score_dir, table_dir, figure_dir)) {
@@ -89,9 +89,8 @@ participants <- read_tsv(file.path(root, "participants.tsv"))
 
 ## Check identifiers, values and group membership
 
-The participant table currently calls its identifier `subject_id`; the item file
-calls it `participant_id`. The **values** are the same. We standardise the name
-in memory, without changing either input. Missing identifiers, duplicate rows,
+The participant table and item file both use `subject_id`. Records are
+matched by identifier value, without changing either input. Missing identifiers, duplicate rows,
 unmatched questionnaire IDs or unexpected response codes stop the analysis.
 
 The earlier Qualtrics coding errors in items 2 and 26 were already corrected
@@ -99,17 +98,14 @@ during item-file preparation. **Do not apply those corrections again here.**
 Every nonmissing response must now be an integer from 1 through 5.
 
 ```{r input_checks}
-if (!"participant_id" %in% names(participants)) {
-  stopifnot("subject_id" %in% names(participants))
-  names(participants)[names(participants) == "subject_id"] <- "participant_id"
-}
+stopifnot("subject_id" %in% names(participants))
 item_names <- sprintf("whoqol_bref_%02d", 1:26)
-stopifnot(identical(names(item_data), c("participant_id", item_names)),
-          all(c("participant_id", "batch", "participation_type") %in% names(participants)))
-for (ids in list(item_data$participant_id, participants$participant_id)) {
+stopifnot(identical(names(item_data), c("subject_id", item_names)),
+          all(c("subject_id", "batch", "participation_type") %in% names(participants)))
+for (ids in list(item_data$subject_id, participants$subject_id)) {
   stopifnot(!anyNA(ids), all(nzchar(ids)), !anyDuplicated(ids))
 }
-matched <- match(item_data$participant_id, participants$participant_id)
+matched <- match(item_data$subject_id, participants$subject_id)
 stopifnot(!anyNA(matched), !anyNA(participants$batch[matched]))
 
 # Select the requested batch using participant metadata, not the ID prefix.
@@ -135,7 +131,7 @@ raw_items <- item_data[item_names]
 High original responses to pain, need for medical treatment, and negative
 feelings indicate worse quality of life. Reverse standard items **3, 4 and 26**
 using `6 - response`, so high values indicate better quality of life throughout.
-This maps 1→5, 2→4, 3→3, 4→2 and 5→1. Missing values remain missing.
+This maps 1Ã¢â€ â€™5, 2Ã¢â€ â€™4, 3Ã¢â€ â€™3, 4Ã¢â€ â€™2 and 5Ã¢â€ â€™1. Missing values remain missing.
 
 ```{r reverse_items}
 scored_items <- raw_items
@@ -185,7 +181,7 @@ show_table(domain_definition_table)
 ```{r domain_scores}
 answered_total <- rowSums(!is.na(raw_items))
 eligible <- answered_total >= 21
-scores <- data.frame(participant_id = item_data$participant_id)
+scores <- data.frame(subject_id = item_data$subject_id)
 for (name in names(domain_items)) {
   values <- scored_items[domain_columns[[name]]]
   answered <- rowSums(!is.na(values))
@@ -212,7 +208,7 @@ calculated. The four domains and the two global items give six rows per sample.
 score_labels <- c(domain_labels,
                  whoqol_global_qol = "Overall quality of life (item 1)",
                  whoqol_global_health = "Satisfaction with health (item 2)")
-scores <- scores[c("participant_id", names(score_labels))]
+scores <- scores[c("subject_id", names(score_labels))]
 ```
 
 # Describe the two samples
@@ -313,7 +309,7 @@ Domain scores range from 0 to 100. The two global
 items remain on their original 1-5 scales. Tables are shown separately for each
 sample. Values are rounded only for display; saved TSV statistics retain full
 precision. `N` counts available scores; `N_alpha` counts complete reliability
-observations. The `Alpha` column corresponds to α in the manuscript table.
+observations. The `Alpha` column corresponds to ÃŽÂ± in the manuscript table.
 
 ```{r table_2, results='asis'}
 table_rows <- list()
@@ -396,7 +392,7 @@ for (name in names(score_labels)) {
 }
 write_tsv(scores, file.path(score_dir, "who_qol_scores.tsv"))
 # Strings below are fixed labels; no external JSON package is needed.
-entries <- c('  "participant_id": {"Description": "Participant identifier"}')
+entries <- c('  "subject_id": {"Description": "Participant identifier"}')
 for (name in names(score_labels)) {
   bounds <- if (name %in% c("whoqol_global_qol", "whoqol_global_health")) "1-5" else "0-100"
   # The two single-item outputs retain their original response labels.
@@ -423,7 +419,7 @@ definitions <- data.frame(
                    "Observed response; otherwise n/a", "Observed response; otherwise n/a"),
   Alpha_basis = c(rep("Complete direction-aligned domain items; eligible questionnaires only", 4),
                   "Not defined for a single item", "Not defined for a single item"),
-  File = "derivates/Questionnaire scores/who_qol_scores.tsv",
+  File = "derivatives/Questionnaire scores/who_qol_scores.tsv",
   stringsAsFactors = FALSE
 )
 write_tsv(definitions, file.path(table_dir, "whoqol_scoring_definitions.tsv"))
@@ -494,7 +490,7 @@ excel_columns <- c(
   "N", "N_alpha", "Missing"
 )
 
-# Maak één tabel per groep.
+# Maak ÃƒÂ©ÃƒÂ©n tabel per groep.
 excel_tables <- list(
   "Questionnaire only" = table_2[
     table_2$Sample == "Questionnaire only", excel_columns
@@ -504,7 +500,7 @@ excel_tables <- list(
   ]
 )
 
-# Rond statistieken af op twee decimalen voor kopiëren naar Word.
+# Rond statistieken af op twee decimalen voor kopiÃƒÂ«ren naar Word.
 # De oorspronkelijke table_2 blijft ongewijzigd.
 statistics_columns <- c(
   "Mean", "Median", "SD", "Min", "Max",
@@ -518,9 +514,19 @@ excel_tables <- lapply(excel_tables, function(x) {
   x
 })
 
-# Sluit een eventueel geopend Excel-uitvoerbestand vóór het opslaan.
-writexl::write_xlsx(
-  excel_tables,
-  path = file.path(table_dir, "whoqol_table2.xlsx")
-)
+# Sluit een eventueel geopend Excel-uitvoerbestand vÃƒÂ³ÃƒÂ³r het opslaan.
+if (requireNamespace("writexl", quietly = TRUE)) {
+  tryCatch(
+    writexl::write_xlsx(
+      excel_tables,
+      path = file.path(table_dir, "whoqol_table2.xlsx")
+    ),
+    error = function(e) warning(
+      "Excel was not refreshed: ", conditionMessage(e),
+      ". Close the workbook and rerun. TSV/HTML outputs are current."
+    )
+  )
+} else {
+  message("Excel was not refreshed: install writexl and rerun. TSV/HTML outputs are current.")
+}
 ```

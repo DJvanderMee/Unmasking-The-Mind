@@ -29,7 +29,7 @@ Keep this file in the repository's `code` folder and click **Knit** in RStudio.
 Alternatively, from the GitHub data directory run:
 
 ```r
-rmarkdown::render("code/UTM_Questionnaire_AQ_Descriptive_Statistics_20260511.Rmd",
+rmarkdown::render("code/AQ_scoring_and_descriptives.Rmd",
                   params = list(project_root = normalizePath("."), batch = "2025"))
 ```
 
@@ -39,7 +39,7 @@ Excel export additionally needs `writexl`. Install it once in the R console with
 `install.packages("writexl")`. If it is unavailable, the TSV and HTML outputs
 are still produced and a message explains that Excel was not refreshed.
 
-Outputs are saved under `derivates/Questionnaire scores/`,
+Outputs are saved under `derivatives/Questionnaire scores/`,
 `results/tables/AQ/`, and `results/figures/AQ/`. Input files are never overwritten.
 
 # Read the inputs and check their structure
@@ -47,7 +47,7 @@ Outputs are saved under `derivates/Questionnaire scores/`,
 ```{r setup, include=FALSE}
 # project_root is the GitHub data directory, not the directory containing this Rmd.
 root <- normalizePath(params$project_root, mustWork = TRUE)
-score_dir <- file.path(root, "derivates", "Questionnaire scores")
+score_dir <- file.path(root, "derivatives", "Questionnaire scores")
 table_dir <- file.path(root, "results", "tables", "AQ")
 figure_dir <- file.path(root, "results", "figures", "AQ")
 for (path in c(score_dir, table_dir, figure_dir)) {
@@ -77,9 +77,8 @@ participants <- read_tsv(file.path(root, "participants.tsv"))
 
 ## Check identifiers, values and group membership
 
-The participant table currently calls its identifier `subject_id`; the item file
-calls it `participant_id`. The **values** are the same. We standardise the name
-in memory, without changing either input. Missing identifiers, duplicate rows,
+The participant table and item file both use `subject_id`. Records are
+matched by identifier value, without changing either input. Missing identifiers, duplicate rows,
 unmatched questionnaire IDs or unexpected response codes stop the analysis.
 
 Every nonmissing response must be an integer from 1 through 4. The item file
@@ -87,17 +86,14 @@ already contains the original response codes; the source correction from code 6 
 Do not repeat source cleaning or participant selection here.
 
 ```{r input_checks}
-if (!"participant_id" %in% names(participants)) {
-  stopifnot("subject_id" %in% names(participants))
-  names(participants)[names(participants) == "subject_id"] <- "participant_id"
-}
+stopifnot("subject_id" %in% names(participants))
 item_names <- paste0("aq_", 1:50)
-stopifnot(identical(names(item_data), c("participant_id", item_names)),
-          all(c("participant_id", "batch", "participation_type") %in% names(participants)))
-for (ids in list(item_data$participant_id, participants$participant_id)) {
+stopifnot(identical(names(item_data), c("subject_id", item_names)),
+          all(c("subject_id", "batch", "participation_type") %in% names(participants)))
+for (ids in list(item_data$subject_id, participants$subject_id)) {
   stopifnot(!anyNA(ids), all(nzchar(ids)), !anyDuplicated(ids))
 }
-matched <- match(item_data$participant_id, participants$participant_id)
+matched <- match(item_data$subject_id, participants$subject_id)
 stopifnot(!anyNA(matched), !anyNA(participants$batch[matched]))
 
 # Select the requested batch using participant metadata, not the ID prefix.
@@ -186,7 +182,7 @@ score_columns <- lapply(score_items, function(x) paste0("aq_", x))
 score_labels <- c(aq_sum = "AQ total", aq_social = "Social Skill",
                   aq_att_switch = "Attention Switching", aq_detail = "Attention to Detail",
                   aq_communication = "Communication", aq_imagination = "Imagination")
-scores <- data.frame(participant_id = item_data$participant_id)
+scores <- data.frame(subject_id = item_data$subject_id)
 for (name in names(score_items)) {
   # na.rm = FALSE ensures an incomplete set is not silently scored as a low sum.
   scores[[name]] <- rowSums(binary_items[score_columns[[name]]], na.rm = FALSE)
@@ -403,7 +399,7 @@ if (isTRUE(getOption("knitr.in.progress"))) {
 
 # Save the scores and their definitions
 
-The derivative TSV contains participant_id and six sum scores. JSON contains
+The derivative TSV contains subject_id and six sum scores. JSON contains
 only score labels, coding and the missing-value label. Scoring details belong in
 this script and the derivatives codebook. Participant metadata are not duplicated.
 
@@ -413,7 +409,7 @@ for (name in names(score_labels)) {
                 scores[[name]] <= length(score_items[[name]]))))
 }
 write_tsv(scores, file.path(score_dir, "aq_scores.tsv"))
-entries <- c('  "participant_id": {"Description": "Participant identifier"}')
+entries <- c('  "subject_id": {"Description": "Participant identifier"}')
 for (name in names(score_labels)) {
   entries <- c(entries, paste0('  "', name, '": {"Description": "', score_labels[[name]],
      ' (sum, 0-', length(score_items[[name]]), ')", "Levels": {"n/a": "Missing"}}'))
@@ -428,7 +424,7 @@ definitions <- data.frame(
   Range = paste0("0-", lengths(score_items)),
   Missing_rule = paste0("All ", lengths(score_items), " constituent items required; otherwise n/a"),
   Alpha_basis = "Complete binary-scored constituent items; raw covariance-based alpha",
-  File = "derivates/Questionnaire scores/aq_scores.tsv", stringsAsFactors = FALSE)
+  File = "derivatives/Questionnaire scores/aq_scores.tsv", stringsAsFactors = FALSE)
 show_table(definitions[c("Label", "Items", "Calculation", "Range", "Missing_rule")])
 write_tsv(definitions, file.path(table_dir, "aq_scoring_definitions.tsv"))
 input_paths <- file.path(root, c("participants.tsv", "phenotype/aq_items.tsv"))

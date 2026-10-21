@@ -39,7 +39,7 @@ Excel export additionally needs `writexl`. Install it once in the R console with
 `install.packages("writexl")`. If it is unavailable, the TSV and HTML outputs
 are still produced and a message explains that Excel was not refreshed.
 
-Outputs are saved under `derivates/Questionnaire scores/`,
+Outputs are saved under `derivatives/Questionnaire scores/`,
 `results/tables/SCS/`, and `results/figures/SCS/`. Input files are never overwritten.
 
 # Read the inputs and check their structure
@@ -47,7 +47,7 @@ Outputs are saved under `derivates/Questionnaire scores/`,
 ```{r setup, include=FALSE}
 # project_root is the GitHub data directory, not the directory containing this Rmd.
 root <- normalizePath(params$project_root, mustWork = TRUE)
-score_dir <- file.path(root, "derivates", "Questionnaire scores")
+score_dir <- file.path(root, "derivatives", "Questionnaire scores")
 table_dir <- file.path(root, "results", "tables", "SCS")
 figure_dir <- file.path(root, "results", "figures", "SCS")
 for (path in c(score_dir, table_dir, figure_dir)) {
@@ -77,26 +77,22 @@ participants <- read_tsv(file.path(root, "participants.tsv"))
 
 ## Check identifiers, values and group membership
 
-The participant table currently calls its identifier `subject_id`; the item file
-calls it `participant_id`. The **values** are the same. We standardise the name
-in memory, without changing either input. Missing identifiers, duplicate rows,
+The participant table and item file both use `subject_id`. Records are
+matched by identifier value, without changing either input. Missing identifiers, duplicate rows,
 unmatched questionnaire IDs or unexpected response codes stop the analysis.
 
 Every nonmissing response must be an integer from 1 through 7. The item file
 already contains the original response codes; no recoding is needed.
 
 ```{r input_checks}
-if (!"participant_id" %in% names(participants)) {
-  stopifnot("subject_id" %in% names(participants))
-  names(participants)[names(participants) == "subject_id"] <- "participant_id"
-}
+stopifnot("subject_id" %in% names(participants))
 item_names <- paste0("SCS_", 1:30)
-stopifnot(identical(names(item_data), c("participant_id", item_names)),
-          all(c("participant_id", "batch", "participation_type") %in% names(participants)))
-for (ids in list(item_data$participant_id, participants$participant_id)) {
+stopifnot(identical(names(item_data), c("subject_id", item_names)),
+          all(c("subject_id", "batch", "participation_type") %in% names(participants)))
+for (ids in list(item_data$subject_id, participants$subject_id)) {
   stopifnot(!anyNA(ids), all(nzchar(ids)), !anyDuplicated(ids))
 }
-matched <- match(item_data$participant_id, participants$participant_id)
+matched <- match(item_data$subject_id, participants$subject_id)
 stopifnot(!anyNA(matched), !anyNA(participants$batch[matched]))
 
 # Select the requested batch using participant metadata, not the ID prefix.
@@ -149,7 +145,7 @@ score_labels <- c(scs_independent_mean = "Independent self-construal",
 stopifnot(all(lengths(subscale_items) == 15),
           all(sort(unlist(subscale_items, use.names = FALSE)) == 1:30))
 
-scores <- data.frame(participant_id = item_data$participant_id)
+scores <- data.frame(subject_id = item_data$subject_id)
 for (name in names(subscale_items)) {
   values <- raw_items[subscale_columns[[name]]]
   # na.rm = FALSE means any missing item makes this subscale score missing.
@@ -337,7 +333,7 @@ if (isTRUE(getOption("knitr.in.progress"))) {
 
 # Save scores and document the calculation
 
-The score file contains only participant_id and the two calculated scores.
+The score file contains only subject_id and the two calculated scores.
 The compact JSON gives labels, the score range and the missing code. Scoring
 decisions and references are recorded here and in the derivatives codebook.
 
@@ -346,7 +342,7 @@ for (name in names(score_labels)) {
   stopifnot(all(is.na(scores[[name]]) | (scores[[name]] >= 1 & scores[[name]] <= 7)))
 }
 write_tsv(scores, file.path(score_dir, "scs_scores.tsv"))
-entries <- c('  "participant_id": {"Description": "Participant identifier"}')
+entries <- c('  "subject_id": {"Description": "Participant identifier"}')
 for (name in names(score_labels)) {
   entries <- c(entries, paste0('  "', name, '": {"Description": "', score_labels[[name]],
                 ' (mean, 1-7)", "Levels": {"n/a": "Missing"}}'))
@@ -359,7 +355,7 @@ definitions <- data.frame(
   Calculation = "Mean of 15 original-direction item responses",
   Range = "1-7", Missing_rule = "All 15 subscale responses required; otherwise n/a",
   Alpha_basis = "Complete original-direction subscale responses; raw covariance-based alpha",
-  File = "derivates/Questionnaire scores/scs_scores.tsv", stringsAsFactors = FALSE)
+  File = "derivatives/Questionnaire scores/scs_scores.tsv", stringsAsFactors = FALSE)
 show_table(definitions[c("Label", "Items", "Calculation", "Range", "Missing_rule")])
 write_tsv(definitions, file.path(table_dir, "scs_scoring_definitions.tsv"))
 input_paths <- file.path(root, c("participants.tsv", "phenotype/scs_items.tsv"))

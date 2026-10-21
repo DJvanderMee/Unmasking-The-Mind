@@ -5,7 +5,7 @@ args <- commandArgs(trailingOnly = TRUE)
 if (length(args) < 1 || length(args) > 2) stop("Supply the GitHub data root and optionally the batch (default 2025).")
 params <- list(project_root = normalizePath(args[1], mustWork = TRUE),
                batch = if (length(args) == 2) args[2] else "2025")
-document <- file.path(params$project_root, "code", "UTM_Questionnaire_AQ_Descriptive_Statistics_20260511.Rmd")
+document <- file.path(params$project_root, "code", "AQ_scoring_and_descriptives.Rmd")
 lines <- readLines(document, warn = FALSE, encoding = "UTF-8")
 in_chunk <- FALSE
 code <- character()

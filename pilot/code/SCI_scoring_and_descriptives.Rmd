@@ -35,7 +35,7 @@ repository root. The source item file is never changed.
 # Read and validate the original items
 
 The item responses retain their administered coding: 1 = not close at all,
-7 = very close. Values 2–6 are intermediate numbered options without additional
+7 = very close. Values 2Ã¢â‚¬â€œ6 are intermediate numbered options without additional
 verbal labels. Neither item is reversed. Missing values are stored as `n/a`.
 The participant identifier is the link between files; matching is by identifier,
 never by row position.
@@ -44,7 +44,7 @@ never by row position.
 root <- normalizePath(params$project_root, mustWork = TRUE)
 table_dir <- file.path(root, "results", "tables", "SCI")
 figure_dir <- file.path(root, "results", "figures", "SCI")
-score_dir <- file.path(root, "derivates", "Questionnaire scores")
+score_dir <- file.path(root, "derivatives", "Questionnaire scores")
 for (p in c(table_dir, figure_dir, score_dir)) dir.create(p, recursive=TRUE, showWarnings=FALSE)
 read_tsv <- function(p) read.delim(p, na.strings="n/a", quote="", comment.char="",
   check.names=FALSE, stringsAsFactors=FALSE)
@@ -55,12 +55,12 @@ show_table <- function(x) {
 }
 items <- read_tsv(file.path(root,"phenotype","sci_items.tsv"))
 people <- read_tsv(file.path(root,"participants.tsv"))
-if (!"participant_id" %in% names(people)) names(people)[names(people)=="subject_id"] <- "participant_id"
-stopifnot(identical(names(items),c("participant_id","sci_1","sci_2")))
+stopifnot("subject_id" %in% names(people))
+stopifnot(identical(names(items),c("subject_id","sci_1","sci_2")))
 for (d in list(items, people)) {
-  stopifnot(!anyNA(d$participant_id), !any(d$participant_id==""), !anyDuplicated(d$participant_id))
+  stopifnot(!anyNA(d$subject_id), !any(d$subject_id==""), !anyDuplicated(d$subject_id))
 }
-stopifnot(all(items$participant_id %in% people$participant_id))
+stopifnot(all(items$subject_id %in% people$subject_id))
 for (v in c("sci_1","sci_2")) {
   stopifnot(is.numeric(items[[v]]),all(is.na(items[[v]]) | items[[v]] %in% 1:7))
 }
@@ -68,8 +68,8 @@ eligible <- people[!is.na(people$batch) & as.character(people$batch)==as.charact
   !is.na(people$participation_type) & people$participation_type=="laboratory_completed",]
 stopifnot(nrow(eligible)>0)
 # Start with every eligible laboratory participant, including those without an item row.
-row_index <- match(eligible$participant_id,items$participant_id)
-analysis <- data.frame(participant_id=eligible$participant_id,
+row_index <- match(eligible$subject_id,items$subject_id)
+analysis <- data.frame(subject_id=eligible$subject_id,
   sci_1=items$sci_1[row_index],sci_2=items$sci_2[row_index])
 ```
 
@@ -92,7 +92,7 @@ write_tsv(sample_flow,file.path(table_dir,"sci_sample_flow.tsv"))
 
 # Calculate the SCI mean
 
-We use the arithmetic mean of the two items, keeping the composite on the 1–7
+We use the arithmetic mean of the two items, keeping the composite on the 1Ã¢â‚¬â€œ7
 response scale. Higher values indicate greater perceived closeness. This scoring
 choice is specified before inspecting the correlation. It does not depend on
 whether that correlation is statistically significant.
@@ -103,21 +103,21 @@ scoring or rescaling.
 
 ```{r scoring}
 analysis$sci_mean <- rowMeans(analysis[c("sci_1","sci_2")],na.rm=FALSE)
-scores <- analysis[c("participant_id","sci_mean")]
+scores <- analysis[c("subject_id","sci_mean")]
 write_tsv(scores,file.path(score_dir,"sci_scores.tsv"))
 writeLines(c('{',
- '  "participant_id": {"Description": "Participant identifier"},',
+ '  "subject_id": {"Description": "Participant identifier"},',
  '  "sci_mean": {"Description": "Mean subjective closeness score, 1 to 7; higher values indicate greater closeness. n/a = missing."}',
  '}'),file.path(score_dir,"sci_scores.json"))
 ```
 
 # Describe the items and composite
 
-The table reports N, mean, median, sample standard deviation (denominator N−1),
+The table reports N, mean, median, sample standard deviation (denominator NÃ¢Ë†â€™1),
 minimum, maximum, observed range, adjusted skewness and adjusted excess kurtosis.
 Excess kurtosis is zero for a normal distribution. These are type-2 adjusted
 moment estimates, consistent with the updated trait reports. The histogram and
-Q–Q plot help assess shape; the script does not declare the scores normal.
+QÃ¢â‚¬â€œQ plot help assess shape; the script does not declare the scores normal.
 
 ```{r descriptives}
 describe <- function(x,label) {
@@ -148,10 +148,10 @@ interval assume independent participants. Interaction partners belong to dyads,
 so these conventional inferential quantities are explicitly labelled unadjusted
 for dyad dependence; they are not a dyad-adjusted hypothesis test.
 
-For this two-item measure, the Spearman–Brown coefficient is `2r / (1+r)`.
+For this two-item measure, the SpearmanÃ¢â‚¬â€œBrown coefficient is `2r / (1+r)`.
 Raw Cronbach's alpha is also reported for consistency with the other tables.
 It uses item variances and the variance of the two-item sum, not the composite
-as an additional item. Alpha and Spearman–Brown need not be identical when the
+as an additional item. Alpha and SpearmanÃ¢â‚¬â€œBrown need not be identical when the
 two item variances differ. Neither coefficient establishes validity.
 
 ```{r reliability}
@@ -175,7 +175,7 @@ write_tsv(reliability,file.path(table_dir,"sci_reliability.tsv"))
 
 # Inspect distributions
 
-Each point in a Q–Q plot compares an observed score with a normal-distribution
+Each point in a QÃ¢â‚¬â€œQ plot compares an observed score with a normal-distribution
 quantile. A bounded, two-item mean has only a small number of possible values;
 steps and ties are expected. Read these plots alongside the descriptive table.
 
@@ -239,7 +239,7 @@ capture.output(sessionInfo(),file=file.path(table_dir,"sci_session_info.txt"))
 
 Berscheid, E., Snyder, M., & Omoto, A. M. (1989). The Relationship Closeness
 Inventory: Assessing the closeness of interpersonal relationships. *Journal of
-Personality and Social Psychology, 57*(5), 792–807.
+Personality and Social Psychology, 57*(5), 792Ã¢â‚¬â€œ807.
 https://doi.org/10.1037/0022-3514.57.5.792
 
 The SCI is distinct from the multi-item Relationship Closeness Inventory.

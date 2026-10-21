@@ -33,7 +33,7 @@ SCI mean directly from its two original items for the association analysis.
 
 # Read and check the inputs
 
-IOS is a single pictorial response coded 1–7. It needs no reversal, sum, mean or
+IOS is a single pictorial response coded 1Ã¢â‚¬â€œ7. It needs no reversal, sum, mean or
 transformation. A separate score file retains this same value for convenience,
 explicitly labelled as an unchanged item response. Missing responses stay missing.
 The source selection follows the reviewed SVS1 records, including the confirmed
@@ -43,7 +43,7 @@ The source selection follows the reviewed SVS1 records, including the confirmed
 root <- normalizePath(params$project_root,mustWork=TRUE)
 table_dir <- file.path(root,"results","tables","IOS")
 figure_dir <- file.path(root,"results","figures","IOS")
-score_dir <- file.path(root,"derivates","Questionnaire scores")
+score_dir <- file.path(root,"derivatives","Questionnaire scores")
 for(p in c(table_dir,figure_dir,score_dir)) dir.create(p,recursive=TRUE,showWarnings=FALSE)
 read_tsv <- function(p) read.delim(p,na.strings="n/a",quote="",comment.char="",check.names=FALSE,stringsAsFactors=FALSE)
 write_tsv <- function(x,p) write.table(x,p,sep="\t",quote=FALSE,row.names=FALSE,na="n/a")
@@ -51,19 +51,19 @@ show_table <- function(x) {
  if(isTRUE(getOption("knitr.in.progress"))) print(knitr::kable(x,digits=3,row.names=FALSE)) else print(x,row.names=FALSE)
 }
 people <- read_tsv(file.path(root,"participants.tsv"))
-if(!"participant_id" %in% names(people)) names(people)[names(people)=="subject_id"] <- "participant_id"
+stopifnot("subject_id" %in% names(people))
 ios <- read_tsv(file.path(root,"phenotype","ios_items.tsv"))
 sci <- read_tsv(file.path(root,"phenotype","sci_items.tsv"))
-stopifnot(identical(names(ios),c("participant_id","ios")),identical(names(sci),c("participant_id","sci_1","sci_2")))
-for(d in list(people,ios,sci)) stopifnot(!anyNA(d$participant_id),!any(d$participant_id==""),!anyDuplicated(d$participant_id))
-stopifnot(all(ios$participant_id %in% people$participant_id),all(sci$participant_id %in% people$participant_id))
+stopifnot(identical(names(ios),c("subject_id","ios")),identical(names(sci),c("subject_id","sci_1","sci_2")))
+for(d in list(people,ios,sci)) stopifnot(!anyNA(d$subject_id),!any(d$subject_id==""),!anyDuplicated(d$subject_id))
+stopifnot(all(ios$subject_id %in% people$subject_id),all(sci$subject_id %in% people$subject_id))
 for(x in list(ios$ios,sci$sci_1,sci$sci_2)) stopifnot(all(is.na(x)|x %in% 1:7))
 eligible <- people[!is.na(people$batch)&as.character(people$batch)==as.character(params$batch)&
  !is.na(people$participation_type)&people$participation_type=="laboratory_completed",]
 stopifnot(nrow(eligible)>0)
-i <- match(eligible$participant_id,ios$participant_id)
-j <- match(eligible$participant_id,sci$participant_id)
-analysis <- data.frame(participant_id=eligible$participant_id,ios=ios$ios[i],sci_1=sci$sci_1[j],sci_2=sci$sci_2[j])
+i <- match(eligible$subject_id,ios$subject_id)
+j <- match(eligible$subject_id,sci$subject_id)
+analysis <- data.frame(subject_id=eligible$subject_id,ios=ios$ios[i],sci_1=sci$sci_1[j],sci_2=sci$sci_2[j])
 # Both SCI items are required. na.rm=FALSE prevents scoring an incomplete pair.
 analysis$sci_mean <- rowMeans(analysis[c("sci_1","sci_2")],na.rm=FALSE)
 ```
@@ -84,9 +84,9 @@ flow <- data.frame(Category=c("Laboratory completed in selected batch","No IOS i
  N=c(nrow(analysis),sum(is.na(i)),sum(!is.na(i)&is.na(analysis$ios)),sum(!is.na(analysis$ios)),sum(paired)))
 show_table(flow)
 write_tsv(flow,file.path(table_dir,"ios_sample_flow.tsv"))
-scores <- data.frame(participant_id=analysis$participant_id,ios_score=analysis$ios)
+scores <- data.frame(subject_id=analysis$subject_id,ios_score=analysis$ios)
 write_tsv(scores,file.path(score_dir,"ios_scores.tsv"))
-writeLines(c('{','  "participant_id": {"Description": "Participant identifier"},',
+writeLines(c('{','  "subject_id": {"Description": "Participant identifier"},',
  '  "ios_score": {"Description": "IOS diagram number, unchanged from the item response; higher values indicate greater overlap.",',
  '    "Levels": {"1": "Diagram 1", "2": "Diagram 2", "3": "Diagram 3", "4": "Diagram 4", "5": "Diagram 5", "6": "Diagram 6", "7": "Diagram 7", "n/a": "Missing response"}}',
  '}'),file.path(score_dir,"ios_scores.json"))
@@ -94,9 +94,9 @@ writeLines(c('{','  "participant_id": {"Description": "Participant identifier"},
 
 # Describe the IOS responses
 
-We report sample SD (denominator N−1), adjusted type-2 skewness and adjusted excess
+We report sample SD (denominator NÃ¢Ë†â€™1), adjusted type-2 skewness and adjusted excess
 kurtosis. A normal distribution has excess kurtosis zero. IOS has seven ordered
-response categories, so a frequency plot is especially useful. A Q–Q plot is
+response categories, so a frequency plot is especially useful. A QÃ¢â‚¬â€œQ plot is
 provided for comparison with the other reports; ties are expected and the script
 does not use it to declare the ordinal response normally distributed.
 
@@ -132,7 +132,7 @@ does not alone establish validity of the adapted measures.
 P values and the Pearson Fisher confidence interval are conventional estimates
 assuming independent participants. They are labelled unadjusted for dependence
 between interaction partners. Spearman uses an asymptotic test (`exact=FALSE`)
-because tied response values occur. Cronbach's alpha and Spearman–Brown reliability
+because tied response values occur. Cronbach's alpha and SpearmanÃ¢â‚¬â€œBrown reliability
 are not calculated for the single IOS item.
 
 ```{r correlation}
@@ -198,8 +198,8 @@ capture.output(sessionInfo(),file=file.path(table_dir,"ios_session_info.txt"))
 
 Aron, A., Aron, E. N., & Smollan, D. (1992). Inclusion of Other in the Self Scale
 and the structure of interpersonal closeness. *Journal of Personality and Social
-Psychology, 63*(4), 596–612. https://doi.org/10.1037/0022-3514.63.4.596
+Psychology, 63*(4), 596Ã¢â‚¬â€œ612. https://doi.org/10.1037/0022-3514.63.4.596
 
-Gächter, S., Starmer, C., & Tufano, F. (2015). Measuring the closeness of relationships:
+GÃƒÂ¤chter, S., Starmer, C., & Tufano, F. (2015). Measuring the closeness of relationships:
 A comprehensive evaluation of the Inclusion of the Other in the Self Scale.
 *PLOS ONE, 10*(6), e0129478. https://doi.org/10.1371/journal.pone.0129478
