@@ -1,5 +1,5 @@
 {
-  "participant_id": {"Description": "Participant identifier"},
+  "subject_id": {"Description": "Participant identifier"},
   "whoqol_physical": {"Description": "Physical health (0-100)", "Levels": {"n/a": "Missing"}},
   "whoqol_psychological": {"Description": "Psychological wellbeing (0-100)", "Levels": {"n/a": "Missing"}},
   "whoqol_social": {"Description": "Social relationships (0-100)", "Levels": {"n/a": "Missing"}},

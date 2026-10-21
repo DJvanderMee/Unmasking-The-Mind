@@ -1,5 +1,5 @@
 {
-  "participant_id": {"Description": "Participant identifier"},
+  "subject_id": {"Description": "Participant identifier"},
   "aq_sum": {"Description": "AQ total (sum, 0-50)", "Levels": {"n/a": "Missing"}},
   "aq_social": {"Description": "Social Skill (sum, 0-10)", "Levels": {"n/a": "Missing"}},
   "aq_att_switch": {"Description": "Attention Switching (sum, 0-10)", "Levels": {"n/a": "Missing"}},

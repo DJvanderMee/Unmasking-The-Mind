@@ -1,5 +1,5 @@
 {
-  "participant_id": {"Description": "Participant identifier"},
+  "subject_id": {"Description": "Participant identifier"},
   "scs_independent_mean": {"Description": "Independent self-construal (mean, 1-7)", "Levels": {"n/a": "Missing"}},
   "scs_interdependent_mean": {"Description": "Interdependent self-construal (mean, 1-7)", "Levels": {"n/a": "Missing"}}
 }

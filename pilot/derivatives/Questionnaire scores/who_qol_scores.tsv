@@ -1,4 +1,4 @@
-participant_id	whoqol_physical	whoqol_psychological	whoqol_social	whoqol_environment	whoqol_global_qol	whoqol_global_health
+subject_id	whoqol_physical	whoqol_psychological	whoqol_social	whoqol_environment	whoqol_global_qol	whoqol_global_health
 sub-utm003	57.1428571428571	54.1666666666667	100	62.5	4	4
 sub-utm007	64.2857142857143	87.5	58.3333333333333	50	5	5
 sub-utm072	46.4285714285714	54.1666666666667	75	37.5	3	2

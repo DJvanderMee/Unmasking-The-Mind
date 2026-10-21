@@ -1,4 +1,4 @@
-participant_id	catq_total	catq_compensation	catq_masking	catq_assimilation
+subject_id	catq_total	catq_compensation	catq_masking	catq_assimilation
 sub-utm003	94	24	38	32
 sub-utm007	40	11	19	10
 sub-utm072	122	44	47	31
