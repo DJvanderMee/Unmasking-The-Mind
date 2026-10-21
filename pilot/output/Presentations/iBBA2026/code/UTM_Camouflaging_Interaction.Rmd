@@ -1,0 +1,836 @@
+---
+title: "UTM: iBBA presentation — Conversation data"
+author: "Denise J. van der Mee"
+date: "`r Sys.Date()`"
+output:
+  word_document:
+    toc: true
+    number_sections: true
+---
+
+This R Markdown file prepares and analyses the conversation data for the iBBA
+presentation. The analyses examine whether a participant's camouflaging is
+associated with their own reported connectedness and interaction quality and
+with the interaction experience reported by their partner.
+
+# 1. Preparation
+
+```{r setup, message=FALSE, warning=FALSE}
+library(tidyverse)
+library(jsonlite)
+library(lme4)
+library(lmerTest)
+library(broom.mixed)
+library(openxlsx)
+
+options(stringsAsFactors = FALSE)
+```
+
+# 2. User settings
+
+```{r user-settings}
+dir_participants <- paste0(
+  "C:/Users/dme280/OneDrive - Vrije Universiteit Amsterdam/",
+  "Projects/Autism/fNIRS_autism/Data/GitHub/"
+)
+
+dir_scores <- paste0(
+  "C:/Users/dme280/OneDrive - Vrije Universiteit Amsterdam/",
+  "Projects/Autism/fNIRS_autism/Data/GitHub/derivatives/Questionnaire scores/"
+)
+
+dir_out <- paste0(
+  "C:/Users/dme280/OneDrive - Vrije Universiteit Amsterdam/",
+  "Projects/Autism/fNIRS_autism/Output/Presentations/iBBA 2026/"
+)
+
+participants_tsv_name  <- "participants.tsv"
+participants_json_name <- "participants.json"
+
+selected_score_tsv_names <- c(
+  "catq_scores.tsv",
+  "sci_scores.tsv",
+  "siem_scores.tsv"
+)
+
+selected_score_json_names <- c(
+  "catq_scores.json",
+  "sci_scores.json",
+  "siem_scores.json"
+)
+
+interaction_outcome_vars <- c(
+  "sci_mean",
+  "siem_interaction_quality_mean"
+)
+
+camouflaging_predictor_vars <- c(
+  "catq_compensation",
+  "catq_masking",
+  "catq_assimilation"
+)
+
+excel_output_file <- file.path(
+  dir_out,
+  "camouflaging_interaction_apim_models.xlsx"
+)
+```
+
+# 3. Read the selected files
+
+```{r read-functions}
+read_tsv_file <- function(path) {
+  read.delim(
+    file = path,
+    header = TRUE,
+    sep = "\t",
+    dec = ".",
+    quote = "",
+    na.strings = c("", "NA", "n/a", "N/A"),
+    stringsAsFactors = FALSE,
+    check.names = FALSE
+  ) %>%
+    as_tibble()
+}
+
+read_json_file <- function(path) {
+  jsonlite::fromJSON(
+    txt = path,
+    simplifyVector = FALSE
+  )
+}
+```
+
+```{r construct-and-check-paths}
+participants_tsv_file <- file.path(
+  dir_participants,
+  participants_tsv_name
+)
+
+participants_json_file <- file.path(
+  dir_participants,
+  participants_json_name
+)
+
+selected_score_tsv_files <- file.path(
+  dir_scores,
+  selected_score_tsv_names
+)
+
+selected_score_json_files <- file.path(
+  dir_scores,
+  selected_score_json_names
+)
+
+all_input_files <- c(
+  participants_tsv_file,
+  participants_json_file,
+  selected_score_tsv_files,
+  selected_score_json_files
+)
+
+if (!all(file.exists(all_input_files))) {
+  stop(
+    "The following input files could not be found:\n",
+    paste(all_input_files[!file.exists(all_input_files)], collapse = "\n")
+  )
+}
+```
+
+```{r read-data}
+participants_df <- read_tsv_file(participants_tsv_file)
+participants_metadata <- read_json_file(participants_json_file)
+
+score_names <- tools::file_path_sans_ext(
+  basename(selected_score_tsv_files)
+)
+
+score_data <- selected_score_tsv_files %>%
+  set_names(score_names) %>%
+  map(read_tsv_file)
+
+score_metadata <- selected_score_json_files %>%
+  set_names(
+    tools::file_path_sans_ext(
+      basename(selected_score_json_files)
+    )
+  ) %>%
+  map(read_json_file)
+```
+
+# 4. Inspect the imported data
+
+```{r inspect-imports}
+import_summary <- bind_rows(
+  tibble(
+    dataset = "participants",
+    rows = nrow(participants_df),
+    columns = ncol(participants_df)
+  ),
+  imap_dfr(
+    score_data,
+    ~ tibble(
+      dataset = .y,
+      rows = nrow(.x),
+      columns = ncol(.x)
+    )
+  )
+)
+
+print(import_summary)
+```
+
+# 5. Join the participant and score data
+
+The participant file uses `subject_id`, whereas the score files use
+`subject_id`. The identifier is harmonised in the imported R objects before
+the files are joined. The original files are not changed.
+
+```{r prepare-and-join-score-data}
+score_data_for_join <- score_data %>%
+  map(
+    ~ .x %>%
+      rename(subject_id = subject_id)
+  )
+
+if (anyDuplicated(participants_df$subject_id)) {
+  stop("subject_id is not unique in participants_df.")
+}
+
+if (any(map_lgl(
+  score_data_for_join,
+  ~ anyDuplicated(.x$subject_id) > 0
+))) {
+  stop("A participant occurs more than once in at least one score file.")
+}
+
+analysis_df <- reduce(
+  score_data_for_join,
+  .init = participants_df,
+  .f = ~ left_join(.x, .y, by = "subject_id")
+)
+
+cat("Rows in the joined dataset:", nrow(analysis_df), "\n")
+cat("Columns in the joined dataset:", ncol(analysis_df), "\n")
+```
+
+# 6. Add partner-reported outcomes and partner camouflaging scores
+
+The partner lookup contains both the interaction outcomes and the CAT-Q
+dimensions. The participant's own outcomes receive the suffix `_self`, their
+own CAT-Q scores receive `_actor`, and the corresponding values belonging to
+their interaction partner receive `_partner`.
+
+```{r create-partner-variables}
+required_partner_variables <- c(
+  "subject_id",
+  "partner_id",
+  "dyad_id",
+  interaction_outcome_vars,
+  camouflaging_predictor_vars
+)
+
+if (!all(required_partner_variables %in% names(analysis_df))) {
+  stop(
+    "The following variables are missing from analysis_df: ",
+    paste(
+      setdiff(required_partner_variables, names(analysis_df)),
+      collapse = ", "
+    )
+  )
+}
+
+partner_values <- analysis_df %>%
+  select(
+    subject_id,
+    all_of(interaction_outcome_vars),
+    all_of(camouflaging_predictor_vars)
+  ) %>%
+  rename(partner_id = subject_id) %>%
+  rename_with(
+    ~ paste0(.x, "_partner"),
+    all_of(interaction_outcome_vars)
+  ) %>%
+  rename_with(
+    ~ paste0(.x, "_partner"),
+    all_of(camouflaging_predictor_vars)
+  )
+
+conversation_df <- analysis_df %>%
+  filter(!is.na(partner_id)) %>%
+  rename_with(
+    ~ paste0(.x, "_self"),
+    all_of(interaction_outcome_vars)
+  ) %>%
+  rename_with(
+    ~ paste0(.x, "_actor"),
+    all_of(camouflaging_predictor_vars)
+  )
+
+rows_before_partner_join <- nrow(conversation_df)
+
+conversation_df <- conversation_df %>%
+  left_join(
+    partner_values,
+    by = "partner_id"
+  )
+
+if (nrow(conversation_df) != rows_before_partner_join) {
+  stop("The number of rows changed during the partner join.")
+}
+```
+
+# 7. Inspect the dyadic conversation data
+
+```{r inspect-partner-variables}
+conversation_df %>%
+  select(
+    subject_id,
+    partner_id,
+    dyad_id,
+    ends_with("_actor"),
+    ends_with("_partner"),
+    ends_with("_self")
+  ) %>%
+  arrange(dyad_id, subject_id) %>%
+  print(n = Inf)
+```
+
+```{r conversation-sample-size}
+cat("Participants with a partner ID:", nrow(conversation_df), "\n")
+cat(
+  "Dyads represented:",
+  n_distinct(conversation_df$dyad_id, na.rm = TRUE),
+  "\n"
+)
+```
+
+# 8. Create the analysis-specific gender variable
+
+```{r create-gender-model}
+conversation_df <- conversation_df %>%
+  mutate(
+    gender_model = case_when(
+      gender %in% c(
+        "Vrouw / Female",
+        "Female"
+      ) ~ "Female",
+
+      gender %in% c(
+        "Man / Male",
+        "Male",
+        "Non-binair / Non-binary",
+        "Non-binary",
+        "Non-binary/Other",
+        "Anders / Other",
+        "Other"
+      ) ~ "Non-female",
+
+      TRUE ~ NA_character_
+    ),
+
+    gender_model = factor(
+      gender_model,
+      levels = c("Female", "Non-female")
+    )
+  )
+
+conversation_df %>%
+  count(gender, gender_model, .drop = FALSE) %>%
+  print()
+```
+
+# 9. Create the final analysis dataset
+
+```{r create-analysis-dataset}
+analysis_variables <- c(
+  "subject_id",
+  "partner_id",
+  "dyad_id",
+  "age",
+  "gender_model",
+  paste0(camouflaging_predictor_vars, "_actor"),
+  paste0(camouflaging_predictor_vars, "_partner"),
+  paste0(interaction_outcome_vars, "_self"),
+  paste0(interaction_outcome_vars, "_partner")
+)
+
+if (!all(analysis_variables %in% names(conversation_df))) {
+  stop(
+    "The following analysis variables are missing: ",
+    paste(
+      setdiff(analysis_variables, names(conversation_df)),
+      collapse = ", "
+    )
+  )
+}
+
+analyses_df <- conversation_df %>%
+  select(all_of(analysis_variables))
+
+glimpse(analyses_df)
+```
+
+# 10. Describe the available analysis data
+
+```{r analysis-variable-availability}
+analysis_variable_availability <- analyses_df %>%
+  summarise(
+    across(
+      everything(),
+      list(
+        n_available = ~ sum(!is.na(.x)),
+        n_missing = ~ sum(is.na(.x))
+      )
+    )
+  ) %>%
+  pivot_longer(
+    everything(),
+    names_to = "variable",
+    values_to = "n"
+  )
+
+print(analysis_variable_availability)
+```
+
+# 11. Exploratory Actor-Partner Interdependence Model approach
+
+The two participants within a dyad experienced the same interaction and their
+observations are therefore not independent. The Actor-Partner Interdependence
+Model (APIM) represents this dependency while distinguishing two associations:
+
+1. the **actor effect**: a participant's camouflaging in relation to their own
+   reported interaction experience; and
+2. the **partner effect**: a participant's camouflaging in relation to the
+   interaction experience reported by their partner.
+
+The partner effect is estimated by modelling each participant's self-reported
+outcome from both their own CAT-Q score and their partner's CAT-Q score. The
+copied partner-outcome columns are retained for descriptive inspection but are
+not treated as additional independent outcomes.
+
+Because both participants completed the same role in the interaction and there
+is no meaningful participant-A versus participant-B distinction, the dyads are
+treated as indistinguishable. The actor and partner coefficients are therefore
+constrained to be the same across both members of the dyad.
+
+For each interaction outcome, compensation, masking, and assimilation are
+analysed in separate models. Each primary model is:
+
+\[
+Y_{ij} = \beta_0 + \beta_A X_{ij} + \beta_P X_{ji} + u_j + \epsilon_{ij}
+\]
+
+where \(u_j\) is a random intercept for dyad. Because this is a small
+exploratory pilot, the primary models contain only the actor and partner CAT-Q
+effects. Models additionally adjusted for age and gender are reported as
+sensitivity analyses. Estimates, confidence intervals, and model diagnostics
+are emphasised over dichotomous significance decisions.
+
+# 12. Exploratory APIM analyses
+
+## 12.1 Specify the six models
+
+```{r specify-apim-models}
+model_specifications <- crossing(
+  outcome = paste0(interaction_outcome_vars, "_self"),
+  predictor = camouflaging_predictor_vars
+) %>%
+  mutate(
+    outcome_label = recode(
+      outcome,
+      sci_mean_self = "Connectedness",
+      siem_interaction_quality_mean_self = "Interaction quality"
+    ),
+    predictor_label = recode(
+      predictor,
+      catq_compensation = "Compensation",
+      catq_masking = "Masking",
+      catq_assimilation = "Assimilation"
+    )
+  )
+
+print(model_specifications)
+```
+
+## 12.2 Function for fitting one APIM
+
+The function returns the fitted model, a coefficient table, and a compact
+model-overview table. Standardised estimates are calculated for the actor and
+partner effects using the standard deviations in that model's complete-case
+sample.
+
+```{r apim-function}
+fit_apim <- function(outcome, predictor, adjusted = FALSE) {
+
+  actor_variable <- paste0(predictor, "_actor")
+  partner_variable <- paste0(predictor, "_partner")
+
+  covariates <- if (adjusted) {
+    c("age", "gender_model")
+  } else {
+    character(0)
+  }
+
+  required_variables <- c(
+    "subject_id",
+    "dyad_id",
+    outcome,
+    actor_variable,
+    partner_variable,
+    covariates
+  )
+
+  model_data <- analyses_df %>%
+    select(all_of(required_variables)) %>%
+    drop_na() %>%
+    mutate(dyad_id = factor(dyad_id))
+
+  fixed_terms <- c(
+    actor_variable,
+    partner_variable,
+    covariates
+  )
+
+  formula_text <- paste(
+    outcome,
+    "~",
+    paste(fixed_terms, collapse = " + "),
+    "+ (1 | dyad_id)"
+  )
+
+  fitted_model <- lmerTest::lmer(
+    formula = as.formula(formula_text),
+    data = model_data,
+    REML = TRUE
+  )
+
+  adjustment_label <- if (adjusted) {
+    "Age and gender adjusted"
+  } else {
+    "Primary"
+  }
+
+  model_id <- paste(
+    outcome,
+    predictor,
+    if (adjusted) "adjusted" else "primary",
+    sep = "__"
+  )
+
+  outcome_sd <- sd(model_data[[outcome]])
+  actor_sd <- sd(model_data[[actor_variable]])
+  partner_sd <- sd(model_data[[partner_variable]])
+
+  coefficient_table <- broom.mixed::tidy(
+    fitted_model,
+    effects = "fixed",
+    conf.int = TRUE,
+    conf.method = "Wald"
+  ) %>%
+    transmute(
+      model_id = model_id,
+      adjustment = adjustment_label,
+      outcome = outcome,
+      predictor = predictor,
+      effect = case_when(
+        term == actor_variable ~ "Actor",
+        term == partner_variable ~ "Partner",
+        term == "(Intercept)" ~ "Intercept",
+        TRUE ~ "Covariate"
+      ),
+      term = term,
+      estimate = estimate,
+      standardized_estimate = case_when(
+        term == actor_variable ~ estimate * actor_sd / outcome_sd,
+        term == partner_variable ~ estimate * partner_sd / outcome_sd,
+        TRUE ~ NA_real_
+      ),
+      std_error = std.error,
+      standardized_std_error = case_when(
+        term == actor_variable ~ std.error * actor_sd / outcome_sd,
+        term == partner_variable ~ std.error * partner_sd / outcome_sd,
+        TRUE ~ NA_real_
+      ),
+      df = df,
+      conf_low = conf.low,
+      conf_high = conf.high,
+      standardized_conf_low = case_when(
+        term == actor_variable ~ conf.low * actor_sd / outcome_sd,
+        term == partner_variable ~ conf.low * partner_sd / outcome_sd,
+        TRUE ~ NA_real_
+      ),
+      standardized_conf_high = case_when(
+        term == actor_variable ~ conf.high * actor_sd / outcome_sd,
+        term == partner_variable ~ conf.high * partner_sd / outcome_sd,
+        TRUE ~ NA_real_
+      ),
+      statistic = statistic,
+      p_value = p.value
+    )
+
+  variance_components <- as.data.frame(
+    lme4::VarCorr(fitted_model)
+  )
+
+  dyad_variance <- variance_components %>%
+    filter(grp == "dyad_id") %>%
+    pull(vcov) %>%
+    first()
+
+  residual_variance <- sigma(fitted_model)^2
+
+  convergence_messages <- fitted_model@optinfo$conv$lme4$messages
+
+  convergence_text <- if (is.null(convergence_messages)) {
+    NA_character_
+  } else {
+    paste(convergence_messages, collapse = "; ")
+  }
+
+  dyad_counts <- model_data %>%
+    count(dyad_id)
+
+  model_overview <- tibble(
+    model_id = model_id,
+    adjustment = adjustment_label,
+    outcome = outcome,
+    predictor = predictor,
+    formula = formula_text,
+    n_participants = nrow(model_data),
+    n_dyads = n_distinct(model_data$dyad_id),
+    n_complete_dyads = sum(dyad_counts$n == 2),
+    dyad_variance = dyad_variance,
+    residual_variance = residual_variance,
+    intraclass_correlation =
+      dyad_variance / (dyad_variance + residual_variance),
+    singular_model = lme4::isSingular(
+      fitted_model,
+      tol = 1e-4
+    ),
+    convergence_message = convergence_text,
+    log_likelihood = as.numeric(logLik(fitted_model)),
+    AIC = AIC(fitted_model),
+    BIC = BIC(fitted_model)
+  )
+
+  list(
+    model = fitted_model,
+    coefficients = coefficient_table,
+    overview = model_overview
+  )
+}
+```
+
+## 12.3 Fit the primary models
+
+```{r fit-primary-apim-models}
+primary_results <- pmap(
+  model_specifications %>%
+    select(outcome, predictor),
+  function(outcome, predictor) {
+    fit_apim(
+      outcome = outcome,
+      predictor = predictor,
+      adjusted = FALSE
+    )
+  }
+)
+
+primary_model_names <- map_chr(
+  primary_results,
+  ~ .x$overview$model_id
+)
+
+primary_models <- set_names(
+  map(primary_results, "model"),
+  primary_model_names
+)
+
+primary_coefficients <- map_dfr(
+  primary_results,
+  "coefficients"
+)
+
+primary_model_overview <- map_dfr(
+  primary_results,
+  "overview"
+)
+```
+
+## 12.4 Correct the focal primary tests for multiple comparisons
+
+The false discovery rate correction is applied across the twelve focal primary
+tests: six actor effects and six partner effects. Unadjusted p values remain
+available because these analyses are explicitly exploratory.
+
+```{r primary-fdr-correction}
+primary_fdr_values <- primary_coefficients %>%
+  filter(effect %in% c("Actor", "Partner")) %>%
+  mutate(
+    p_fdr = p.adjust(
+      p_value,
+      method = "BH"
+    )
+  ) %>%
+  select(model_id, term, p_fdr)
+
+primary_coefficients <- primary_coefficients %>%
+  left_join(
+    primary_fdr_values,
+    by = c("model_id", "term")
+  )
+
+primary_focal_results <- primary_coefficients %>%
+  filter(effect %in% c("Actor", "Partner")) %>%
+  arrange(outcome, predictor, effect)
+
+print(primary_focal_results)
+```
+
+## 12.5 Fit the age- and gender-adjusted sensitivity models
+
+```{r fit-sensitivity-apim-models}
+sensitivity_results <- pmap(
+  model_specifications %>%
+    select(outcome, predictor),
+  function(outcome, predictor) {
+    fit_apim(
+      outcome = outcome,
+      predictor = predictor,
+      adjusted = TRUE
+    )
+  }
+)
+
+sensitivity_model_names <- map_chr(
+  sensitivity_results,
+  ~ .x$overview$model_id
+)
+
+sensitivity_models <- set_names(
+  map(sensitivity_results, "model"),
+  sensitivity_model_names
+)
+
+sensitivity_coefficients <- map_dfr(
+  sensitivity_results,
+  "coefficients"
+)
+
+sensitivity_model_overview <- map_dfr(
+  sensitivity_results,
+  "overview"
+)
+
+sensitivity_fdr_values <- sensitivity_coefficients %>%
+  filter(effect %in% c("Actor", "Partner")) %>%
+  mutate(
+    p_fdr = p.adjust(
+      p_value,
+      method = "BH"
+    )
+  ) %>%
+  select(model_id, term, p_fdr)
+
+sensitivity_coefficients <- sensitivity_coefficients %>%
+  left_join(
+    sensitivity_fdr_values,
+    by = c("model_id", "term")
+  )
+
+sensitivity_focal_results <- sensitivity_coefficients %>%
+  filter(effect %in% c("Actor", "Partner")) %>%
+  arrange(outcome, predictor, effect)
+
+print(sensitivity_focal_results)
+```
+
+## 12.6 Inspect model diagnostics
+
+Singular models have an estimated dyad-level variance close to zero. This does
+not invalidate the raw association, but it indicates that the random-intercept
+structure is not strongly supported by the available pilot data. Singular or
+non-converged models must therefore be identified explicitly when the results
+are interpreted.
+
+```{r inspect-apim-diagnostics}
+primary_model_overview %>%
+  select(
+    model_id,
+    n_participants,
+    n_dyads,
+    n_complete_dyads,
+    intraclass_correlation,
+    singular_model,
+    convergence_message
+  ) %>%
+  print()
+
+sensitivity_model_overview %>%
+  select(
+    model_id,
+    n_participants,
+    n_dyads,
+    n_complete_dyads,
+    intraclass_correlation,
+    singular_model,
+    convergence_message
+  ) %>%
+  print()
+```
+
+## 12.7 Export all model results to Excel
+
+```{r export-apim-results}
+if (!dir.exists(dir_out)) {
+  dir.create(
+    dir_out,
+    recursive = TRUE
+  )
+}
+
+analysis_settings <- tibble(
+  setting = c(
+    "Analysis framework",
+    "Primary outcomes",
+    "Camouflaging predictors",
+    "Primary fixed effects",
+    "Sensitivity covariates",
+    "Random effect",
+    "FDR family",
+    "Interpretation"
+  ),
+  value = c(
+    "Exploratory Actor-Partner Interdependence Model",
+    paste(interaction_outcome_vars, collapse = ", "),
+    paste(camouflaging_predictor_vars, collapse = ", "),
+    "Actor CAT-Q effect and partner CAT-Q effect",
+    "Age and gender_model",
+    "Random intercept for dyad_id",
+    "Twelve actor and partner effects per analysis set",
+    "Effect estimates and uncertainty are prioritised over significance"
+  )
+)
+
+openxlsx::write.xlsx(
+  x = list(
+    Analysis_settings = analysis_settings,
+    Data_availability = analysis_variable_availability,
+    Primary_focal = primary_focal_results,
+    Primary_all_coefficients = primary_coefficients,
+    Primary_model_overview = primary_model_overview,
+    Sensitivity_focal = sensitivity_focal_results,
+    Sensitivity_all_coefficients = sensitivity_coefficients,
+    Sensitivity_model_overview = sensitivity_model_overview
+  ),
+  file = excel_output_file,
+  overwrite = TRUE
+)
+
+cat(
+  "The APIM results were written to:\n",
+  excel_output_file,
+  "\n"
+)
+```

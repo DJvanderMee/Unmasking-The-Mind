@@ -1,0 +1,976 @@
+---
+title: "Questionnaire analyses: Camouflaging and Quality of Life"
+author: "Denise J. van der Mee"
+date: "`r Sys.Date()`"
+output: word_document
+---
+
+# Purpose
+
+This script estimates separate linear regression models for every combination
+of a specified outcome and predictor. Age, gender, or other variables can be
+included as fixed covariates. The script does not estimate interactions.
+
+The model structure is:
+
+`outcome ~ covariates + predictor`
+
+All model results are exported to one Excel workbook.
+
+# 1. Preparation
+## 1.1. Libraries and folders
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE
+)
+
+library(dplyr)
+library(tidyr)
+library(purrr)
+library(broom)
+library(openxlsx)
+library(knitr)
+library(jsonlite)
+
+
+dir_bids <- "C:/Users/dme280/OneDrive - Vrije Universiteit Amsterdam/Projects/Autism/fNIRS_autism/Data/GitHub/"
+
+dir_in <- "C:/Users/dme280/OneDrive - Vrije Universiteit Amsterdam/Projects/Autism/fNIRS_autism/Data/GitHub/derivatives/Questionnaire scores/"
+
+dir_out <- "C:/Users/dme280/OneDrive - Vrije Universiteit Amsterdam/Projects/Autism/fNIRS_autism/Output/Presentations/iBBA 2026/"
+```
+
+## 1.2. User settings
+Only edit this section when running a new set of models.
+
+```{r user-settings}
+# Set input for data files
+# Questionnaire score files
+questionnaire_tsv_files <- list.files(
+  path = dir_in,
+  pattern = "\\.tsv$",
+  full.names = TRUE,
+  ignore.case = TRUE
+)
+
+questionnaire_json_files <- list.files(
+  path = dir_in,
+  pattern = "\\.json$",
+  full.names = TRUE,
+  ignore.case = TRUE
+)
+
+# Participant-level BIDS files
+participant_tsv_file <- file.path(
+  dir_bids,
+  "participants.tsv"
+)
+
+participant_json_file <- file.path(
+  dir_bids,
+  "participants.json"
+)
+
+# Combine participant and questionnaire files.
+# participants.tsv is deliberately placed first because it will be
+# the base dataset for the later left joins.
+tsv_files <- c(
+  participant_tsv_file,
+  questionnaire_tsv_files
+)
+
+json_files <- c(
+  participant_json_file,
+  questionnaire_json_files
+)
+  
+# Select the TSV files required for this analysis.
+# participants.tsv must be listed first because it is the base dataset.
+selected_tsv_names <- c(
+  "participants.tsv",
+  "catq_scores.tsv",          # Replace with exact filename
+  "who_qol_scores.tsv"    # Replace with exact filename
+)
+
+# Select the corresponding JSON metadata files.
+selected_json_names <- c(
+  "participants.json",
+  "catq_scores.json",         # Replace with exact filename
+  "who_qol_scores.json"   # Replace with exact filename
+)
+
+# Variable used to join the datasets
+id_variable <- "subject_id"
+
+# Set location of the Excel workbook containing the model results.
+excel_output_file <- "C:/Users/dme280/OneDrive - Vrije Universiteit Amsterdam/Projects/Autism/fNIRS_autism/Output/Presentations/iBBA 2026/camouflaging_qol_models.xlsx"
+
+#Set items of interest
+# Quality-of-life outcome variables.
+outcome_vars <- c(
+  "whoqol_psychological",
+  "whoqol_social"
+)
+
+# Camouflaging predictors. Each predictor is entered in a separate model.
+predictor_vars <- c(
+  "catq_compensation",
+  "catq_masking",
+  "catq_assimilation"
+)
+
+# Covariates included in every model.
+covariate_vars <- c(
+  "age",
+  "gender_model"
+)
+
+# Optional reference levels for categorical covariates.
+# Use a named character vector. Use character(0) when none are required.
+reference_levels <- c(
+  gender_model = "Female"
+)
+```
+
+# 2. Read the analysis data
+```{r read-and-merge-data}
+# -------------------------------------------------------------------------
+# 1. Match the selected filenames to their complete file paths
+# -------------------------------------------------------------------------
+
+available_tsv_files <- tibble(
+  file_name = basename(tsv_files),
+  file_path = tsv_files
+)
+
+available_json_files <- tibble(
+  file_name = basename(json_files),
+  file_path = json_files
+)
+
+# Check for duplicate filenames in different folders
+duplicate_tsv_names <- available_tsv_files %>%
+  count(file_name) %>%
+  filter(n > 1)
+
+duplicate_json_names <- available_json_files %>%
+  count(file_name) %>%
+  filter(n > 1)
+
+if (nrow(duplicate_tsv_names) > 0) {
+  print(duplicate_tsv_names)
+
+  stop(
+    "One or more TSV filenames occur more than once. ",
+    "Use unique filenames before continuing."
+  )
+}
+
+if (nrow(duplicate_json_names) > 0) {
+  print(duplicate_json_names)
+
+  stop(
+    "One or more JSON filenames occur more than once. ",
+    "Use unique filenames before continuing."
+  )
+}
+
+# Check whether all selected files exist in the available file lists
+missing_tsv_names <- setdiff(
+  selected_tsv_names,
+  available_tsv_files$file_name
+)
+
+missing_json_names <- setdiff(
+  selected_json_names,
+  available_json_files$file_name
+)
+
+if (length(missing_tsv_names) > 0) {
+  stop(
+    "The following selected TSV files could not be found: ",
+    paste(missing_tsv_names, collapse = ", ")
+  )
+}
+
+if (length(missing_json_names) > 0) {
+  stop(
+    "The following selected JSON files could not be found: ",
+    paste(missing_json_names, collapse = ", ")
+  )
+}
+
+# participants.tsv must be the first dataset because it is the base dataset
+if (selected_tsv_names[1] != "participants.tsv") {
+  stop(
+    "participants.tsv must be the first file in selected_tsv_names."
+  )
+}
+
+# Retrieve the complete paths in the specified order
+selected_tsv_paths <- available_tsv_files$file_path[
+  match(
+    selected_tsv_names,
+    available_tsv_files$file_name
+  )
+]
+
+selected_json_paths <- available_json_files$file_path[
+  match(
+    selected_json_names,
+    available_json_files$file_name
+  )
+]
+
+
+# -------------------------------------------------------------------------
+# 2. Read the selected TSV files
+# -------------------------------------------------------------------------
+
+read_tsv_data <- function(path) {
+  if (!file.exists(path)) {
+    stop("The TSV file does not exist: ", path)
+  }
+
+  read.delim(
+    file = path,
+    header = TRUE,
+    sep = "\t",
+    dec = ".",
+    na.strings = c("n/a", "NA", ""),
+    stringsAsFactors = FALSE,
+    check.names = FALSE
+  )
+}
+
+tsv_data <- map(
+  selected_tsv_paths,
+  read_tsv_data
+)
+
+names(tsv_data) <- tools::file_path_sans_ext(
+  selected_tsv_names
+)
+
+# -------------------------------------------------------------------------
+# Harmonise participant ID variable names
+# -------------------------------------------------------------------------
+
+tsv_data <- imap(
+  tsv_data,
+  function(data, source_file) {
+
+    has_subject_id <- "subject_id" %in% names(data)
+    has_subject_id <- "subject_id" %in% names(data)
+
+    # The file already uses the required variable name
+    if (has_subject_id && !has_subject_id) {
+      return(data)
+    }
+
+    # Temporarily rename subject_id to subject_id
+    if (!has_subject_id && has_subject_id) {
+      data <- data %>%
+        rename(
+          subject_id = subject_id
+        )
+
+      message(
+        source_file,
+        ": subject_id renamed to subject_id."
+      )
+
+      return(data)
+    }
+
+    # Both variables are present, so automatic renaming would be unsafe
+    if (has_subject_id && has_subject_id) {
+      stop(
+        source_file,
+        " contains both subject_id and subject_id. ",
+        "This must be checked manually."
+      )
+    }
+
+    # Neither variable is present
+    stop(
+      source_file,
+      " contains neither subject_id nor subject_id."
+    )
+  }
+)
+
+
+# -------------------------------------------------------------------------
+# 3. Read the selected JSON metadata files
+# -------------------------------------------------------------------------
+
+read_json_metadata <- function(path) {
+  if (!file.exists(path)) {
+    stop("The JSON file does not exist: ", path)
+  }
+
+  jsonlite::read_json(
+    path,
+    simplifyVector = FALSE
+  )
+}
+
+json_metadata <- map(
+  selected_json_paths,
+  read_json_metadata
+)
+
+names(json_metadata) <- tools::file_path_sans_ext(
+  selected_json_names
+)
+
+
+# -------------------------------------------------------------------------
+# 4. Check whether the ID variable is present in every TSV file
+# -------------------------------------------------------------------------
+
+files_without_id <- names(tsv_data)[
+  !map_lgl(
+    tsv_data,
+    ~ id_variable %in% names(.x)
+  )
+]
+
+if (length(files_without_id) > 0) {
+  stop(
+    "The variable '", id_variable,
+    "' is missing from the following TSV files: ",
+    paste(files_without_id, collapse = ", ")
+  )
+}
+
+
+# -------------------------------------------------------------------------
+# 5. Check for duplicate participant IDs within each file
+# -------------------------------------------------------------------------
+
+duplicate_id_check <- imap_dfr(
+  tsv_data,
+  function(data, source_file) {
+    data %>%
+      count(
+        subject_id_value = .data[[id_variable]],
+        name = "number_of_rows"
+      ) %>%
+      filter(number_of_rows > 1) %>%
+      mutate(
+        source_file = source_file,
+        .before = 1
+      )
+  }
+)
+
+if (nrow(duplicate_id_check) > 0) {
+  print(duplicate_id_check)
+
+  stop(
+    "Duplicate participant IDs were found. ",
+    "Resolve these duplicates before joining the datasets."
+  )
+}
+
+
+# -------------------------------------------------------------------------
+# 6. Check for overlapping variable names
+# -------------------------------------------------------------------------
+
+variable_occurrence <- map(
+  tsv_data,
+  names
+) %>%
+  unlist(use.names = FALSE) %>%
+  table()
+
+overlapping_variables <- names(variable_occurrence)[
+  variable_occurrence > 1
+]
+
+# The ID variable should occur in every file and is therefore allowed
+overlapping_variables <- setdiff(
+  overlapping_variables,
+  id_variable
+)
+
+if (length(overlapping_variables) > 0) {
+  stop(
+    "The following variables occur in multiple TSV files: ",
+    paste(overlapping_variables, collapse = ", "),
+    ". Resolve these duplicate variable names before joining."
+  )
+}
+
+
+# -------------------------------------------------------------------------
+# 7. Check whether score files contain IDs absent from participants.tsv
+# -------------------------------------------------------------------------
+
+subject_ids <- tsv_data[[1]][[id_variable]]
+
+ids_not_in_participants <- imap_dfr(
+  tsv_data[-1],
+  function(data, source_file) {
+    unmatched_ids <- setdiff(
+      data[[id_variable]],
+      subject_ids
+    )
+
+    tibble(
+      source_file = source_file,
+      unmatched_id = unmatched_ids
+    )
+  }
+)
+
+if (nrow(ids_not_in_participants) > 0) {
+  warning(
+    "Some IDs in the questionnaire files are absent from participants.tsv. ",
+    "These records will not be retained in analysis_df."
+  )
+
+  print(ids_not_in_participants)
+}
+
+
+# -------------------------------------------------------------------------
+# 8. Join all selected TSV files
+# -------------------------------------------------------------------------
+
+# participants.tsv is the first element and forms the base dataset.
+# The remaining questionnaire files are added using subject_id.
+analysis_df <- reduce(
+  tsv_data,
+  left_join,
+  by = id_variable
+)
+
+
+# -------------------------------------------------------------------------
+# 9. Verify the resulting analysis dataset
+# -------------------------------------------------------------------------
+
+if (nrow(analysis_df) != nrow(tsv_data[[1]])) {
+  stop(
+    "The number of rows changed during the joins. ",
+    "This indicates an unexpected many-to-many or one-to-many join."
+  )
+}
+
+if (anyDuplicated(analysis_df[[id_variable]]) > 0) {
+  stop(
+    "Duplicate participant IDs are present in analysis_df after joining."
+  )
+}
+
+input_file_summary <- imap_dfr(
+  tsv_data,
+  function(data, source_file) {
+    tibble(
+      source_file = source_file,
+      number_of_rows = nrow(data),
+      unique_participants = n_distinct(data[[id_variable]]),
+      number_of_variables = ncol(data)
+    )
+  }
+)
+
+cat(
+  "Selected TSV files:",
+  length(selected_tsv_paths),
+  "\n"
+)
+
+cat(
+  "Selected JSON files:",
+  length(selected_json_paths),
+  "\n"
+)
+
+cat(
+  "Rows in analysis_df:",
+  nrow(analysis_df),
+  "\n"
+)
+
+cat(
+  "Columns in analysis_df:",
+  ncol(analysis_df),
+  "\n"
+)
+
+print(input_file_summary)
+
+glimpse(analysis_df)
+```
+
+# 4. Validate and prepare variables
+
+```{r validate-variables}
+#Create model specific gender variable
+analysis_df <- analysis_df %>%
+  mutate(
+    gender_model = case_when(
+      gender == "Vrouw / Female" ~ "Female",
+
+      gender %in% c(
+        "Man / Male",
+        "Non-binair / Non-binary"
+      ) ~ "Non-female",
+
+      is.na(gender) ~ NA_character_
+    ),
+
+    gender_model = factor(
+      gender_model,
+      levels = c(
+        "Female",
+        "Non-female"
+      )
+    )
+  )
+
+required_vars <- unique(c(
+  outcome_vars,
+  predictor_vars,
+  covariate_vars
+))
+
+missing_vars <- setdiff(required_vars, names(analysis_df))
+
+if (length(missing_vars) > 0) {
+  stop(
+    "The following specified variables are absent from the dataset: ",
+    paste(missing_vars, collapse = ", ")
+  )
+}
+
+non_numeric_outcomes <- outcome_vars[
+  !vapply(analysis_df[outcome_vars], is.numeric, logical(1))
+]
+
+non_numeric_predictors <- predictor_vars[
+  !vapply(analysis_df[predictor_vars], is.numeric, logical(1))
+]
+
+if (length(non_numeric_outcomes) > 0) {
+  stop(
+    "The following outcomes are not numeric: ",
+    paste(non_numeric_outcomes, collapse = ", ")
+  )
+}
+
+if (length(non_numeric_predictors) > 0) {
+  stop(
+    "The following predictors are not numeric: ",
+    paste(non_numeric_predictors, collapse = ", ")
+  )
+}
+
+# Apply the requested reference levels to categorical covariates.
+if (length(reference_levels) > 0) {
+  for (variable_name in names(reference_levels)) {
+    if (!variable_name %in% names(analysis_df)) {
+      stop("Reference-level variable is absent: ", variable_name)
+    }
+
+    requested_reference <- unname(reference_levels[[variable_name]])
+    observed_values <- unique(na.omit(as.character(analysis_df[[variable_name]])))
+
+    if (!requested_reference %in% observed_values) {
+      stop(
+        "Reference level '", requested_reference,
+        "' is absent from variable '", variable_name, "'."
+      )
+    }
+
+    analysis_df[[variable_name]] <- stats::relevel(
+      factor(analysis_df[[variable_name]]),
+      ref = requested_reference
+    )
+  }
+}
+
+cat("All specified variables are available and correctly typed.\n")
+```
+
+# 5. Descriptive statistics
+
+Descriptive statistics are calculated for all numeric outcomes, predictors,
+and numeric covariates.
+
+```{r descriptive-statistics}
+numeric_analysis_vars <- required_vars[
+  vapply(analysis_df[required_vars], is.numeric, logical(1))
+]
+
+descriptive_results <- map_dfr(
+  numeric_analysis_vars,
+  function(variable_name) {
+    values <- analysis_df[[variable_name]]
+
+    tibble(
+      variable = variable_name,
+      n_total = length(values),
+      n_valid = sum(!is.na(values)),
+      n_missing = sum(is.na(values)),
+      mean = mean(values, na.rm = TRUE),
+      sd = sd(values, na.rm = TRUE),
+      minimum = min(values, na.rm = TRUE),
+      maximum = max(values, na.rm = TRUE)
+    )
+  }
+)
+
+kable(descriptive_results, digits = 3)
+```
+
+# 6. Define the model function
+
+The function uses complete cases separately for each model. Consequently, the
+sample size can differ between models when variables contain missing values.
+
+```{r model-function}
+fit_one_model <- function(data, outcome, predictor, covariates) {
+  model_id <- paste(outcome, predictor, sep = "__")
+  model_variables <- unique(c(outcome, predictor, covariates))
+
+  model_data <- data %>%
+    select(all_of(model_variables)) %>%
+    drop_na()
+
+  model_formula <- reformulate(
+    termlabels = c(covariates, predictor),
+    response = outcome
+  )
+
+  formula_text <- paste(deparse(model_formula), collapse = " ")
+
+  if (nrow(model_data) == 0) {
+    return(list(
+      overview = tibble(
+        model_id = model_id,
+        outcome = outcome,
+        predictor = predictor,
+        formula = formula_text,
+        status = "Failed",
+        n_total = nrow(data),
+        n_used = 0,
+        n_excluded = nrow(data)
+      ),
+      coefficients = tibble(),
+      error = tibble(
+        model_id = model_id,
+        outcome = outcome,
+        predictor = predictor,
+        error_message = "No complete cases were available."
+      ),
+      model = NULL
+    ))
+  }
+
+  tryCatch(
+    {
+      fitted_model <- lm(
+        formula = model_formula,
+        data = model_data
+      )
+
+      model_fit <- broom::glance(fitted_model)
+
+      overview <- tibble(
+        model_id = model_id,
+        outcome = outcome,
+        predictor = predictor,
+        formula = formula_text,
+        status = "Completed",
+        n_total = nrow(data),
+        n_used = nrow(model_data),
+        n_excluded = nrow(data) - nrow(model_data),
+        r_squared = as.numeric(model_fit$r.squared),
+        adjusted_r_squared = as.numeric(model_fit$adj.r.squared),
+        residual_sd = as.numeric(model_fit$sigma),
+        f_statistic = as.numeric(model_fit$statistic),
+        df_model = as.numeric(model_fit$df),
+        df_residual = as.numeric(model_fit$df.residual),
+        model_p = as.numeric(model_fit$p.value),
+        log_likelihood = as.numeric(model_fit$logLik),
+        AIC = as.numeric(model_fit$AIC),
+        BIC = as.numeric(model_fit$BIC)
+      )
+
+      coefficients <- broom::tidy(
+        fitted_model,
+        conf.int = TRUE,
+        conf.level = 0.95
+      ) %>%
+        transmute(
+          model_id = model_id,
+          outcome = outcome,
+          predictor = predictor,
+          term,
+          estimate,
+          std_error = std.error,
+          conf_low = conf.low,
+          conf_high = conf.high,
+          t_value = statistic,
+          p_value = p.value
+        )
+
+      list(
+        overview = overview,
+        coefficients = coefficients,
+        error = tibble(),
+        model = fitted_model
+      )
+    },
+    error = function(error_condition) {
+      list(
+        overview = tibble(
+          model_id = model_id,
+          outcome = outcome,
+          predictor = predictor,
+          formula = formula_text,
+          status = "Failed",
+          n_total = nrow(data),
+          n_used = nrow(model_data),
+          n_excluded = nrow(data) - nrow(model_data)
+        ),
+        coefficients = tibble(),
+        error = tibble(
+          model_id = model_id,
+          outcome = outcome,
+          predictor = predictor,
+          error_message = conditionMessage(error_condition)
+        ),
+        model = NULL
+      )
+    }
+  )
+}
+```
+
+# 7. Estimate all models
+
+```{r estimate-models}
+model_grid <- tidyr::crossing(
+  outcome = outcome_vars,
+  predictor = predictor_vars
+) %>%
+  mutate(
+    model_id = paste(outcome, predictor, sep = "__")
+  )
+
+model_results <- pmap(
+  model_grid[, c("outcome", "predictor")],
+  function(outcome, predictor) {
+    fit_one_model(
+      data = analysis_df,
+      outcome = outcome,
+      predictor = predictor,
+      covariates = covariate_vars
+    )
+  }
+)
+
+model_overview <- map_dfr(model_results, "overview") %>%
+  arrange(outcome, predictor)
+
+coefficient_results <- map_dfr(model_results, "coefficients") %>%
+  arrange(outcome, predictor, term)
+
+model_errors <- map_dfr(model_results, "error")
+
+cat("Requested models:", nrow(model_grid), "\n")
+cat("Completed models:", sum(model_overview$status == "Completed"), "\n")
+cat("Failed models:", sum(model_overview$status == "Failed"), "\n")
+```
+
+# 8. Create a focal-predictor table
+
+This table contains only the camouflaging coefficient from each model. Raw
+p-values and Benjamini-Hochberg adjusted p-values are both retained. The
+within-outcome adjustment corrects across the specified predictors for the
+same outcome.
+
+```{r focal-predictors}
+focal_predictor_results <- coefficient_results %>%
+  filter(term == predictor) %>%
+  mutate(
+    p_fdr_all_models = p.adjust(p_value, method = "BH")
+  ) %>%
+  group_by(outcome) %>%
+  mutate(
+    p_fdr_within_outcome = p.adjust(p_value, method = "BH")
+  ) %>%
+  ungroup() %>%
+  select(
+    model_id,
+    outcome,
+    predictor,
+    estimate,
+    std_error,
+    conf_low,
+    conf_high,
+    t_value,
+    p_value,
+    p_fdr_within_outcome,
+    p_fdr_all_models
+  ) %>%
+  arrange(outcome, predictor)
+
+kable(focal_predictor_results, digits = 4)
+```
+
+# 9. Create analysis-setting and sample-size tables
+
+```{r supporting-tables}
+analysis_settings <- bind_rows(
+  tibble(variable_role = "Outcome", variable = outcome_vars),
+  tibble(variable_role = "Predictor", variable = predictor_vars),
+  tibble(variable_role = "Covariate", variable = covariate_vars)
+)
+
+sample_size_results <- model_overview %>%
+  select(
+    model_id,
+    outcome,
+    predictor,
+    n_total,
+    n_used,
+    n_excluded,
+    status
+  )
+```
+
+# 10. Export all results to Excel
+
+```{r export-excel}
+output_directory <- dirname(excel_output_file)
+
+if (!dir.exists(output_directory)) {
+  dir.create(
+    output_directory,
+    recursive = TRUE
+  )
+}
+
+workbook <- createWorkbook()
+
+header_style <- createStyle(
+  fontColour = "#FFFFFF",
+  fgFill = "#1F4E78",
+  textDecoration = "bold",
+  halign = "center",
+  valign = "center"
+)
+
+write_results_sheet <- function(workbook, sheet_name, results_table) {
+  addWorksheet(workbook, sheet_name)
+
+  if (nrow(results_table) == 0) {
+    writeData(
+      workbook,
+      sheet = sheet_name,
+      x = data.frame(message = "No results were available.")
+    )
+  } else {
+    writeData(
+      workbook,
+      sheet = sheet_name,
+      x = results_table,
+      headerStyle = header_style,
+      withFilter = TRUE
+    )
+
+    freezePane(
+      workbook,
+      sheet = sheet_name,
+      firstRow = TRUE
+    )
+
+    setColWidths(
+      workbook,
+      sheet = sheet_name,
+      cols = seq_len(ncol(results_table)),
+      widths = "auto"
+    )
+  }
+}
+
+options("openxlsx.maxWidth" = 50)
+
+write_results_sheet(
+  workbook,
+  "Model overview",
+  model_overview
+)
+
+write_results_sheet(
+  workbook,
+  "Coefficients",
+  coefficient_results
+)
+
+write_results_sheet(
+  workbook,
+  "Focal predictors",
+  focal_predictor_results
+)
+
+write_results_sheet(
+  workbook,
+  "Sample sizes",
+  sample_size_results
+)
+
+write_results_sheet(
+  workbook,
+  "Descriptives",
+  descriptive_results
+)
+
+write_results_sheet(
+  workbook,
+  "Analysis settings",
+  analysis_settings
+)
+
+if (nrow(model_errors) > 0) {
+  write_results_sheet(
+    workbook,
+    "Model errors",
+    model_errors
+  )
+}
+
+saveWorkbook(
+  workbook,
+  file = excel_output_file,
+  overwrite = TRUE
+)
+
+cat("Excel results saved to:\n", excel_output_file, "\n")
+```
+
+# 11. Display model overview in the R Markdown report
+
+```{r display-overview}
+kable(
+  model_overview,
+  digits = 4
+)
+```
+
+# 12. Session information
+
+```{r session-information}
+sessionInfo()
+```
+

@@ -1,0 +1,1476 @@
+---
+title: "UTM iBBA presentation Inter neural synchrony"
+author: "Denise J. van der Mee"
+date: "`r Sys.Date()`"
+output:
+  word_document:
+    toc: true
+    number_sections: true
+---
+
+This R Markdown file prepares the dyad-level dataset for the exploratory
+inter-neural synchrony analysis. Compensation, masking, and assimilation are
+analysed separately. For each CAT-Q subscale, dyads are classified as low-low,
+mixed, or high-high using that subscale's median in the full questionnaire
+sample. Scores equal to the median are assigned to the high group.
+
+The analysis compares full-frontal HbO synchrony across the three dyad groups.
+Synchrony was calculated separately for two five-minute conversation epochs
+(`c1` and `c2`). Because the observed correlation between the epoch-specific
+values is low, the epochs are analysed separately rather than averaged. Within
+each epoch, the dyad is the unit of analysis.
+
+# 1. Preparation
+
+```{r setup, message=FALSE, warning=FALSE}
+library(tidyverse)
+library(readxl)
+library(emmeans)
+library(broom)
+library(openxlsx)
+
+options(stringsAsFactors = FALSE)
+```
+
+# 2. User settings
+
+```{r user-settings}
+dir_participants <- paste0(
+  "C:/Users/dme280/OneDrive - Vrije Universiteit Amsterdam/",
+  "Projects/Autism/fNIRS_autism/Data/GitHub/"
+)
+
+dir_scores <- paste0(
+  "C:/Users/dme280/OneDrive - Vrije Universiteit Amsterdam/",
+  "Projects/Autism/fNIRS_autism/Data/GitHub/derivatives/Questionnaire scores/"
+)
+
+dir_synchrony <- paste0(
+  "C:/Users/dme280/OneDrive - Vrije Universiteit Amsterdam/",
+  "Projects/Autism/fNIRS_autism/Data/Intermediate/NIRS/Conversation/Synchrony/"
+)
+
+dir_out <- paste0(
+  "C:/Users/dme280/OneDrive - Vrije Universiteit Amsterdam/",
+  "Projects/Autism/fNIRS_autism/Output/Presentations/iBBA 2026/"
+)
+
+participants_file <- file.path(
+  dir_participants,
+  "participants.tsv"
+)
+
+catq_file <- file.path(
+  dir_scores,
+  "catq_scores.tsv"
+)
+
+synchrony_file <- file.path(
+  dir_synchrony,
+  "conversation_student_dyad_dataset.xlsx"
+)
+
+# Change this when the required data are stored on another worksheet.
+synchrony_sheet <- 1
+
+# Identifier used in the synchrony workbook.
+synchrony_dyad_id_variable <- "dyad_id"
+
+# The workbook contains synchrony estimates for multiple regions. This
+# analysis uses the global full-frontal estimate only.
+synchrony_roi_variable <- "roi"
+synchrony_roi_value <- "full_frontal"
+
+# Chromophore used for the primary synchrony analysis. Matching is
+# case-insensitive, so values such as hbo, HbO, and HBO are treated equally.
+synchrony_chroma_variable <- "chroma"
+synchrony_chroma_value <- "hbo"
+
+# Five-minute conversation epochs included as separate outcomes.
+synchrony_epoch_variable <- "epoch"
+synchrony_epoch_values <- c("c1", "c2")
+
+# Wavelet-transform-coherence mean across the selected full-frontal HbO channels.
+synchrony_outcome_variable <- "wtc_mean_coherence"
+
+# CAT-Q subscales used to construct separate sets of dyad groups.
+camouflaging_variables <- c(
+  Compensation = "catq_compensation",
+  Masking = "catq_masking",
+  Assimilation = "catq_assimilation"
+)
+
+excel_output_file <- file.path(
+  dir_out,
+  "camouflaging_synchrony_group_models.xlsx"
+)
+
+plot_output_files <- c(
+  Compensation = file.path(
+    dir_out,
+    "camouflaging_synchrony_compensation.png"
+  ),
+  Masking = file.path(
+    dir_out,
+    "camouflaging_synchrony_masking.png"
+  ),
+  Assimilation = file.path(
+    dir_out,
+    "camouflaging_synchrony_assimilation.png"
+  )
+)
+
+change_plot_output_file <- file.path(
+  dir_out,
+  "camouflaging_synchrony_within_group_change.png"
+)
+
+# Combined line figure showing the C1-to-C2 pattern for all three
+# camouflaging dimensions in one image (one column and three rows).
+trajectory_plot_output_file <- file.path(
+  dir_out,
+  "camouflaging_synchrony_c1_c2_trajectories.png"
+)
+```
+
+# 3. Functions for reading and harmonising the data
+
+```{r helper-functions}
+read_tsv_file <- function(path) {
+  read.delim(
+    file = path,
+    header = TRUE,
+    sep = "\t",
+    dec = ".",
+    quote = "",
+    na.strings = c("", "NA", "n/a", "N/A"),
+    stringsAsFactors = FALSE,
+    check.names = FALSE
+  ) %>%
+    as_tibble()
+}
+
+normalise_dyad_id <- function(x) {
+  x %>%
+    as.character() %>%
+    str_trim() %>%
+    str_to_lower()
+}
+```
+
+# 4. Read and inspect the input files
+
+```{r check-input-files}
+input_files <- c(
+  participants_file,
+  catq_file,
+  synchrony_file
+)
+
+if (!all(file.exists(input_files))) {
+  stop(
+    "The following input files could not be found:\n",
+    paste(input_files[!file.exists(input_files)], collapse = "\n")
+  )
+}
+```
+
+```{r read-input-files}
+participants_df <- read_tsv_file(participants_file)
+
+catq_df <- read_tsv_file(catq_file)
+
+synchrony_raw <- readxl::read_excel(
+  path = synchrony_file,
+  sheet = synchrony_sheet,
+  na = c("", "NA", "n/a", "N/A")
+) %>%
+  as_tibble()
+```
+
+```{r inspect-input-files}
+cat("Participant variables:\n")
+print(names(participants_df))
+
+cat("\nCAT-Q variables:\n")
+print(names(catq_df))
+
+cat("\nSynchrony variables:\n")
+print(names(synchrony_raw))
+
+if (synchrony_roi_variable %in% names(synchrony_raw)) {
+  cat("\nROI values in the synchrony workbook:\n")
+  print(unique(synchrony_raw[[synchrony_roi_variable]]))
+}
+
+if (synchrony_chroma_variable %in% names(synchrony_raw)) {
+  cat("\nChromophore values in the synchrony workbook:\n")
+  print(unique(synchrony_raw[[synchrony_chroma_variable]]))
+}
+
+if (synchrony_epoch_variable %in% names(synchrony_raw)) {
+  cat("\nEpoch values in the synchrony workbook:\n")
+  print(unique(synchrony_raw[[synchrony_epoch_variable]]))
+}
+
+cat("\nRows in participants.tsv:", nrow(participants_df), "\n")
+cat("Rows in catq_scores.tsv:", nrow(catq_df), "\n")
+cat("Rows in the synchrony workbook:", nrow(synchrony_raw), "\n")
+```
+
+# 5. Check the variables required for the analysis
+
+```{r check-required-variables}
+required_participant_variables <- c(
+  "subject_id",
+  "dyad_id"
+)
+
+if (!all(required_participant_variables %in% names(participants_df))) {
+  stop(
+    "The following variables are missing from participants.tsv: ",
+    paste(
+      setdiff(required_participant_variables, names(participants_df)),
+      collapse = ", "
+    )
+  )
+}
+
+required_catq_variables <- c(
+  "subject_id",
+  unname(camouflaging_variables)
+)
+
+if (!all(required_catq_variables %in% names(catq_df))) {
+  stop(
+    "The following variables are missing from catq_scores.tsv: ",
+    paste(
+      setdiff(required_catq_variables, names(catq_df)),
+      collapse = ", "
+    )
+  )
+}
+
+required_synchrony_variables <- c(
+  synchrony_dyad_id_variable,
+  synchrony_roi_variable,
+  synchrony_chroma_variable,
+  synchrony_epoch_variable,
+  synchrony_outcome_variable
+)
+
+if (!all(required_synchrony_variables %in% names(synchrony_raw))) {
+  stop(
+    "The following variables are missing from the synchrony workbook: ",
+    paste(
+      setdiff(required_synchrony_variables, names(synchrony_raw)),
+      collapse = ", "
+    ),
+    "\nUse the variable names printed in Section 4 to update the user settings."
+  )
+}
+
+if (anyDuplicated(participants_df$subject_id)) {
+  stop("subject_id is not unique in participants.tsv.")
+}
+
+if (anyDuplicated(catq_df$subject_id)) {
+  stop("subject_id is not unique in catq_scores.tsv.")
+}
+```
+
+# 6. Calculate the three CAT-Q medians in the full questionnaire sample
+
+Each subscale has its own grouping threshold. The thresholds are based on all
+available compensation, masking, and assimilation scores in the questionnaire
+dataset, not only on participants with fNIRS data. Scores equal to a subscale's
+median are assigned to its high group.
+
+```{r calculate-camouflaging-medians}
+camouflaging_scores_all <- catq_df %>%
+  select(
+    subject_id,
+    all_of(unname(camouflaging_variables))
+  ) %>%
+  pivot_longer(
+    cols = all_of(unname(camouflaging_variables)),
+    names_to = "camouflaging_variable",
+    values_to = "camouflaging_score"
+  ) %>%
+  mutate(
+    camouflaging_dimension = factor(
+      names(camouflaging_variables)[
+        match(
+          camouflaging_variable,
+          unname(camouflaging_variables)
+        )
+      ],
+      levels = names(camouflaging_variables)
+    ),
+    camouflaging_score = as.numeric(camouflaging_score)
+  )
+
+camouflaging_medians <- camouflaging_scores_all %>%
+  group_by(
+    camouflaging_dimension,
+    camouflaging_variable
+  ) %>%
+  summarise(
+    median_score = median(
+      camouflaging_score,
+      na.rm = TRUE
+    ),
+    n_contributing = sum(!is.na(camouflaging_score)),
+    .groups = "drop"
+  )
+
+print(camouflaging_medians)
+
+camouflaging_scores_all <- camouflaging_scores_all %>%
+  left_join(
+    camouflaging_medians,
+    by = c(
+      "camouflaging_dimension",
+      "camouflaging_variable"
+    )
+  ) %>%
+  mutate(
+    camouflaging_level = case_when(
+      is.na(camouflaging_score) ~ NA_character_,
+      camouflaging_score >= median_score ~ "High",
+      camouflaging_score < median_score ~ "Low"
+    )
+  )
+
+individual_camouflaging_counts <- camouflaging_scores_all %>%
+  count(
+    camouflaging_dimension,
+    camouflaging_level,
+    .drop = FALSE
+  )
+
+print(individual_camouflaging_counts)
+```
+
+# 7. Assign subscale-specific levels to laboratory participants
+
+```{r create-individual-laboratory-data}
+individual_lab_df <- participants_df %>%
+  select(subject_id, dyad_id) %>%
+  filter(!is.na(dyad_id)) %>%
+  mutate(
+    dyad_id = normalise_dyad_id(dyad_id)
+  ) %>%
+  left_join(
+    camouflaging_scores_all,
+    by = "subject_id"
+  )
+
+individual_lab_df %>%
+  arrange(
+    camouflaging_dimension,
+    dyad_id,
+    subject_id
+  ) %>%
+  print(n = Inf)
+```
+
+# 8. Construct the three dyad groups for every CAT-Q subscale
+
+Within each subscale, a dyad must contain two participants with a valid score:
+
+1. both scores below that subscale's median: low-low;
+2. one score below and one score at or above the median: mixed; or
+3. both scores at or above the median: high-high.
+
+The same dyad can therefore belong to different groups for compensation,
+masking, and assimilation.
+
+```{r create-dyad-groups}
+dyad_camouflaging_groups <- individual_lab_df %>%
+  group_by(
+    camouflaging_dimension,
+    camouflaging_variable,
+    median_score,
+    dyad_id
+  ) %>%
+  summarise(
+    n_members = n_distinct(subject_id),
+    n_camouflaging_scores = sum(!is.na(camouflaging_score)),
+    camouflaging_score_lower = if (all(is.na(camouflaging_score))) {
+      NA_real_
+    } else {
+      min(camouflaging_score, na.rm = TRUE)
+    },
+    camouflaging_score_higher = if (all(is.na(camouflaging_score))) {
+      NA_real_
+    } else {
+      max(camouflaging_score, na.rm = TRUE)
+    },
+    n_high = sum(camouflaging_level == "High", na.rm = TRUE),
+    camouflaging_dyad_group = case_when(
+      n_members != 2 ~ NA_character_,
+      n_camouflaging_scores != 2 ~ NA_character_,
+      n_high == 0 ~ "Low-low",
+      n_high == 1 ~ "Mixed",
+      n_high == 2 ~ "High-high"
+    ),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    camouflaging_dyad_group = factor(
+      camouflaging_dyad_group,
+      levels = c("Low-low", "Mixed", "High-high")
+    )
+  )
+
+dyad_group_counts_before_synchrony <- dyad_camouflaging_groups %>%
+  count(
+    camouflaging_dimension,
+    camouflaging_dyad_group,
+    .drop = FALSE
+  )
+
+print(dyad_group_counts_before_synchrony)
+```
+
+# 9. Prepare and join the synchrony data
+
+```{r prepare-synchrony-data}
+selected_epoch_values <- str_to_lower(synchrony_epoch_values)
+
+synchrony_conversation_df <- synchrony_raw %>%
+  filter(
+    str_to_lower(
+      str_trim(
+        as.character(.data[[synchrony_roi_variable]])
+      )
+    ) == str_to_lower(synchrony_roi_value),
+    str_to_lower(
+      str_trim(
+        as.character(.data[[synchrony_chroma_variable]])
+      )
+    ) == str_to_lower(synchrony_chroma_value),
+    str_to_lower(
+      str_trim(
+        as.character(.data[[synchrony_epoch_variable]])
+      )
+    ) %in% selected_epoch_values
+  ) %>%
+  transmute(
+    dyad_id = normalise_dyad_id(
+      .data[[synchrony_dyad_id_variable]]
+    ),
+    roi = as.character(
+      .data[[synchrony_roi_variable]]
+    ),
+    chroma = as.character(
+      .data[[synchrony_chroma_variable]]
+    ),
+    epoch = str_to_lower(
+      str_trim(
+        as.character(.data[[synchrony_epoch_variable]])
+      )
+    ),
+    synchrony = as.numeric(
+      .data[[synchrony_outcome_variable]]
+    )
+  )
+
+if (nrow(synchrony_conversation_df) == 0) {
+  stop(
+    "No synchrony rows were found for roi == '",
+    synchrony_roi_value,
+    "' and chroma == '",
+    synchrony_chroma_value,
+    "' for epochs ",
+    paste(synchrony_epoch_values, collapse = " and "),
+    ". Check the ROI, chromophore, and epoch values printed from the workbook."
+  )
+}
+
+cat(
+  "Synchrony rows retained for ROI '",
+  synchrony_roi_value,
+  "' and chromophore '",
+  synchrony_chroma_value,
+  "' and epochs '",
+  paste(synchrony_epoch_values, collapse = "' and '"),
+  "': ",
+  nrow(synchrony_conversation_df),
+  "\n",
+  sep = ""
+)
+
+duplicate_dyad_epochs <- synchrony_conversation_df %>%
+  count(dyad_id, epoch) %>%
+  filter(n > 1)
+
+if (nrow(duplicate_dyad_epochs) > 0) {
+  print(duplicate_dyad_epochs)
+  stop(
+    "After filtering for roi == '", synchrony_roi_value,
+    "' and chroma == '", synchrony_chroma_value,
+    "', the synchrony workbook contains more than one row for at least one ",
+    "dyad-by-epoch combination. Resolve these duplicates before continuing."
+  )
+}
+
+dyads_without_questionnaire_match <- synchrony_conversation_df %>%
+  distinct(dyad_id) %>%
+  anti_join(
+    dyad_camouflaging_groups %>%
+      distinct(dyad_id),
+    by = "dyad_id"
+  )
+
+if (nrow(dyads_without_questionnaire_match) > 0) {
+  cat("Synchrony dyads without a match in the questionnaire data:\n")
+  print(dyads_without_questionnaire_match)
+}
+
+synchrony_wide_df <- synchrony_conversation_df %>%
+  select(dyad_id, epoch, synchrony) %>%
+  tidyr::pivot_wider(
+    names_from = epoch,
+    values_from = synchrony,
+    names_prefix = "synchrony_"
+  )
+
+required_epoch_columns <- paste0(
+  "synchrony_",
+  selected_epoch_values
+)
+
+if (!all(required_epoch_columns %in% names(synchrony_wide_df))) {
+  stop(
+    "At least one selected epoch is absent after filtering: ",
+    paste(
+      setdiff(required_epoch_columns, names(synchrony_wide_df)),
+      collapse = ", "
+    )
+  )
+}
+
+paired_epoch_df <- synchrony_wide_df %>%
+  filter(
+    if_all(
+      all_of(required_epoch_columns),
+      ~ !is.na(.x)
+    )
+  )
+
+epoch_summary <- tibble(
+  n_c1 = sum(!is.na(synchrony_wide_df$synchrony_c1)),
+  n_c2 = sum(!is.na(synchrony_wide_df$synchrony_c2)),
+  n_paired_dyads = nrow(paired_epoch_df),
+  correlation_c1_c2 = if (nrow(paired_epoch_df) >= 3) {
+    cor(
+      paired_epoch_df$synchrony_c1,
+      paired_epoch_df$synchrony_c2
+    )
+  } else {
+    NA_real_
+  }
+)
+
+print(epoch_summary)
+
+synchrony_df <- synchrony_conversation_df %>%
+  filter(!is.na(synchrony))
+
+synchrony_analysis_df <- synchrony_df %>%
+  inner_join(
+    dyad_camouflaging_groups,
+    by = "dyad_id"
+  ) %>%
+  filter(
+    !is.na(synchrony),
+    !is.na(camouflaging_dyad_group)
+  )
+
+analysis_sample_sizes <- synchrony_analysis_df %>%
+  count(
+    epoch,
+    camouflaging_dimension,
+    name = "n_dyads"
+  )
+
+cat("Dyads available for each subscale analysis:\n")
+print(analysis_sample_sizes)
+
+group_presence <- synchrony_analysis_df %>%
+  group_by(
+    epoch,
+    camouflaging_dimension
+  ) %>%
+  summarise(
+    n_groups = n_distinct(camouflaging_dyad_group),
+    .groups = "drop"
+  )
+
+if (any(group_presence$n_groups != 3)) {
+  print(group_presence)
+  stop(
+    "At least one CAT-Q subscale does not contain all three dyad groups. ",
+    "All pairwise contrasts therefore cannot be estimated as specified."
+  )
+}
+```
+
+# 10. Describe the final dyad groups
+
+```{r describe-final-groups}
+dyad_group_descriptives <- synchrony_analysis_df %>%
+  group_by(
+    epoch,
+    camouflaging_dimension,
+    camouflaging_dyad_group
+  ) %>%
+  summarise(
+    n_dyads = n(),
+    mean_synchrony = mean(synchrony),
+    sd_synchrony = sd(synchrony),
+    median_synchrony = median(synchrony),
+    minimum_synchrony = min(synchrony),
+    maximum_synchrony = max(synchrony),
+    .groups = "drop"
+  )
+
+print(dyad_group_descriptives)
+```
+
+```{r plot-dyad-groups, fig.width=8, fig.height=5.5}
+# Summarise the synchrony values for the presentation figures.
+# Standard errors describe uncertainty around the group means.
+synchrony_plot_summary <- synchrony_analysis_df %>%
+  mutate(
+    camouflaging_dimension = factor(
+      camouflaging_dimension,
+      levels = names(camouflaging_variables)
+    ),
+    epoch = factor(
+      epoch,
+      levels = synchrony_epoch_values,
+      labels = c("Conversation 1", "Conversation 2")
+    ),
+    camouflaging_dyad_group = factor(
+      camouflaging_dyad_group,
+      levels = c("Low-low", "Mixed", "High-high")
+    )
+  ) %>%
+  group_by(
+    camouflaging_dimension,
+    epoch,
+    camouflaging_dyad_group
+  ) %>%
+  summarise(
+    n_dyads = sum(!is.na(synchrony)),
+    mean_synchrony = mean(synchrony, na.rm = TRUE),
+    sd_synchrony = sd(synchrony, na.rm = TRUE),
+    se_synchrony = if_else(
+      n_dyads > 1,
+      sd_synchrony / sqrt(n_dyads),
+      NA_real_
+    ),
+    .groups = "drop"
+  )
+
+# All three figures use the same y-axis, which makes them directly comparable.
+synchrony_plot_y_max <- max(
+  synchrony_plot_summary$mean_synchrony +
+    synchrony_plot_summary$se_synchrony,
+  na.rm = TRUE
+) * 1.10
+
+camouflaging_group_colours <- c(
+  "Low-low" = "#E79532",
+  "Mixed" = "#8A8F93",
+  "High-high" = "#C91436"
+)
+
+make_synchrony_group_plot <- function(dimension_name) {
+  plot_data <- synchrony_plot_summary %>%
+    filter(camouflaging_dimension == dimension_name)
+
+  ggplot(
+    plot_data,
+    aes(
+      x = epoch,
+      y = mean_synchrony,
+      fill = camouflaging_dyad_group
+    )
+  ) +
+    geom_col(
+      position = position_dodge(width = 0.82),
+      width = 0.72,
+      colour = "black",
+      linewidth = 0.4
+    ) +
+    geom_errorbar(
+      aes(
+        ymin = mean_synchrony - se_synchrony,
+        ymax = mean_synchrony + se_synchrony
+      ),
+      position = position_dodge(width = 0.82),
+      width = 0.16,
+      linewidth = 0.7
+    ) +
+    scale_fill_manual(
+      values = camouflaging_group_colours,
+      breaks = c("Low-low", "Mixed", "High-high"),
+      labels = c("Low-low", "Mixed", "High-high"),
+      drop = FALSE
+    ) +
+    scale_y_continuous(
+      limits = c(0, synchrony_plot_y_max),
+      expand = expansion(mult = c(0, 0))
+    ) +
+    labs(
+      title = dimension_name,
+      x = NULL,
+      y = "Full-frontal HbO mean coherence",
+      fill = NULL
+    ) +
+    theme_classic(base_size = 15) +
+    theme(
+      plot.title = element_text(
+        size = 21,
+        face = "bold",
+        hjust = 0.5,
+        colour = "#171717"
+      ),
+      axis.title.y = element_text(
+        size = 14,
+        face = "bold",
+        margin = margin(r = 12)
+      ),
+      axis.text.x = element_text(
+        size = 14,
+        face = "bold",
+        colour = "#171717"
+      ),
+      axis.text.y = element_text(
+        size = 12,
+        colour = "#171717"
+      ),
+      legend.position = "bottom",
+      legend.text = element_text(
+        size = 13,
+        face = "bold"
+      ),
+      panel.grid.major.y = element_line(
+        colour = "#E5E5E5",
+        linewidth = 0.4
+      ),
+      panel.grid.major.x = element_blank(),
+      panel.grid.minor = element_blank()
+    )
+}
+
+# Create one separate figure for every CAT-Q camouflaging dimension.
+synchrony_group_plots <- names(camouflaging_variables) %>%
+  set_names() %>%
+  map(make_synchrony_group_plot)
+
+# Display the three figures separately in the knitted document.
+walk(synchrony_group_plots, print)
+```
+
+```{r plot-c1-c2-trajectories, fig.width=8, fig.height=11}
+# Show how mean synchrony changes from Conversation 1 to Conversation 2.
+# The panels use the same y-axis, group colours, and group order.
+synchrony_trajectory_plot <- ggplot(
+  synchrony_plot_summary,
+  aes(
+    x = epoch,
+    y = mean_synchrony,
+    colour = camouflaging_dyad_group,
+    shape = camouflaging_dyad_group,
+    group = camouflaging_dyad_group
+  )
+) +
+  geom_errorbar(
+    aes(
+      ymin = mean_synchrony - se_synchrony,
+      ymax = mean_synchrony + se_synchrony
+    ),
+    width = 0.07,
+    linewidth = 0.75,
+    show.legend = FALSE
+  ) +
+  geom_line(
+    linewidth = 1.25
+  ) +
+  geom_point(
+    size = 4,
+    stroke = 0.9,
+    fill = "white"
+  ) +
+  facet_wrap(
+    vars(camouflaging_dimension),
+    ncol = 1
+  ) +
+  scale_colour_manual(
+    values = camouflaging_group_colours,
+    breaks = c("Low-low", "Mixed", "High-high"),
+    drop = FALSE
+  ) +
+  scale_shape_manual(
+    values = c(
+      "Low-low" = 16,
+      "Mixed" = 15,
+      "High-high" = 18
+    ),
+    breaks = c("Low-low", "Mixed", "High-high"),
+    drop = FALSE
+  ) +
+  scale_y_continuous(
+    limits = c(0.10, 0.37),
+    breaks = seq(0.10, 0.35, by = 0.05),
+    expand = expansion(mult = c(0, 0))
+  ) +
+  labs(
+    x = "Conversation",
+    y = "Full-frontal HbO mean coherence",
+    colour = NULL,
+    shape = NULL
+  ) +
+  theme_classic(base_size = 15) +
+  theme(
+    strip.background = element_blank(),
+    strip.text = element_text(
+      size = 18,
+      face = "bold",
+      hjust = 0,
+      colour = "#171717"
+    ),
+    axis.title = element_text(
+      size = 14,
+      face = "bold"
+    ),
+    axis.title.y = element_text(
+      margin = margin(r = 12)
+    ),
+    axis.text.x = element_text(
+      size = 13,
+      face = "bold",
+      colour = "#171717"
+    ),
+    axis.text.y = element_text(
+      size = 12,
+      colour = "#171717"
+    ),
+    legend.position = "top",
+    legend.direction = "horizontal",
+    legend.text = element_text(
+      size = 13,
+      face = "bold"
+    ),
+    panel.spacing.y = grid::unit(1.0, "lines"),
+    panel.grid.major.y = element_line(
+      colour = "#E5E5E5",
+      linewidth = 0.4
+    ),
+    panel.grid.major.x = element_blank(),
+    panel.grid.minor = element_blank()
+  )
+
+print(synchrony_trajectory_plot)
+```
+
+# 11. Fit the categorical synchrony models
+
+Six models are fitted: one for every combination of conversation epoch and
+CAT-Q subscale. Within each model, the omnibus test evaluates whether synchrony
+differs somewhere among the three dyad groups. Because `c1` and `c2` are
+analysed separately, each model contains only one synchrony value per dyad and
+does not require a multilevel structure.
+
+```{r fit-synchrony-models}
+model_keys <- synchrony_analysis_df %>%
+  distinct(
+    epoch,
+    camouflaging_dimension
+  ) %>%
+  arrange(
+    epoch,
+    camouflaging_dimension
+  )
+
+synchrony_models <- pmap(
+  model_keys,
+  function(epoch, camouflaging_dimension) {
+    model_data <- synchrony_analysis_df %>%
+      filter(
+        .data$epoch == .env$epoch,
+        .data$camouflaging_dimension == .env$camouflaging_dimension
+      ) %>%
+      droplevels()
+
+    lm(
+      synchrony ~ camouflaging_dyad_group,
+      data = model_data
+    )
+  }
+)
+
+names(synchrony_models) <- paste(
+  model_keys$epoch,
+  model_keys$camouflaging_dimension,
+  sep = "__"
+)
+
+model_fit_table <- map2_dfr(
+  synchrony_models,
+  seq_len(nrow(model_keys)),
+  function(model, key_number) {
+    broom::glance(model) %>%
+      mutate(
+        epoch = model_keys$epoch[key_number],
+        camouflaging_dimension = model_keys$camouflaging_dimension[key_number],
+        .before = 1
+      )
+  }
+)
+
+omnibus_table <- map2_dfr(
+  synchrony_models,
+  seq_len(nrow(model_keys)),
+  function(model, key_number) {
+    anova_result <- broom::tidy(anova(model))
+    total_sum_squares <- sum(anova_result$sumsq, na.rm = TRUE)
+
+    anova_result %>%
+      mutate(
+        epoch = model_keys$epoch[key_number],
+        camouflaging_dimension = model_keys$camouflaging_dimension[key_number],
+        eta_squared = if_else(
+          term == "camouflaging_dyad_group",
+          sumsq / total_sum_squares,
+          NA_real_
+        ),
+        .before = 1
+      )
+  }
+)
+
+print(model_fit_table)
+print(omnibus_table)
+```
+
+# 12. Estimate group means and contrasts
+
+For every epoch and CAT-Q subscale, the output contains all three pairwise
+comparisons:
+
+1. **High-high versus low-low**;
+2. **High-high versus mixed**; and
+3. **Low-low versus mixed**.
+
+The theoretically distinct **matched versus mixed** contrast is also retained.
+It compares the average of the low-low and high-high groups with dyads containing
+one low- and one high-scoring partner.
+
+The coefficients below assume the factor order low-low, mixed, high-high.
+
+```{r estimated-means-and-contrasts}
+estimated_group_means <- map(
+  synchrony_models,
+  ~ emmeans::emmeans(
+    .x,
+    ~ camouflaging_dyad_group
+  )
+)
+
+estimated_group_means_table <- map2_dfr(
+  estimated_group_means,
+  seq_len(nrow(model_keys)),
+  function(estimated_means, key_number) {
+    summary(
+      estimated_means,
+      infer = c(TRUE, TRUE)
+    ) %>%
+      as_tibble() %>%
+      mutate(
+        epoch = model_keys$epoch[key_number],
+        camouflaging_dimension = model_keys$camouflaging_dimension[key_number],
+        .before = 1
+      )
+  }
+)
+
+contrast_definitions <- list(
+  "High-high versus low-low" = c(-1, 0, 1),
+  "High-high versus mixed" = c(0, -1, 1),
+  "Low-low versus mixed" = c(1, -1, 0),
+  "Matched versus mixed" = c(0.5, -1, 0.5)
+)
+
+contrast_tables <- map2(
+  estimated_group_means,
+  seq_len(nrow(model_keys)),
+  function(estimated_means, key_number) {
+    contrast_result <- emmeans::contrast(
+      estimated_means,
+      method = contrast_definitions,
+      adjust = "none"
+    )
+
+    summary(
+      contrast_result,
+      infer = c(TRUE, TRUE)
+    ) %>%
+      as_tibble() %>%
+      rename(p_value = p.value) %>%
+      mutate(
+        epoch = model_keys$epoch[key_number],
+        camouflaging_dimension = model_keys$camouflaging_dimension[key_number],
+        standardized_estimate = estimate /
+          sigma(synchrony_models[[key_number]]),
+        p_holm_within_model = p.adjust(
+          p_value,
+          method = "holm"
+        ),
+        .before = 1
+      )
+  }
+)
+
+planned_contrasts_table <- bind_rows(contrast_tables) %>%
+  mutate(
+    p_fdr_all_contrasts = p.adjust(
+      p_value,
+      method = "BH"
+    )
+  )
+
+print(estimated_group_means_table)
+print(planned_contrasts_table)
+```
+
+# 13. Examine within-group change from c1 to c2
+
+The following analyses were added after visual inspection of the epoch-specific
+figure and are therefore explicitly post hoc and exploratory. They use only
+dyads with valid synchrony estimates in both epochs. For every dyad, change is
+calculated as:
+
+`delta_synchrony = c2 - c1`
+
+A positive value indicates higher synchrony in c2 than in c1. A negative value
+indicates lower synchrony in c2. Separate models are fitted for compensation,
+masking, and assimilation. Within-group estimates test whether the mean change
+in low-low, mixed, and high-high dyads differs from zero. The omnibus and
+between-group contrasts test whether the amount of change differs across dyad
+configurations.
+
+Because c1 always precedes c2, these estimates describe change across the two
+sequential conversations. They cannot distinguish adaptation or familiarity
+from order, fatigue, topic, measurement variability, or other time-varying
+influences.
+
+```{r prepare-change-score-data}
+synchrony_change_df <- paired_epoch_df %>%
+  transmute(
+    dyad_id,
+    synchrony_c1,
+    synchrony_c2,
+    delta_synchrony = synchrony_c2 - synchrony_c1
+  ) %>%
+  inner_join(
+    dyad_camouflaging_groups,
+    by = "dyad_id"
+  ) %>%
+  filter(
+    !is.na(delta_synchrony),
+    !is.na(camouflaging_dyad_group)
+  )
+
+change_group_presence <- synchrony_change_df %>%
+  group_by(camouflaging_dimension) %>%
+  summarise(
+    n_groups = n_distinct(camouflaging_dyad_group),
+    .groups = "drop"
+  )
+
+if (any(change_group_presence$n_groups != 3)) {
+  print(change_group_presence)
+  stop(
+    "At least one CAT-Q subscale does not contain complete c1-c2 dyads in ",
+    "all three groups. The requested change-score contrasts cannot all be ",
+    "estimated."
+  )
+}
+
+change_group_descriptives <- synchrony_change_df %>%
+  group_by(
+    camouflaging_dimension,
+    camouflaging_dyad_group
+  ) %>%
+  summarise(
+    n_dyads = n(),
+    mean_c1 = mean(synchrony_c1),
+    mean_c2 = mean(synchrony_c2),
+    mean_change = mean(delta_synchrony),
+    sd_change = sd(delta_synchrony),
+    median_change = median(delta_synchrony),
+    minimum_change = min(delta_synchrony),
+    maximum_change = max(delta_synchrony),
+    .groups = "drop"
+  )
+
+print(change_group_descriptives)
+```
+
+```{r plot-within-group-change, fig.width=11, fig.height=9}
+change_plot_df <- synchrony_analysis_df %>%
+  semi_join(
+    paired_epoch_df,
+    by = "dyad_id"
+  ) %>%
+  mutate(
+    epoch = factor(
+      epoch,
+      levels = synchrony_epoch_values
+    )
+  )
+
+synchrony_change_plot <- ggplot(
+  change_plot_df,
+  aes(
+    x = epoch,
+    y = synchrony,
+    group = dyad_id
+  )
+) +
+  geom_line(
+    colour = "grey70",
+    linewidth = 0.45,
+    alpha = 0.70
+  ) +
+  geom_point(
+    colour = "grey45",
+    size = 1.8,
+    alpha = 0.75
+  ) +
+  stat_summary(
+    aes(
+      group = 1,
+      colour = camouflaging_dyad_group
+    ),
+    fun = mean,
+    geom = "line",
+    linewidth = 1.25
+  ) +
+  stat_summary(
+    aes(
+      group = 1,
+      colour = camouflaging_dyad_group
+    ),
+    fun = mean,
+    geom = "point",
+    size = 3.3
+  ) +
+  facet_grid(
+    rows = vars(camouflaging_dimension),
+    cols = vars(camouflaging_dyad_group)
+  ) +
+  scale_colour_manual(
+    values = c(
+      "Low-low" = "#2E6F95",
+      "Mixed" = "#8A8F93",
+      "High-high" = "#B24C63"
+    )
+  ) +
+  labs(
+    x = "Conversation epoch",
+    y = "Full-frontal HbO WTC mean coherence"
+  ) +
+  theme_classic(base_size = 11) +
+  theme(legend.position = "none")
+
+print(synchrony_change_plot)
+```
+
+```{r fit-change-score-models}
+change_model_keys <- synchrony_change_df %>%
+  distinct(camouflaging_dimension) %>%
+  arrange(camouflaging_dimension)
+
+change_models <- map(
+  change_model_keys$camouflaging_dimension,
+  function(dimension_name) {
+    model_data <- synchrony_change_df %>%
+      filter(
+        .data$camouflaging_dimension == .env$dimension_name
+      ) %>%
+      droplevels()
+
+    lm(
+      delta_synchrony ~ camouflaging_dyad_group,
+      data = model_data
+    )
+  }
+)
+
+names(change_models) <- as.character(
+  change_model_keys$camouflaging_dimension
+)
+
+change_model_fit_table <- map2_dfr(
+  change_models,
+  seq_len(nrow(change_model_keys)),
+  function(model, key_number) {
+    broom::glance(model) %>%
+      mutate(
+        camouflaging_dimension =
+          change_model_keys$camouflaging_dimension[key_number],
+        .before = 1
+      )
+  }
+)
+
+change_omnibus_table <- map2_dfr(
+  change_models,
+  seq_len(nrow(change_model_keys)),
+  function(model, key_number) {
+    anova_result <- broom::tidy(anova(model))
+    total_sum_squares <- sum(anova_result$sumsq, na.rm = TRUE)
+
+    anova_result %>%
+      mutate(
+        camouflaging_dimension =
+          change_model_keys$camouflaging_dimension[key_number],
+        eta_squared = if_else(
+          term == "camouflaging_dyad_group",
+          sumsq / total_sum_squares,
+          NA_real_
+        ),
+        .before = 1
+      )
+  }
+)
+
+print(change_model_fit_table)
+print(change_omnibus_table)
+```
+
+```{r estimate-within-and-between-group-change}
+change_estimated_means <- map(
+  change_models,
+  ~ emmeans::emmeans(
+    .x,
+    ~ camouflaging_dyad_group
+  )
+)
+
+within_group_change_table <- map2_dfr(
+  change_estimated_means,
+  seq_len(nrow(change_model_keys)),
+  function(estimated_means, key_number) {
+    summary(
+      estimated_means,
+      infer = c(TRUE, TRUE),
+      null = 0
+    ) %>%
+      as_tibble() %>%
+      rename(
+        estimated_change = emmean,
+        p_value = p.value
+      ) %>%
+      mutate(
+        camouflaging_dimension =
+          change_model_keys$camouflaging_dimension[key_number],
+        standardized_change = estimated_change /
+          sigma(change_models[[key_number]]),
+        p_holm_within_model = p.adjust(
+          p_value,
+          method = "holm"
+        ),
+        .before = 1
+      )
+  }
+) %>%
+  mutate(
+    p_fdr_all_within_group_tests = p.adjust(
+      p_value,
+      method = "BH"
+    )
+  )
+
+between_group_change_tables <- map2(
+  change_estimated_means,
+  seq_len(nrow(change_model_keys)),
+  function(estimated_means, key_number) {
+    change_contrasts <- emmeans::contrast(
+      estimated_means,
+      method = contrast_definitions,
+      adjust = "none"
+    )
+
+    summary(
+      change_contrasts,
+      infer = c(TRUE, TRUE)
+    ) %>%
+      as_tibble() %>%
+      rename(p_value = p.value) %>%
+      mutate(
+        camouflaging_dimension =
+          change_model_keys$camouflaging_dimension[key_number],
+        standardized_estimate = estimate /
+          sigma(change_models[[key_number]]),
+        p_holm_within_model = p.adjust(
+          p_value,
+          method = "holm"
+        ),
+        .before = 1
+      )
+  }
+)
+
+between_group_change_table <- bind_rows(
+  between_group_change_tables
+) %>%
+  mutate(
+    p_fdr_all_change_contrasts = p.adjust(
+      p_value,
+      method = "BH"
+    )
+  )
+
+print(within_group_change_table)
+print(between_group_change_table)
+```
+
+# 14. Export the results
+
+```{r export-results}
+if (!dir.exists(dir_out)) {
+  dir.create(
+    dir_out,
+    recursive = TRUE
+  )
+}
+
+analysis_settings <- tibble(
+  setting = c(
+    "Analysis unit",
+    "Synchrony outcome",
+    "Synchrony ROI",
+    "Synchrony chromophore",
+    "Conversation epochs",
+    "Observed c1-c2 correlation",
+    "Epoch treatment",
+    "CAT-Q variables",
+    "Median reference sample",
+    "Median rule",
+    "Dyad groups",
+    "Primary model",
+    "Pairwise contrasts",
+    "Additional contrast",
+    "Primary p values",
+    "Supplementary multiplicity adjustments",
+    "Post-hoc paired analysis",
+    "Change-score interpretation",
+    "Interpretation"
+  ),
+  value = c(
+    "Dyad",
+    synchrony_outcome_variable,
+    synchrony_roi_value,
+    synchrony_chroma_value,
+    paste(synchrony_epoch_values, collapse = " and "),
+    as.character(round(epoch_summary$correlation_c1_c2, 3)),
+    "Analysed separately because their observed correlation is low",
+    paste(names(camouflaging_variables), collapse = ", "),
+    "Full questionnaire sample",
+    "Separate median for each CAT-Q subscale; scores at or above the median are high",
+    "Low-low, Mixed, High-high",
+    "Separate categorical dyad-group model for each epoch and CAT-Q subscale",
+    "High-high versus low-low; High-high versus mixed; Low-low versus mixed",
+    "Average of matched groups versus mixed",
+    "Uncorrected two-sided p values",
+    "Holm within each four-contrast model; Benjamini-Hochberg across all contrasts",
+    "Separate c2 minus c1 change-score model for each CAT-Q subscale",
+    "Positive values indicate higher synchrony in c2; negative values indicate lower synchrony in c2",
+    "Exploratory pilot; estimates, group distributions, and uncertainty are prioritised"
+  )
+)
+
+openxlsx::write.xlsx(
+  x = list(
+    Analysis_settings = analysis_settings,
+    Conversation_level_synchrony = synchrony_conversation_df,
+    Epoch_summary = epoch_summary,
+    Paired_epoch_data = paired_epoch_df,
+    CATQ_medians = camouflaging_medians,
+    Individual_group_counts = individual_camouflaging_counts,
+    Groups_before_synchrony = dyad_group_counts_before_synchrony,
+    Final_group_descriptives = dyad_group_descriptives,
+    Model_fit = model_fit_table,
+    Omnibus_test = omnibus_table,
+    Estimated_group_means = estimated_group_means_table,
+    Planned_contrasts = planned_contrasts_table,
+    Change_analysis_data = synchrony_change_df,
+    Change_group_descriptives = change_group_descriptives,
+    Change_model_fit = change_model_fit_table,
+    Change_omnibus_test = change_omnibus_table,
+    Within_group_change = within_group_change_table,
+    Between_group_change = between_group_change_table,
+    Analysis_data = synchrony_analysis_df
+  ),
+  file = excel_output_file,
+  overwrite = TRUE
+)
+
+# Save the three presentation figures as separate high-resolution PNG files.
+iwalk(
+  synchrony_group_plots,
+  function(figure, dimension_name) {
+    ggsave(
+      filename = plot_output_files[[dimension_name]],
+      plot = figure,
+      width = 8,
+      height = 5.5,
+      units = "in",
+      dpi = 300,
+      bg = "white"
+    )
+  }
+)
+
+ggsave(
+  filename = change_plot_output_file,
+  plot = synchrony_change_plot,
+  width = 11,
+  height = 9,
+  dpi = 300
+)
+
+# Save the combined three-panel C1-to-C2 line figure.
+ggsave(
+  filename = trajectory_plot_output_file,
+  plot = synchrony_trajectory_plot,
+  width = 8,
+  height = 11,
+  units = "in",
+  dpi = 300,
+  bg = "white"
+)
+
+cat("The model results were written to:\n", excel_output_file, "\n")
+cat(
+  "The three group plots were written to:\n",
+  paste(plot_output_files, collapse = "\n"),
+  "\n"
+)
+cat("The within-group change plot was written to:\n", change_plot_output_file, "\n")
+cat("The combined C1-to-C2 trajectory plot was written to:\n", trajectory_plot_output_file, "\n")
+```
+
+# 15. Session information
+
+```{r session-information}
+sessionInfo()
+```
