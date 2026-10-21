@@ -7,13 +7,13 @@ The analysis covers pilot batch 2025, with questionnaire-only and laboratory-com
 - `results/tables/CATQ/catq_table5.xlsx`: Table 5 in separate group sheets and a Scoring key sheet for all 25 items. The key shows every reversal and the scored value for each original response from 1 through 7.
 - `results/tables/CATQ/catq_results.html`: tables, definitions and distribution plots.
 - `documentation/CATQ_manuscript_text.md`: revised manuscript section and table note, leaving statistical interpretation for review.
-- `code/UTM_Questionnaire_CATQ_Descriptive_Statistics_20260511.Rmd`: existing script updated in place, retaining its established filename.
+- `code/CATQ_scoring_and_descriptives.Rmd`: existing script updated in place, retaining its established filename.
 
 ## Scoring and missing data
 
 The original item responses are read from phenotype/catq_items.tsv. These columns already represent standard items 1–25; no export-index shift is applied again. Items 3, 12, 19, 22 and 24 are reversed as 8 minus the response in a working copy. Other items are unchanged. The total is a 25-item sum (25–175), Compensation a nine-item sum (9–63), and Masking and Assimilation eight-item sums (8–56).
 
-Every constituent item is required for a valid score. No missing response is replaced with zero, imputed or prorated. Complete subscales remain available in partially answered questionnaires. The four derivative variables retain their existing names: catq_total, catq_compensation, catq_masking and catq_assimilation. Their TSV and minimal JSON are stored under derivates/Questionnaire scores.
+Every constituent item is required for a valid score. No missing response is replaced with zero, imputed or prorated. Complete subscales remain available in partially answered questionnaires. The four derivative variables retain their existing names: catq_total, catq_compensation, catq_masking and catq_assimilation. Their TSV and minimal JSON are stored under derivatives/Questionnaire scores.
 
 Cronbach’s alpha uses complete, direction-aligned item responses separately for each score and group. No scale sum is included as an extra item and no automatic key changes are made during reliability estimation.
 

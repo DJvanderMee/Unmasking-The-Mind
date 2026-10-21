@@ -32,7 +32,7 @@ The two groups are questionnaire_only and laboratory_completed, using
 participation_type rather than original recruitment source. Sample counts
 distinguish absent questionnaire rows from wholly missing responses.
 
-Scores are saved in `derivates/Questionnaire scores/who_qol_scores.tsv` and
+Scores are saved in `derivatives/Questionnaire scores/who_qol_scores.tsv` and
 `who_qol_scores.json`. JSON contains only labels and coding. Formulae and
 missing-data rules are in `documentation/codebook_derivates.xlsx` and the Rmd.
 Results are under `results/tables/WHOQOL` and `results/figures/WHOQOL`.

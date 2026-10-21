@@ -7,7 +7,7 @@ Pilot batch 2025 is analysed as two mutually exclusive participation groups: que
 - `results/tables/AQ/aq_table4.xlsx`: Table 4, with a separate sheet for each group and a Scoring key sheet listing all 50 items, reverse flags and the final 0/1 points for every original response code. The reversal (5 minus the response) is shown explicitly before the binary recode.
 - `results/tables/AQ/aq_results.html`: tables, scoring definitions and distribution figures.
 - `documentation/AQ_manuscript_text.md`: revised manuscript section and table note, with interpretation left for review.
-- `code/UTM_Questionnaire_AQ_Descriptive_Statistics_20260511.Rmd`: the existing script, updated in place. The historical date in its filename is retained to preserve the established entry point.
+- `code/AQ_scoring_and_descriptives.Rmd`: the existing script, updated in place. The historical date in its filename is retained to preserve the established entry point.
 
 ## Scoring
 
@@ -15,7 +15,7 @@ The script starts from original-direction 1–4 responses in phenotype/aq_items.
 
 In memory, the script aligns the 24 agreement-keyed items with 5 minus the response, converts aligned 1/2 responses to 0 and 3/4 responses to 1, and sums the binary responses. The total requires all 50 items. Each subscale requires its ten items. Incomplete scores stay missing without imputation or prorating. Raw, covariance-based Cronbach’s alpha uses complete binary-scored items, with no automatic key reversal.
 
-The six derivative variable names are retained: aq_sum, aq_social, aq_att_switch, aq_detail, aq_communication and aq_imagination. Scores are saved under derivates/Questionnaire scores/aq_scores.tsv, with a compact matching JSON. The derivative codebook contains an AQ sheet in addition to the preserved WHOQOL and SCS sheets.
+The six derivative variable names are retained: aq_sum, aq_social, aq_att_switch, aq_detail, aq_communication and aq_imagination. Scores are saved under derivatives/Questionnaire scores/aq_scores.tsv, with a compact matching JSON. The derivative codebook contains an AQ sheet in addition to the preserved WHOQOL and SCS sheets.
 
 ## Reproduce
 

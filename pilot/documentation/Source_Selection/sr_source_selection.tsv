@@ -1,4 +1,4 @@
-participant_id	source_row	StartDate	EndDate	reason
+subject_id	source_row	StartDate	EndDate	reason
 sub-utm500	1	2025-08-25 07:57:36	2025-08-25 08:21:45	First submitted nonempty SCI response, or first empty record if no answers.
 sub-utm466	2	2025-08-25 08:23:04	2025-08-25 08:30:27	First submitted nonempty SCI response, or first empty record if no answers.
 sub-utm366	4	2025-11-07 04:20:39	2025-11-07 04:44:06	First submitted nonempty SCI response, or first empty record if no answers.
