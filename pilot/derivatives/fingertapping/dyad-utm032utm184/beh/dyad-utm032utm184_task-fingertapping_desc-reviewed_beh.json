@@ -1,0 +1,105 @@
+{
+  "TaskName": "Finger tapping",
+  "Description": "Reviewed dyad alignment for four rounds. Missing timestamps are never estimated.",
+  "SourceFile": "logfile_fingertapping_utm032_utm184_2026-01-13.csv",
+  "SourceMD5": "6a509ca8261d1c564d3ffe2a4374ef1b",
+  "SourceJSONMD5": null,
+  "ReviewID": "legacy-dyad-utm032utm184",
+  "AppVersion": "1.1.0",
+  "ExportedUTC": "2026-10-23 09:19:37 UTC",
+  "RoundThresholds": [
+    {
+      "round": 1,
+      "threshold_ms": 150,
+      "reviewer": "DJ"
+    },
+    {
+      "round": 2,
+      "threshold_ms": 150,
+      "reviewer": "DJ"
+    },
+    {
+      "round": 3,
+      "threshold_ms": 150,
+      "reviewer": "DJ"
+    },
+    {
+      "round": 4,
+      "threshold_ms": 150,
+      "reviewer": "DJ"
+    }
+  ],
+  "OutsideRoundPresses": 3,
+  "OutsideRoundPolicy": "Excluded from alignment; retained in original input and original round checkpoints under derivatives/fingertapping/reviews.",
+  "Structure": "Project-specific dyad extension to BIDS; audit logs and original press indices remain in the original round checkpoints.",
+  "Conversion": "Existing cleaned pilot reviews converted at the researcher's request. Screening is finished. Original completion flags are retained below; no new visual approval or cleaning was performed.",
+  "OriginalRoundReviews": [
+    {
+      "round": 1,
+      "file": "logfile_fingertapping_utm032_utm184_2026-01-13_block1_DJ_20260923_152537_738319_2494349134cd.rds",
+      "md5": "74ac90adf0008909c69d70d2eaed693b",
+      "review_id": "20260923_152537_738319",
+      "app_version": "1.0.0",
+      "completed": false,
+      "scan_finished": true
+    },
+    {
+      "round": 2,
+      "file": "logfile_fingertapping_utm032_utm184_2026-01-13_block2_DJ_20260923_152840_390600_24942903383e.rds",
+      "md5": "818b54cbb62cdc6b4dcefd6218d4f548",
+      "review_id": "20260923_152840_390600",
+      "app_version": "1.0.0",
+      "completed": false,
+      "scan_finished": true
+    },
+    {
+      "round": 3,
+      "file": "logfile_fingertapping_utm032_utm184_2026-01-13_block3_DJ_20260923_154336_337135_24941d753baf.rds",
+      "md5": "5fe070183aeabd0bfb00f8efad497c6f",
+      "review_id": "20260923_154336_337135",
+      "app_version": "1.0.0",
+      "completed": false,
+      "scan_finished": true
+    },
+    {
+      "round": 4,
+      "file": "logfile_fingertapping_utm032_utm184_2026-01-13_block4_DJ_20260923_154500_448386_249411e73f20.rds",
+      "md5": "fa1917574e54458545fb2f01d23778fa",
+      "review_id": "20260923_154500_448386",
+      "app_version": "1.0.0",
+      "completed": false,
+      "scan_finished": true
+    }
+  ],
+  "round": {
+    "Description": "Task round, 1 to 4."
+  },
+  "tap": {
+    "Description": "Adjusted dyad tap position; numbering restarts each round."
+  },
+  "press_z": {
+    "Description": "Adjusted position, including inserted gaps; not the original press ordinal."
+  },
+  "time_z_s": {
+    "Description": "Recorded Z timestamp minus round start; n/a for a missing partner.",
+    "Units": "s"
+  },
+  "press_m": {
+    "Description": "Adjusted position, including inserted gaps; not the original press ordinal."
+  },
+  "time_m_s": {
+    "Description": "Recorded M timestamp minus round start; n/a for a missing partner.",
+    "Units": "s"
+  },
+  "absolute_difference_ms": {
+    "Description": "Absolute time difference; n/a if one partner is missing.",
+    "Units": "ms"
+  },
+  "threshold_ms": {
+    "Description": "Screening threshold attached to this position; n/a when not screened.",
+    "Units": "ms"
+  },
+  "status": {
+    "Description": "Final manual review status. Gaps are presumed missing taps, not directly observed omissions."
+  }
+}
