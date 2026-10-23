@@ -1,0 +1,43 @@
+{
+  "TaskName": "Finger tapping",
+  "TaskDescription": "Raw joint finger-tapping log; one row per recorded event. No cleaning, pairing, sorting or round assignment performed.",
+  "SourceFile": "logfile_fingertapping_utm028_utm316_2025-11-13.csv",
+  "SourceFileMD5": "681e1ed23b79b7d591fb92d1bf447cd2",
+  "DataStructure": "BIDS-style behavioral TSV and JSON with a project-specific dyad entity replacing sub. This custom dyad extension is not standard BIDS.",
+  "Conversion": "CSV delimiter changed to tab. Unnamed index header named source_index. All data values, timestamp strings, row order and original X placeholders retained.",
+  "source_index": {
+    "Description": "Original unnamed CSV column: zero-based exported row index. Not a tap-pair number."
+  },
+  "type": {
+    "Description": "Original event label, unchanged.",
+    "Levels": {
+      "key_press": "Recorded key press",
+      "start_session_1": "Start of round 1",
+      "start_session_2": "Start of round 2",
+      "start_session_3": "Start of round 3",
+      "start_session_4": "Start of round 4",
+      "start_pause_1": "End of round 1 and start of pause",
+      "start_pause_2": "End of round 2 and start of pause",
+      "start_pause_3": "End of round 3 and start of pause",
+      "end_session_4": "End of round 4"
+    }
+  },
+  "session": {
+    "Description": "Original session label, unchanged. All recorded key presses use session_1; this does not identify the round. X is the original marker placeholder."
+  },
+  "key_pressed": {
+    "Description": "Original key code; no participant identity inferred.",
+    "Levels": {
+      "z": "Left seat",
+      "m": "Right seat",
+      "X": "Original placeholder on boundary markers"
+    }
+  },
+  "ID": {
+    "Description": "Original logged participant identifier text, unchanged. Order does not establish Z/M identity. X is the original placeholder on markers."
+  },
+  "time": {
+    "Description": "Original timestamp on the task clock, preserved verbatim. Not reset per round. Exact clock-reset implementation is unavailable; not aligned to fNIRS.",
+    "Units": "s"
+  }
+}
