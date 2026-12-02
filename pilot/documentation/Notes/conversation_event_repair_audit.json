@@ -1,0 +1,332 @@
+[
+  {
+    "subject_id": "sub-utm003",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm249",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm006",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 0,
+    "restored_conditions": [
+      "Rest1",
+      "Conversation1",
+      "Rest2",
+      "Conversation2",
+      "Rest3"
+    ]
+  },
+  {
+    "subject_id": "sub-utm144",
+    "legacy_conversation_rows": 0,
+    "existing_conversation_rows": 0,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm007",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm499",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm009",
+    "legacy_conversation_rows": 0,
+    "existing_conversation_rows": 0,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm164",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm023",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm082",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm028",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm316",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm032",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm184",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm054",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm114",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm072",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm263",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm099",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm403",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm103",
+    "legacy_conversation_rows": 0,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm115",
+    "legacy_conversation_rows": 0,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm108",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm309",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm149",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm355",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm156",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm366",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm166",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm446",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm170",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm485",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm171",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm197",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm178",
+    "legacy_conversation_rows": 0,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm384",
+    "legacy_conversation_rows": 0,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm190",
+    "legacy_conversation_rows": 0,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm286",
+    "legacy_conversation_rows": 0,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm200",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm399",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm201",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm491",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm290",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm326",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm312",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm475",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm373",
+    "legacy_conversation_rows": 0,
+    "existing_conversation_rows": 0,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm494",
+    "legacy_conversation_rows": 0,
+    "existing_conversation_rows": 0,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm381",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm411",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm405",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm468",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm466",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  },
+  {
+    "subject_id": "sub-utm500",
+    "legacy_conversation_rows": 5,
+    "existing_conversation_rows": 5,
+    "restored_conditions": []
+  }
+]

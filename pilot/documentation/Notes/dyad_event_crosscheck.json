@@ -1,0 +1,1770 @@
+{
+  "date": "2026-11-25",
+  "rule": "Fill missing shared-task intervals only from the reciprocal registered partner; preserve existing individual times; do not infer recipient NIRS markers.",
+  "dyads": [
+    {
+      "dyad": [
+        "sub-utm003",
+        "sub-utm249"
+      ],
+      "missing_before": {
+        "sub-utm003": [],
+        "sub-utm249": []
+      },
+      "common_event_differences": [
+        {
+          "event": "Conversation1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Conversation2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping4",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        }
+      ]
+    },
+    {
+      "dyad": [
+        "sub-utm006",
+        "sub-utm144"
+      ],
+      "missing_before": {
+        "sub-utm006": [],
+        "sub-utm144": [
+          "Conversation1",
+          "Conversation2",
+          "Rest1",
+          "Rest2",
+          "Rest3"
+        ]
+      },
+      "common_event_differences": [
+        {
+          "event": "Tapping1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping4",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        }
+      ]
+    },
+    {
+      "dyad": [
+        "sub-utm007",
+        "sub-utm499"
+      ],
+      "missing_before": {
+        "sub-utm007": [],
+        "sub-utm499": []
+      },
+      "common_event_differences": [
+        {
+          "event": "Conversation1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Conversation2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        }
+      ]
+    },
+    {
+      "dyad": [
+        "sub-utm009",
+        "sub-utm164"
+      ],
+      "missing_before": {
+        "sub-utm009": [
+          "Conversation1",
+          "Conversation2",
+          "Rest1",
+          "Rest2",
+          "Rest3"
+        ],
+        "sub-utm164": []
+      },
+      "common_event_differences": [
+        {
+          "event": "Tapping1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping4",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        }
+      ]
+    },
+    {
+      "dyad": [
+        "sub-utm023",
+        "sub-utm082"
+      ],
+      "missing_before": {
+        "sub-utm023": [],
+        "sub-utm082": []
+      },
+      "common_event_differences": [
+        {
+          "event": "Conversation1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Conversation2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping4",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        }
+      ]
+    },
+    {
+      "dyad": [
+        "sub-utm028",
+        "sub-utm316"
+      ],
+      "missing_before": {
+        "sub-utm028": [],
+        "sub-utm316": []
+      },
+      "common_event_differences": [
+        {
+          "event": "Conversation1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Conversation2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping4",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        }
+      ]
+    },
+    {
+      "dyad": [
+        "sub-utm032",
+        "sub-utm184"
+      ],
+      "missing_before": {
+        "sub-utm032": [],
+        "sub-utm184": []
+      },
+      "common_event_differences": [
+        {
+          "event": "Conversation1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Conversation2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping4",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        }
+      ]
+    },
+    {
+      "dyad": [
+        "sub-utm054",
+        "sub-utm114"
+      ],
+      "missing_before": {
+        "sub-utm054": [],
+        "sub-utm114": []
+      },
+      "common_event_differences": [
+        {
+          "event": "Conversation1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Conversation2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest3",
+          "start_difference_s": -0.001,
+          "end_difference_s": -0.001
+        },
+        {
+          "event": "Tapping1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping4",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        }
+      ]
+    },
+    {
+      "dyad": [
+        "sub-utm072",
+        "sub-utm263"
+      ],
+      "missing_before": {
+        "sub-utm072": [],
+        "sub-utm263": []
+      },
+      "common_event_differences": [
+        {
+          "event": "Conversation1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Conversation2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping4",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        }
+      ]
+    },
+    {
+      "dyad": [
+        "sub-utm099",
+        "sub-utm403"
+      ],
+      "missing_before": {
+        "sub-utm099": [],
+        "sub-utm403": []
+      },
+      "common_event_differences": [
+        {
+          "event": "Conversation1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Conversation2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping4",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        }
+      ]
+    },
+    {
+      "dyad": [
+        "sub-utm103",
+        "sub-utm115"
+      ],
+      "missing_before": {
+        "sub-utm103": [],
+        "sub-utm115": []
+      },
+      "common_event_differences": [
+        {
+          "event": "Conversation1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Conversation2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping4",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        }
+      ]
+    },
+    {
+      "dyad": [
+        "sub-utm108",
+        "sub-utm309"
+      ],
+      "missing_before": {
+        "sub-utm108": [],
+        "sub-utm309": []
+      },
+      "common_event_differences": [
+        {
+          "event": "Conversation1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Conversation2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping4",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        }
+      ]
+    },
+    {
+      "dyad": [
+        "sub-utm149",
+        "sub-utm355"
+      ],
+      "missing_before": {
+        "sub-utm149": [],
+        "sub-utm355": []
+      },
+      "common_event_differences": [
+        {
+          "event": "Conversation1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Conversation2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping4",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        }
+      ]
+    },
+    {
+      "dyad": [
+        "sub-utm156",
+        "sub-utm366"
+      ],
+      "missing_before": {
+        "sub-utm156": [],
+        "sub-utm366": []
+      },
+      "common_event_differences": [
+        {
+          "event": "Conversation1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Conversation2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        }
+      ]
+    },
+    {
+      "dyad": [
+        "sub-utm166",
+        "sub-utm446"
+      ],
+      "missing_before": {
+        "sub-utm166": [],
+        "sub-utm446": []
+      },
+      "common_event_differences": [
+        {
+          "event": "Conversation1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Conversation2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping4",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        }
+      ]
+    },
+    {
+      "dyad": [
+        "sub-utm170",
+        "sub-utm485"
+      ],
+      "missing_before": {
+        "sub-utm170": [],
+        "sub-utm485": []
+      },
+      "common_event_differences": [
+        {
+          "event": "Conversation1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Conversation2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping4",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        }
+      ]
+    },
+    {
+      "dyad": [
+        "sub-utm171",
+        "sub-utm197"
+      ],
+      "missing_before": {
+        "sub-utm171": [],
+        "sub-utm197": []
+      },
+      "common_event_differences": [
+        {
+          "event": "Conversation1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Conversation2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping4",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        }
+      ]
+    },
+    {
+      "dyad": [
+        "sub-utm178",
+        "sub-utm384"
+      ],
+      "missing_before": {
+        "sub-utm178": [],
+        "sub-utm384": []
+      },
+      "common_event_differences": [
+        {
+          "event": "Conversation1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Conversation2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping4",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        }
+      ]
+    },
+    {
+      "dyad": [
+        "sub-utm190",
+        "sub-utm286"
+      ],
+      "missing_before": {
+        "sub-utm190": [],
+        "sub-utm286": []
+      },
+      "common_event_differences": [
+        {
+          "event": "Conversation1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Conversation2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        }
+      ]
+    },
+    {
+      "dyad": [
+        "sub-utm200",
+        "sub-utm399"
+      ],
+      "missing_before": {
+        "sub-utm200": [],
+        "sub-utm399": []
+      },
+      "common_event_differences": [
+        {
+          "event": "Conversation1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Conversation2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping4",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        }
+      ]
+    },
+    {
+      "dyad": [
+        "sub-utm201",
+        "sub-utm491"
+      ],
+      "missing_before": {
+        "sub-utm201": [],
+        "sub-utm491": []
+      },
+      "common_event_differences": [
+        {
+          "event": "Conversation1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Conversation2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping4",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        }
+      ]
+    },
+    {
+      "dyad": [
+        "sub-utm290",
+        "sub-utm326"
+      ],
+      "missing_before": {
+        "sub-utm290": [],
+        "sub-utm326": []
+      },
+      "common_event_differences": [
+        {
+          "event": "Conversation1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Conversation2",
+          "start_difference_s": -0.001,
+          "end_difference_s": -0.001
+        },
+        {
+          "event": "Rest1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping4",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        }
+      ]
+    },
+    {
+      "dyad": [
+        "sub-utm312",
+        "sub-utm475"
+      ],
+      "missing_before": {
+        "sub-utm312": [],
+        "sub-utm475": []
+      },
+      "common_event_differences": [
+        {
+          "event": "Conversation1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Conversation2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping4",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        }
+      ]
+    },
+    {
+      "dyad": [
+        "sub-utm373",
+        "sub-utm494"
+      ],
+      "missing_before": {
+        "sub-utm373": [],
+        "sub-utm494": []
+      },
+      "common_event_differences": []
+    },
+    {
+      "dyad": [
+        "sub-utm381",
+        "sub-utm411"
+      ],
+      "missing_before": {
+        "sub-utm381": [],
+        "sub-utm411": []
+      },
+      "common_event_differences": [
+        {
+          "event": "Conversation1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Conversation2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping4",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        }
+      ]
+    },
+    {
+      "dyad": [
+        "sub-utm405",
+        "sub-utm468"
+      ],
+      "missing_before": {
+        "sub-utm405": [],
+        "sub-utm468": []
+      },
+      "common_event_differences": [
+        {
+          "event": "Conversation1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Conversation2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest3",
+          "start_difference_s": -0.001,
+          "end_difference_s": -0.001
+        },
+        {
+          "event": "Tapping1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping3",
+          "start_difference_s": -0.001,
+          "end_difference_s": -0.001
+        },
+        {
+          "event": "Tapping4",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak3",
+          "start_difference_s": -0.001,
+          "end_difference_s": -0.001
+        }
+      ]
+    },
+    {
+      "dyad": [
+        "sub-utm466",
+        "sub-utm500"
+      ],
+      "missing_before": {
+        "sub-utm466": [],
+        "sub-utm500": []
+      },
+      "common_event_differences": [
+        {
+          "event": "Conversation1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Conversation2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Rest3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "Tapping4",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak1",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak2",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        },
+        {
+          "event": "TappingBreak3",
+          "start_difference_s": 0.0,
+          "end_difference_s": 0.0
+        }
+      ]
+    }
+  ],
+  "repairs": [
+    {
+      "path": "dyad-utm006utm144/sub-utm144/events/sub-utm144_triggers.xlsx",
+      "source_partner": "sub-utm006",
+      "added": [
+        "Conversation1",
+        "Conversation2",
+        "Rest1",
+        "Rest2",
+        "Rest3"
+      ]
+    },
+    {
+      "path": "dyad-utm009utm164/sub-utm009/events/sub-utm009_triggers.xlsx",
+      "source_partner": "sub-utm164",
+      "added": [
+        "Conversation1",
+        "Conversation2",
+        "Rest1",
+        "Rest2",
+        "Rest3"
+      ]
+    }
+  ]
+}
