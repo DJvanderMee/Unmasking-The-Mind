@@ -123,7 +123,7 @@ whether endorsed slightly or definitely. The opposite direction receives 0.
 
 The key below follows Baron-Cohen et al. (2001), **including the scoring erratum**.
 For item 1, disagreement scores 1. Item membership and direction have been checked
-against `documentation/codebook_items.xlsx`, AQ sheet.
+against `documentation/Codebooks/codebook_items.xlsx`, AQ sheet.
 
 ## Align the direction in a working copy
 
@@ -445,7 +445,7 @@ from the older table should not be interpreted as changes to the item responses.
 The script starts after the documented participant-selection and source-coding
 corrections. It does not reopen the source exports, select repeated records again,
 or change participant identifiers. Detailed cleaning history remains in
-`documentation/cleaning_notes.docx`. Some historical paths and scored-item
+`documentation/Notes/cleaning_notes.docx`. Some historical paths and scored-item
 descriptions in those notes refer to earlier versions. The current shared item
 file contains original 1-4 responses; binary scoring happens here.
 
@@ -458,7 +458,7 @@ This script neither changes it nor uses it to define the analysis groups.
   https://docs.autismresearchcentre.com/papers/2001_BCetal_AQ.pdf
 - Published scoring correction (especially item 1):
   https://s3.eu-west-1.amazonaws.com/docs.autismresearchcentre.com/papers/2001_BCetal_AQ_%20Errata.pdf
-- Project `documentation/codebook_items.xlsx`, AQ sheet, for original coding,
+- Project `documentation/Codebooks/codebook_items.xlsx`, AQ sheet, for original coding,
   direction flags and item membership. `codebook_derivates.xlsx`, AQ sheet,
   records the six derivative score definitions.
 

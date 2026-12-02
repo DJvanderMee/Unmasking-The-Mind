@@ -383,7 +383,7 @@ administered questionnaire, not a scoring change.
   self-construals. https://doi.org/10.1177/0146167294205014
 - Singelis, author-provided 30-item questionnaire and scoring instructions:
   https://uwaterloo.ca/wisdom-and-culture-lab/sites/default/files/uploads/files/singelis_update_singelis_2007_english.pdf
-- Project `documentation/codebook_items.xlsx`, SCS sheet, for project-specific
+- Project `documentation/Codebooks/codebook_items.xlsx`, SCS sheet, for project-specific
   item membership and original coding. `codebook_derivates.xlsx`, SCS sheet,
   records the scoring convention used here.
 

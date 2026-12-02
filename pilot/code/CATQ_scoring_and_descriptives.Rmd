@@ -440,7 +440,7 @@ Use the current outputs to revise the text rather than copying those older value
 
 The input already contains the selected participants and corrected standard item
 names. Source-column naming problems and repeated-response selection are recorded
-in `documentation/cleaning_notes.docx`. This script does not repeat either step.
+in `documentation/Notes/cleaning_notes.docx`. This script does not repeat either step.
 The item file contains original responses only; the scored working copy is kept
 in memory, and the four score columns are exported separately.
 
@@ -454,7 +454,7 @@ are reported separately for every score and group, so missingness is visible.
   Traits Questionnaire (CAT-Q). https://doi.org/10.1007/s10803-018-3792-6
 - Author paper, Table 4 (factor membership and reversed wording):
   https://docs.autismresearchcentre.com/papers/2018_Hull_Development_and_validation_of_camouflaging_autistic_traits_questionnaire.pdf
-- Project `documentation/codebook_items.xlsx`, CATQ sheet. Published wording
+- Project `documentation/Codebooks/codebook_items.xlsx`, CATQ sheet. Published wording
   was matched to standard item names; source export indices are not scoring keys.
 
 ```{r standalone_html_summary, include=FALSE}
