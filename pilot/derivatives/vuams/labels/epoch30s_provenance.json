@@ -1,0 +1,1523 @@
+{
+  "maximum_epoch_duration_s": 30,
+  "short_final_intervals": "retained at actual duration",
+  "technical_code_999": "unchanged; not an analysis condition",
+  "codes": {
+    "101": {
+      "original_code": 10,
+      "condition": "Rest1",
+      "epoch_index": 1,
+      "epoch_label": "Rest1_epoch01"
+    },
+    "102": {
+      "original_code": 10,
+      "condition": "Rest1",
+      "epoch_index": 2,
+      "epoch_label": "Rest1_epoch02"
+    },
+    "103": {
+      "original_code": 10,
+      "condition": "Rest1",
+      "epoch_index": 3,
+      "epoch_label": "Rest1_epoch03"
+    },
+    "104": {
+      "original_code": 10,
+      "condition": "Rest1",
+      "epoch_index": 4,
+      "epoch_label": "Rest1_epoch04"
+    },
+    "111": {
+      "original_code": 11,
+      "condition": "Conversation1",
+      "epoch_index": 1,
+      "epoch_label": "Conversation1_epoch01"
+    },
+    "112": {
+      "original_code": 11,
+      "condition": "Conversation1",
+      "epoch_index": 2,
+      "epoch_label": "Conversation1_epoch02"
+    },
+    "113": {
+      "original_code": 11,
+      "condition": "Conversation1",
+      "epoch_index": 3,
+      "epoch_label": "Conversation1_epoch03"
+    },
+    "114": {
+      "original_code": 11,
+      "condition": "Conversation1",
+      "epoch_index": 4,
+      "epoch_label": "Conversation1_epoch04"
+    },
+    "115": {
+      "original_code": 11,
+      "condition": "Conversation1",
+      "epoch_index": 5,
+      "epoch_label": "Conversation1_epoch05"
+    },
+    "116": {
+      "original_code": 11,
+      "condition": "Conversation1",
+      "epoch_index": 6,
+      "epoch_label": "Conversation1_epoch06"
+    },
+    "117": {
+      "original_code": 11,
+      "condition": "Conversation1",
+      "epoch_index": 7,
+      "epoch_label": "Conversation1_epoch07"
+    },
+    "118": {
+      "original_code": 11,
+      "condition": "Conversation1",
+      "epoch_index": 8,
+      "epoch_label": "Conversation1_epoch08"
+    },
+    "119": {
+      "original_code": 11,
+      "condition": "Conversation1",
+      "epoch_index": 9,
+      "epoch_label": "Conversation1_epoch09"
+    },
+    "1110": {
+      "original_code": 11,
+      "condition": "Conversation1",
+      "epoch_index": 10,
+      "epoch_label": "Conversation1_epoch10"
+    },
+    "121": {
+      "original_code": 12,
+      "condition": "Rest2",
+      "epoch_index": 1,
+      "epoch_label": "Rest2_epoch01"
+    },
+    "122": {
+      "original_code": 12,
+      "condition": "Rest2",
+      "epoch_index": 2,
+      "epoch_label": "Rest2_epoch02"
+    },
+    "131": {
+      "original_code": 13,
+      "condition": "Conversation2",
+      "epoch_index": 1,
+      "epoch_label": "Conversation2_epoch01"
+    },
+    "132": {
+      "original_code": 13,
+      "condition": "Conversation2",
+      "epoch_index": 2,
+      "epoch_label": "Conversation2_epoch02"
+    },
+    "133": {
+      "original_code": 13,
+      "condition": "Conversation2",
+      "epoch_index": 3,
+      "epoch_label": "Conversation2_epoch03"
+    },
+    "134": {
+      "original_code": 13,
+      "condition": "Conversation2",
+      "epoch_index": 4,
+      "epoch_label": "Conversation2_epoch04"
+    },
+    "135": {
+      "original_code": 13,
+      "condition": "Conversation2",
+      "epoch_index": 5,
+      "epoch_label": "Conversation2_epoch05"
+    },
+    "136": {
+      "original_code": 13,
+      "condition": "Conversation2",
+      "epoch_index": 6,
+      "epoch_label": "Conversation2_epoch06"
+    },
+    "137": {
+      "original_code": 13,
+      "condition": "Conversation2",
+      "epoch_index": 7,
+      "epoch_label": "Conversation2_epoch07"
+    },
+    "138": {
+      "original_code": 13,
+      "condition": "Conversation2",
+      "epoch_index": 8,
+      "epoch_label": "Conversation2_epoch08"
+    },
+    "139": {
+      "original_code": 13,
+      "condition": "Conversation2",
+      "epoch_index": 9,
+      "epoch_label": "Conversation2_epoch09"
+    },
+    "1310": {
+      "original_code": 13,
+      "condition": "Conversation2",
+      "epoch_index": 10,
+      "epoch_label": "Conversation2_epoch10"
+    },
+    "141": {
+      "original_code": 14,
+      "condition": "Rest3",
+      "epoch_index": 1,
+      "epoch_label": "Rest3_epoch01"
+    },
+    "142": {
+      "original_code": 14,
+      "condition": "Rest3",
+      "epoch_index": 2,
+      "epoch_label": "Rest3_epoch02"
+    },
+    "143": {
+      "original_code": 14,
+      "condition": "Rest3",
+      "epoch_index": 3,
+      "epoch_label": "Rest3_epoch03"
+    },
+    "144": {
+      "original_code": 14,
+      "condition": "Rest3",
+      "epoch_index": 4,
+      "epoch_label": "Rest3_epoch04"
+    },
+    "151": {
+      "original_code": 15,
+      "condition": "Fingertapping1",
+      "epoch_index": 1,
+      "epoch_label": "Fingertapping1_epoch01"
+    },
+    "161": {
+      "original_code": 16,
+      "condition": "Fingertapping2",
+      "epoch_index": 1,
+      "epoch_label": "Fingertapping2_epoch01"
+    },
+    "171": {
+      "original_code": 17,
+      "condition": "Fingertapping3",
+      "epoch_index": 1,
+      "epoch_label": "Fingertapping3_epoch01"
+    },
+    "181": {
+      "original_code": 18,
+      "condition": "Fingertapping4",
+      "epoch_index": 1,
+      "epoch_label": "Fingertapping4_epoch01"
+    }
+  },
+  "files": [
+    {
+      "subject_id": "sub-utm003",
+      "source_file": "derivatives/vuams/labels/sub-utm003_conversation_fingertapping_icg.lbl",
+      "source_sha256": "4a9e102355731e7e63786a0bfae0cc32d7f8c75df6bc9a048fb8b3a159a88063",
+      "epoch_file": "derivatives/vuams/labels/sub-utm003_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm006",
+      "source_file": "derivatives/vuams/labels/sub-utm006_conversation_fingertapping_icg.lbl",
+      "source_sha256": "e30d8fdc10107c2e5083f56488b95caf8ff8f08b4bf4ef14136cb3bf431997cd",
+      "epoch_file": "derivatives/vuams/labels/sub-utm006_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 29,
+      "short_epochs": [
+        {
+          "code": 117,
+          "duration_s": 29.0
+        },
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 845.0
+    },
+    {
+      "subject_id": "sub-utm007",
+      "source_file": "derivatives/vuams/labels/sub-utm007_conversation_fingertapping_icg.lbl",
+      "source_sha256": "fbb8f9d603a75ee64c4de94dc3e092d2a23ba63ddb6106617de9ea08da843b90",
+      "epoch_file": "derivatives/vuams/labels/sub-utm007_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 5,
+      "epoch_count": 30,
+      "short_epochs": [],
+      "condition_duration_s": 900.0
+    },
+    {
+      "subject_id": "sub-utm009",
+      "source_file": "derivatives/vuams/labels/sub-utm009_conversation_fingertapping_icg.lbl",
+      "source_sha256": "743b74468859768bf002b3a0f37e5e7da3d4ca3fe813146ad8d949f0bbb4f822",
+      "epoch_file": "derivatives/vuams/labels/sub-utm009_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm023",
+      "source_file": "derivatives/vuams/labels/sub-utm023_conversation_fingertapping_icg.lbl",
+      "source_sha256": "af6ad55554e9f0309d0ac63d18e0d022bfd590f27f3ca6a9ef9b0e7f8f1e0c24",
+      "epoch_file": "derivatives/vuams/labels/sub-utm023_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm028",
+      "source_file": "derivatives/vuams/labels/sub-utm028_conversation_fingertapping_icg.lbl",
+      "source_sha256": "f7c6ba3d1c8d2bd6262a99aee352f55f35a13ed3d92ab2bedc2750d34714281f",
+      "epoch_file": "derivatives/vuams/labels/sub-utm028_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm032",
+      "source_file": "derivatives/vuams/labels/sub-utm032_conversation_fingertapping_icg.lbl",
+      "source_sha256": "5c710fb18f6470649e67b2f8b71e2ee4a74f74ffa60dc2b63d91a73583e61e62",
+      "epoch_file": "derivatives/vuams/labels/sub-utm032_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm054",
+      "source_file": "derivatives/vuams/labels/sub-utm054_conversation_fingertapping_icg.lbl",
+      "source_sha256": "e33084c575c58703a6a1806134053d7d036e9dd3f3ef09ed82bb8ea9c34ca1d0",
+      "epoch_file": "derivatives/vuams/labels/sub-utm054_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm072",
+      "source_file": "derivatives/vuams/labels/sub-utm072_conversation_fingertapping_icg.lbl",
+      "source_sha256": "e5ee3b905c281e2a65a59c0a3df81173d2700b047c27135a4db1531144118fab",
+      "epoch_file": "derivatives/vuams/labels/sub-utm072_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm082",
+      "source_file": "derivatives/vuams/labels/sub-utm082_conversation_fingertapping_icg.lbl",
+      "source_sha256": "af6ad55554e9f0309d0ac63d18e0d022bfd590f27f3ca6a9ef9b0e7f8f1e0c24",
+      "epoch_file": "derivatives/vuams/labels/sub-utm082_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm099",
+      "source_file": "derivatives/vuams/labels/sub-utm099_conversation_fingertapping_icg.lbl",
+      "source_sha256": "4bd21e247ae83ae8ec87c3e9fb4f7210479795a36ec24435ec285c2a30d3524c",
+      "epoch_file": "derivatives/vuams/labels/sub-utm099_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm103",
+      "source_file": "derivatives/vuams/labels/sub-utm103_conversation_fingertapping_icg.lbl",
+      "source_sha256": "363e85b96f7104c59b5a251b3cdf9c799184b76ba46a69af18d94a7c4eebb0d6",
+      "epoch_file": "derivatives/vuams/labels/sub-utm103_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm108",
+      "source_file": "derivatives/vuams/labels/sub-utm108_conversation_fingertapping_icg.lbl",
+      "source_sha256": "e2b81770e6d8cb2940424bc98e91918050e74b91c25eb484080a6a5d7fa22ccf",
+      "epoch_file": "derivatives/vuams/labels/sub-utm108_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm114",
+      "source_file": "derivatives/vuams/labels/sub-utm114_conversation_fingertapping_icg.lbl",
+      "source_sha256": "e33084c575c58703a6a1806134053d7d036e9dd3f3ef09ed82bb8ea9c34ca1d0",
+      "epoch_file": "derivatives/vuams/labels/sub-utm114_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm115",
+      "source_file": "derivatives/vuams/labels/sub-utm115_conversation_fingertapping_icg.lbl",
+      "source_sha256": "363e85b96f7104c59b5a251b3cdf9c799184b76ba46a69af18d94a7c4eebb0d6",
+      "epoch_file": "derivatives/vuams/labels/sub-utm115_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm144",
+      "source_file": "derivatives/vuams/labels/sub-utm144_conversation_fingertapping_icg.lbl",
+      "source_sha256": "e30d8fdc10107c2e5083f56488b95caf8ff8f08b4bf4ef14136cb3bf431997cd",
+      "epoch_file": "derivatives/vuams/labels/sub-utm144_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 29,
+      "short_epochs": [
+        {
+          "code": 117,
+          "duration_s": 29.0
+        },
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 845.0
+    },
+    {
+      "subject_id": "sub-utm149",
+      "source_file": "derivatives/vuams/labels/sub-utm149_conversation_fingertapping_icg.lbl",
+      "source_sha256": "9f5fe3bcaf2dfc1bcbffacd77d32dc465a7fe21fbda22fda8aaa1d49e9baa8c7",
+      "epoch_file": "derivatives/vuams/labels/sub-utm149_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm156",
+      "source_file": "derivatives/vuams/labels/sub-utm156_conversation_fingertapping_icg.lbl",
+      "source_sha256": "df3c2bdc984fa6b126cd3a5449893c6acd1afe134b327b4075e4f55da5b91c11",
+      "epoch_file": "derivatives/vuams/labels/sub-utm156_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 5,
+      "epoch_count": 30,
+      "short_epochs": [],
+      "condition_duration_s": 900.0
+    },
+    {
+      "subject_id": "sub-utm164",
+      "source_file": "derivatives/vuams/labels/sub-utm164_conversation_fingertapping_icg.lbl",
+      "source_sha256": "743b74468859768bf002b3a0f37e5e7da3d4ca3fe813146ad8d949f0bbb4f822",
+      "epoch_file": "derivatives/vuams/labels/sub-utm164_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm166",
+      "source_file": "derivatives/vuams/labels/sub-utm166_conversation_fingertapping_icg.lbl",
+      "source_sha256": "58843486029e4a21b49699aec7491943db169c839976e0bc2c9b26872288b382",
+      "epoch_file": "derivatives/vuams/labels/sub-utm166_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm170",
+      "source_file": "derivatives/vuams/labels/sub-utm170_conversation_fingertapping_icg.lbl",
+      "source_sha256": "857a515ca947355e6ded98f0036c2e0189c57247c5a6193e2021fda25ef3050b",
+      "epoch_file": "derivatives/vuams/labels/sub-utm170_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm171",
+      "source_file": "derivatives/vuams/labels/sub-utm171_conversation_fingertapping_icg.lbl",
+      "source_sha256": "2e03eba38732bd8326401c927d39b59cf1c5f244d91d9a704f91d9eee7dc6f2e",
+      "epoch_file": "derivatives/vuams/labels/sub-utm171_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm178",
+      "source_file": "derivatives/vuams/labels/sub-utm178_conversation_fingertapping_icg.lbl",
+      "source_sha256": "bf4d62f842b010c4f729bf7c81b9ddcd2f9b77ae0e436c662a8dc70bc75bcc5b",
+      "epoch_file": "derivatives/vuams/labels/sub-utm178_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm184",
+      "source_file": "derivatives/vuams/labels/sub-utm184_conversation_fingertapping_icg.lbl",
+      "source_sha256": "5c710fb18f6470649e67b2f8b71e2ee4a74f74ffa60dc2b63d91a73583e61e62",
+      "epoch_file": "derivatives/vuams/labels/sub-utm184_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm190",
+      "source_file": "derivatives/vuams/labels/sub-utm190_conversation_fingertapping_icg.lbl",
+      "source_sha256": "e8b79f218733cd47c60cdadcc237443244a37f815ed0d1d60f130307458088f6",
+      "epoch_file": "derivatives/vuams/labels/sub-utm190_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 5,
+      "epoch_count": 30,
+      "short_epochs": [],
+      "condition_duration_s": 900.0
+    },
+    {
+      "subject_id": "sub-utm197",
+      "source_file": "derivatives/vuams/labels/sub-utm197_conversation_fingertapping_icg.lbl",
+      "source_sha256": "2e03eba38732bd8326401c927d39b59cf1c5f244d91d9a704f91d9eee7dc6f2e",
+      "epoch_file": "derivatives/vuams/labels/sub-utm197_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm200",
+      "source_file": "derivatives/vuams/labels/sub-utm200_conversation_fingertapping_icg.lbl",
+      "source_sha256": "060a8db98ab4768cabcac3a82227ceaf087bf00462ba413e3cadfac532286f4e",
+      "epoch_file": "derivatives/vuams/labels/sub-utm200_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm201",
+      "source_file": "derivatives/vuams/labels/sub-utm201_conversation_fingertapping_icg.lbl",
+      "source_sha256": "fb151b276f179b94a8aba5806d623938b7801329fb8eb1c921a98163aed601e2",
+      "epoch_file": "derivatives/vuams/labels/sub-utm201_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm249",
+      "source_file": "derivatives/vuams/labels/sub-utm249_conversation_fingertapping_icg.lbl",
+      "source_sha256": "4a9e102355731e7e63786a0bfae0cc32d7f8c75df6bc9a048fb8b3a159a88063",
+      "epoch_file": "derivatives/vuams/labels/sub-utm249_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm263",
+      "source_file": "derivatives/vuams/labels/sub-utm263_conversation_fingertapping_icg.lbl",
+      "source_sha256": "e5ee3b905c281e2a65a59c0a3df81173d2700b047c27135a4db1531144118fab",
+      "epoch_file": "derivatives/vuams/labels/sub-utm263_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm286",
+      "source_file": "derivatives/vuams/labels/sub-utm286_conversation_fingertapping_icg.lbl",
+      "source_sha256": "e8b79f218733cd47c60cdadcc237443244a37f815ed0d1d60f130307458088f6",
+      "epoch_file": "derivatives/vuams/labels/sub-utm286_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 5,
+      "epoch_count": 30,
+      "short_epochs": [],
+      "condition_duration_s": 900.0
+    },
+    {
+      "subject_id": "sub-utm290",
+      "source_file": "derivatives/vuams/labels/sub-utm290_conversation_fingertapping_icg.lbl",
+      "source_sha256": "83d1835268003f86588a1d84167e65038748a16da0dfca7791a03e0a28754ba6",
+      "epoch_file": "derivatives/vuams/labels/sub-utm290_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm309",
+      "source_file": "derivatives/vuams/labels/sub-utm309_conversation_fingertapping_icg.lbl",
+      "source_sha256": "e2b81770e6d8cb2940424bc98e91918050e74b91c25eb484080a6a5d7fa22ccf",
+      "epoch_file": "derivatives/vuams/labels/sub-utm309_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm312",
+      "source_file": "derivatives/vuams/labels/sub-utm312_conversation_fingertapping_icg.lbl",
+      "source_sha256": "3e7363b4417c3de8e3bb8ec65714cc3c78c9290945915794e01a32b5a64b6f73",
+      "epoch_file": "derivatives/vuams/labels/sub-utm312_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm316",
+      "source_file": "derivatives/vuams/labels/sub-utm316_conversation_fingertapping_icg.lbl",
+      "source_sha256": "f7c6ba3d1c8d2bd6262a99aee352f55f35a13ed3d92ab2bedc2750d34714281f",
+      "epoch_file": "derivatives/vuams/labels/sub-utm316_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm326",
+      "source_file": "derivatives/vuams/labels/sub-utm326_conversation_fingertapping_icg.lbl",
+      "source_sha256": "83d1835268003f86588a1d84167e65038748a16da0dfca7791a03e0a28754ba6",
+      "epoch_file": "derivatives/vuams/labels/sub-utm326_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm355",
+      "source_file": "derivatives/vuams/labels/sub-utm355_conversation_fingertapping_icg.lbl",
+      "source_sha256": "9f5fe3bcaf2dfc1bcbffacd77d32dc465a7fe21fbda22fda8aaa1d49e9baa8c7",
+      "epoch_file": "derivatives/vuams/labels/sub-utm355_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm366",
+      "source_file": "derivatives/vuams/labels/sub-utm366_conversation_fingertapping_icg.lbl",
+      "source_sha256": "df3c2bdc984fa6b126cd3a5449893c6acd1afe134b327b4075e4f55da5b91c11",
+      "epoch_file": "derivatives/vuams/labels/sub-utm366_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 5,
+      "epoch_count": 30,
+      "short_epochs": [],
+      "condition_duration_s": 900.0
+    },
+    {
+      "subject_id": "sub-utm381",
+      "source_file": "derivatives/vuams/labels/sub-utm381_conversation_fingertapping_icg.lbl",
+      "source_sha256": "0839484c11fa0c66403c8495b03fe58bff105cce5465850d10139656d26a53d5",
+      "epoch_file": "derivatives/vuams/labels/sub-utm381_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm384",
+      "source_file": "derivatives/vuams/labels/sub-utm384_conversation_fingertapping_icg.lbl",
+      "source_sha256": "bf4d62f842b010c4f729bf7c81b9ddcd2f9b77ae0e436c662a8dc70bc75bcc5b",
+      "epoch_file": "derivatives/vuams/labels/sub-utm384_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm399",
+      "source_file": "derivatives/vuams/labels/sub-utm399_conversation_fingertapping_icg.lbl",
+      "source_sha256": "060a8db98ab4768cabcac3a82227ceaf087bf00462ba413e3cadfac532286f4e",
+      "epoch_file": "derivatives/vuams/labels/sub-utm399_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm403",
+      "source_file": "derivatives/vuams/labels/sub-utm403_conversation_fingertapping_icg.lbl",
+      "source_sha256": "4bd21e247ae83ae8ec87c3e9fb4f7210479795a36ec24435ec285c2a30d3524c",
+      "epoch_file": "derivatives/vuams/labels/sub-utm403_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm405",
+      "source_file": "derivatives/vuams/labels/sub-utm405_conversation_fingertapping_icg.lbl",
+      "source_sha256": "a4561eda4bf6e4b1fc5f90d92b25fa680f51f5d8aaf612446c9b39da103ae3b3",
+      "epoch_file": "derivatives/vuams/labels/sub-utm405_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm411",
+      "source_file": "derivatives/vuams/labels/sub-utm411_conversation_fingertapping_icg.lbl",
+      "source_sha256": "0839484c11fa0c66403c8495b03fe58bff105cce5465850d10139656d26a53d5",
+      "epoch_file": "derivatives/vuams/labels/sub-utm411_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm446",
+      "source_file": "derivatives/vuams/labels/sub-utm446_conversation_fingertapping_icg.lbl",
+      "source_sha256": "58843486029e4a21b49699aec7491943db169c839976e0bc2c9b26872288b382",
+      "epoch_file": "derivatives/vuams/labels/sub-utm446_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm466",
+      "source_file": "derivatives/vuams/labels/sub-utm466_conversation_fingertapping_icg.lbl",
+      "source_sha256": "cbfa475f7c0772ba41b1ffb812b742ef85a102a30ddacbde6c0922c6a8493250",
+      "epoch_file": "derivatives/vuams/labels/sub-utm466_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm468",
+      "source_file": "derivatives/vuams/labels/sub-utm468_conversation_fingertapping_icg.lbl",
+      "source_sha256": "a4561eda4bf6e4b1fc5f90d92b25fa680f51f5d8aaf612446c9b39da103ae3b3",
+      "epoch_file": "derivatives/vuams/labels/sub-utm468_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm475",
+      "source_file": "derivatives/vuams/labels/sub-utm475_conversation_fingertapping_icg.lbl",
+      "source_sha256": "3e7363b4417c3de8e3bb8ec65714cc3c78c9290945915794e01a32b5a64b6f73",
+      "epoch_file": "derivatives/vuams/labels/sub-utm475_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm485",
+      "source_file": "derivatives/vuams/labels/sub-utm485_conversation_fingertapping_icg.lbl",
+      "source_sha256": "857a515ca947355e6ded98f0036c2e0189c57247c5a6193e2021fda25ef3050b",
+      "epoch_file": "derivatives/vuams/labels/sub-utm485_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm491",
+      "source_file": "derivatives/vuams/labels/sub-utm491_conversation_fingertapping_icg.lbl",
+      "source_sha256": "fb151b276f179b94a8aba5806d623938b7801329fb8eb1c921a98163aed601e2",
+      "epoch_file": "derivatives/vuams/labels/sub-utm491_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    },
+    {
+      "subject_id": "sub-utm499",
+      "source_file": "derivatives/vuams/labels/sub-utm499_conversation_fingertapping_icg.lbl",
+      "source_sha256": "fbb8f9d603a75ee64c4de94dc3e092d2a23ba63ddb6106617de9ea08da843b90",
+      "epoch_file": "derivatives/vuams/labels/sub-utm499_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 5,
+      "epoch_count": 30,
+      "short_epochs": [],
+      "condition_duration_s": 900.0
+    },
+    {
+      "subject_id": "sub-utm500",
+      "source_file": "derivatives/vuams/labels/sub-utm500_conversation_fingertapping_icg.lbl",
+      "source_sha256": "cbfa475f7c0772ba41b1ffb812b742ef85a102a30ddacbde6c0922c6a8493250",
+      "epoch_file": "derivatives/vuams/labels/sub-utm500_conversation_fingertapping_epoch30s_icg.lbl",
+      "condition_count": 9,
+      "epoch_count": 34,
+      "short_epochs": [
+        {
+          "code": 151,
+          "duration_s": 24.0
+        },
+        {
+          "code": 161,
+          "duration_s": 24.0
+        },
+        {
+          "code": 171,
+          "duration_s": 24.0
+        },
+        {
+          "code": 181,
+          "duration_s": 24.0
+        }
+      ],
+      "condition_duration_s": 996.0
+    }
+  ]
+}

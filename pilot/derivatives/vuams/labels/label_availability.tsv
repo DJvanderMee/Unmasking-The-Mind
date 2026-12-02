@@ -1,0 +1,55 @@
+subject_id	label_file	conversation_blocks	fingertapping_rounds	missing_conditions	vuams_file_available
+sub-utm003	sub-utm003_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm249	sub-utm249_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm006	sub-utm006_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm144	sub-utm144_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm007	sub-utm007_conversation_fingertapping_icg.lbl	5	0	Fingertapping1; Fingertapping2; Fingertapping3; Fingertapping4	False
+sub-utm499	sub-utm499_conversation_fingertapping_icg.lbl	5	0	Fingertapping1; Fingertapping2; Fingertapping3; Fingertapping4	False
+sub-utm009	sub-utm009_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm164	sub-utm164_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm023	sub-utm023_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm082	sub-utm082_conversation_fingertapping_icg.lbl	5	4		False
+sub-utm028	sub-utm028_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm316	sub-utm316_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm032	sub-utm032_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm184	sub-utm184_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm054	sub-utm054_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm114	sub-utm114_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm072	sub-utm072_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm263	sub-utm263_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm099	sub-utm099_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm403	sub-utm403_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm103	sub-utm103_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm115	sub-utm115_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm108	sub-utm108_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm309	sub-utm309_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm149	sub-utm149_conversation_fingertapping_icg.lbl	5	4		False
+sub-utm355	sub-utm355_conversation_fingertapping_icg.lbl	5	4		False
+sub-utm156	sub-utm156_conversation_fingertapping_icg.lbl	5	0	Fingertapping1; Fingertapping2; Fingertapping3; Fingertapping4	True
+sub-utm366	sub-utm366_conversation_fingertapping_icg.lbl	5	0	Fingertapping1; Fingertapping2; Fingertapping3; Fingertapping4	True
+sub-utm166	sub-utm166_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm446	sub-utm446_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm170	sub-utm170_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm485	sub-utm485_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm171	sub-utm171_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm197	sub-utm197_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm178	sub-utm178_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm384	sub-utm384_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm190	sub-utm190_conversation_fingertapping_icg.lbl	5	0	Fingertapping1; Fingertapping2; Fingertapping3; Fingertapping4	True
+sub-utm286	sub-utm286_conversation_fingertapping_icg.lbl	5	0	Fingertapping1; Fingertapping2; Fingertapping3; Fingertapping4	True
+sub-utm200	sub-utm200_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm399	sub-utm399_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm201	sub-utm201_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm491	sub-utm491_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm290	sub-utm290_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm326	sub-utm326_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm312	sub-utm312_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm475	sub-utm475_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm373		0	0	Rest1; Conversation1; Rest2; Conversation2; Rest3; Fingertapping1; Fingertapping2; Fingertapping3; Fingertapping4	False
+sub-utm494		0	0	Rest1; Conversation1; Rest2; Conversation2; Rest3; Fingertapping1; Fingertapping2; Fingertapping3; Fingertapping4	False
+sub-utm381	sub-utm381_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm411	sub-utm411_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm405	sub-utm405_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm468	sub-utm468_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm466	sub-utm466_conversation_fingertapping_icg.lbl	5	4		True
+sub-utm500	sub-utm500_conversation_fingertapping_icg.lbl	5	4		True

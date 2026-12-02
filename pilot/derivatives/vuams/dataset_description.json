@@ -1,0 +1,12 @@
+{
+  "Name": "Unmasking the Mind VU-AMS task labels",
+  "BIDSVersion": "1.11.2",
+  "DatasetType": "derivative",
+  "GeneratedBy": [
+    {
+      "Name": "vuams",
+      "Version": "1.0.0",
+      "Description": "Program-specific VU-DAMS absolute-time labels exported from participant trigger workbooks by code/vuams/build_vuams_labels.py; no signal preprocessing."
+    }
+  ]
+}
