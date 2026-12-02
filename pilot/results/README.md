@@ -40,8 +40,12 @@ Sample size depends on the measure, eligibility, and missing-data rules. Use the
 
 The [code README](../code/README.md) maps analyses to their scripts and explains execution requirements. Scripts regenerate their associated outputs and may overwrite existing files. Excel requires `writexl`; if Excel export is skipped or fails, an existing workbook can be older than the newly generated TSVs.
 
-The scientific interpretation is provided in the [project document](../documentation/UnmaskingTheMind_ProjectDocumentation.docx). Preparation decisions are recorded in the [cleaning notes](../documentation/cleaning_notes.md).
+The scientific interpretation is provided in the [project document](../documentation/UnmaskingTheMind_ProjectDocumentation.docx). Preparation decisions are recorded in the [cleaning notes](../documentation/Notes/cleaning_notes.md).
 
 ## Additional results â€” planned
 
 Results for fNIRS, physiological, finger-tapping, and other task analyses will be added as those workflows are completed.
+
+## Coverage and analytical samples
+
+The [Data Coverage Report](../data_coverage_report.md) describes current repository-wide completeness and missingness. These inventory counts are distinct from the sample sizes in existing analysis outputs, which depend on each script's eligibility, scoring rules and run date. Consult the report and [participant-level inventory](../data_availability.xlsx) before defining a new sample.
