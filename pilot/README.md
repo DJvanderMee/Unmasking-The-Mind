@@ -1,74 +1,64 @@
-# Unmasking the Mind — Pilot Study
+# Unmasking the Mind pilot dataset
 
-This folder contains the pilot dataset for Unmasking the Mind, a project investigating individual characteristics and social interaction through questionnaire, behavioural, physiological, and fNIRS measurements.
+This folder contains the pilot dataset (batch `2025`), combining questionnaire responses with laboratory behavioural, fNIRS and VU-AMS recordings. Availability differs by participant and task.
 
-The pilot is identified as batch `2025`. It includes participants who completed the laboratory study and participants who contributed questionnaire data only. The questionnaire component has been prepared. Additional measurement types and processing workflows will be added as they become available.
+Start with [data_availability.xlsx](data_availability.xlsx): one overview row per participant identifier, with separate sheets for questionnaire-item and score coverage. It distinguishes absent files, missing responses and SNIRF containers without signal data. The snapshot includes the 349 identifiers in `participants.tsv`. Researcher-confirmed participation and naming corrections are documented in the cleaning notes.
 
-## Dataset structure
+For status definitions, questionnaire coverage examples and dyad-counting rules, read the [availability overview README](data_availability_README.md).
 
-Paths are relative to this pilot folder. Planned locations may not yet exist.
+For aggregate complete, partial and missing-data counts, read the [data coverage report](data_coverage_report.md), also available as an [HTML reading copy](data_coverage_report.html). It reports participant, dyad and cross-measure coverage as of 18 November 2026.
 
-| Location | Contents | Status |
-|---|---|---|
-| `participants.tsv` and `participants.json` | Participant identifiers, characteristics, batch, participation type, and partner information | Available |
-| [phenotype](phenotype/README.md) | Item-level responses and matching JSON files | Available |
-| [documentation](documentation/README.md) | Project document, codebooks, cleaning notes, and analysis instructions | Available |
-| [code](code/README.md) | Annotated questionnaire scoring and analysis scripts | Available; additional workflows planned |
-| [derivatives/Questionnaire scores](derivatives/Questionnaire%20scores/README.md) | Participant-level questionnaire scores and matching JSON | Available |
-| [results](results/README.md) | Tables, figures, and supporting analytical outputs | Available |
-| `sub-<label>/` | Participant-specific recordings, task data, and metadata | Planned |
-| `sourcedata/` | Original device and task exports retained before conversion; excludes raw questionnaire exports | Planned |
-| `derivatives/` | Additional processed datasets, organised by workflow | Planned expansion |
-| `code/fingertapping-review/` | Finger-tapping review app and instructions | Planned |
-| `dataset_description.json` | Dataset-level BIDS metadata | Planned |
+## Current structure
 
-The dataset is being organised using BIDS conventions. BIDS compliance has not yet been established and will be assessed when the required data and metadata are complete.
+| Location | Contents |
+|---|---|
+| [participants.tsv](participants.tsv) and [participants.json](participants.json) | Participant characteristics, batch, participation type and partner information |
+| [phenotype](phenotype/README.md) | Prepared questionnaire items with compact JSON labels/coding |
+| `dyad-<IDs>/beh/` | Raw dyad finger-tapping logs as TSV/JSON |
+| `dyad-<IDs>/sub-<ID>/nirs/` | Selected conversation and fingertapping SNIRF files |
+| `dyad-<IDs>/sub-<ID>/vuams/` | Available full-session raw `.7fs` recordings |
+| `dyad-<IDs>/sub-<ID>/events/` | One `sub-<ID>_triggers.xlsx` per existing subject folder; absolute task intervals |
+| [derivatives](derivatives/README.md) | Questionnaire scores, reviewed finger-tapping outputs and VU-AMS derivatives |
+| [code](code/README.md) | Questionnaire analyses, reviewed-tapping conversion utility and review app |
+| [results](results/README.md) | Generated questionnaire tables, figures and supporting outputs |
+| [documentation](documentation/README.md) | Project document, codebooks, notes, manuals and paradigm scripts |
+| [output](output/README.md) | Presentation-specific material; separate from the questionnaire `results/` folder |
 
-## Getting started
+For example, a participant's trigger table is at `dyad-utm003utm249/sub-utm003/events/sub-utm003_triggers.xlsx`. Dyad-level behaviour describes the pair; individual recordings and trigger tables belong inside the participant folder. Do not infer keyboard-seat assignment from the order of IDs in a dyad name.
 
-1. Read [the project document](documentation/UnmaskingTheMind_ProjectDocumentation.docx) for the study rationale, methods, and scientific interpretation.
-2. Use [participants.tsv](participants.tsv) and [participants.json](participants.json) to define the participants relevant to your analysis.
-3. Use [phenotype](phenotype/README.md) for item responses or [Questionnaire scores](derivatives/Questionnaire%20scores/README.md) for scores.
-4. Consult the codebooks for definitions and [code/README.md](code/README.md) to reproduce the analyses.
+## Linkage and availability
 
-## Participants and linkage
+Join participant-level tables by `subject_id`, never by row order. Batch and participation type are held in `participants.tsv`. Questionnaire-only participants are not expected to have laboratory measures. The availability workbook reports observed data separately from these metadata and flags disagreements without correcting them.
 
-All shared participant-level tables use `subject_id`. Join by identifier values, never by row order. Batch, participation type, and partner information are stored in the participant table rather than repeated in each questionnaire file.
+`n/a` indicates missing questionnaire values; a row can also be absent. The availability workbook counts nonmissing fields and identifies rows containing no responses. Counts include optional text and do not replace questionnaire-specific scoring or missing-data rules.
 
-Trait questionnaires cover the broader questionnaire sample. Interaction-specific and other laboratory measures apply only to laboratory participants. Questionnaire-only participants should not be counted as missing laboratory observations.
+The researcher-confirmed participation, partner-link and utm492-to-utm494 naming errors have been corrected. The nonexistent utm004 entry has been removed and utm336 is questionnaire-only; their absent recording folders are not treated as missing laboratory data. Missing recordings for actual laboratory participants are not imputed.
 
-Data availability varies across instruments and items. Missing responses are represented as `n/a`; an absent questionnaire row is also possible. Use the relevant analysis instructions to establish eligibility and missing-data rules.
+## Recordings and task times
 
-## Questionnaire items and scores
+The shared fNIRS set has 52 conversation filenames and 46 fingertapping filenames. Forty-nine conversation files and all 46 fingertapping files contain signal data. Conversation files for utm006, utm009 and utm144 contain no signal block and are recorded as missing. Presence of signals is not a signal-quality assessment.
 
-The questionnaire component includes AQ, CAT-Q, WHOQOL-BREF, SCS, SCI, IOS, SIEM, affiliation and rapport, state self-representation, stress, and autism-perception items.
+There are 47 available full-session VU-AMS `.7fs` files. These are raw recordings; no physiological preprocessing or feature extraction is supplied by this preparation step. A file's presence does not establish the quality of its contents.
 
-Each item TSV has a matching JSON containing labels and response coding. Prepared item files preserve the documented response coding after the corrections described in the cleaning notes. Analysis-stage reversals, binary AQ scoring, and scale calculations are performed in the R Markdown scripts.
+Only selected raw optical fNIRS data are shared here. fNIRS processing and scientific analyses will be documented at paper level. The [VU-AMS guide](derivatives/vuams/README.md) describes the task labels accompanying the raw recordings. The existing questionnaire scores and reviewed behavioural outputs have their own scope under `derivatives/`.
 
-Scores are stored separately under `derivatives/Questionnaire scores/`. Depending on the measure, they are sums, means, transformed domain scores, single-item values, or existing manually coded categories. Some interaction-specific composites are exploratory; consult their definitions and limitations before reuse.
+Trigger workbooks contain absolute start and end times, duration in seconds, original trigger code, name and task. Conversation endpoints use documented protocol durations. Tapping rounds last 24 seconds, with three intervening 3-second breaks. Break rows have code `n/a` because they are calculated intervals without a separate recorded trigger. See the [physiology codebook](documentation/Codebooks/codebook_phys.xlsx) for field definitions and the [cleaning notes](documentation/Notes/cleaning_notes.md) for timing selections and corrections. Header-only trigger workbooks represent unavailable timing, not a complete recording.
 
-## Documentation and reproducibility
+## Questionnaires and reproducibility
 
-- [codebook_items.xlsx](documentation/codebook_items.xlsx): wording, response coding, and item-level information.
-- [codebook_derivates.xlsx](documentation/codebook_derivates.xlsx): score definitions, items, reversals, calculations, and missing-data rules. This filename retains its existing spelling.
-- [cleaning_notes.docx](documentation/cleaning_notes.docx) and [cleaning_notes.md](documentation/cleaning_notes.md): preparation decisions, corrections, source selection, and limitations, organised in project-document order.
-- [Analysis instructions](documentation/Analyses_README/): questionnaire-specific guidance.
-- [Source selection](documentation/Source_Selection/README.md): selection audits and supporting manual coding.
+Prepared item files preserve documented response coding after cleaning corrections. Reverse scoring, binary AQ scoring and score calculations occur in the annotated [analysis scripts](code/README.md), with outputs in [Questionnaire scores](derivatives/Questionnaire%20scores/README.md). Some interaction-specific composites are exploratory.
 
-Analyses start from the prepared TSVs shared here. Original questionnaire exports are not included. Preparation utilities that require private exports cannot run from this folder alone.
+Use [codebook_items.xlsx](documentation/Codebooks/codebook_items.xlsx) for items and [codebook_derivates.xlsx](documentation/Codebooks/codebook_derivates.xlsx) for scores; the latter filename retains its existing spelling. The [project document](documentation/UnmaskingTheMind_ProjectDocumentation.docx) provides the scientific narrative. Original questionnaire exports are not included. Preparation utilities requiring private exports cannot run from this folder alone.
 
-Retain the folder structure and use the pilot root when executing scripts. Rerunning an analysis may overwrite its generated scores, tables, and figures. Required packages and execution examples are listed in [code/README.md](code/README.md).
+## Planned additions
 
-## Recordings and task data — planned
+- `dataset_description.json` and any further metadata needed for a formal BIDS release.
+- Additional measurement types, where collected and prepared for sharing.
+- Paper-specific signal-processing and analysis workflows, with their own inputs, outputs and documentation.
+- A `sourcedata/` area if additional original exports are later selected for sharing; this directory is currently absent.
 
-fNIRS recordings, VU-AMS physiological measurements, finger-tapping data, and experimental event timings will be added as their preparation is completed.
+The current dyad hierarchy, `subject_id` tables, `.7fs` files and Excel trigger tables are project conventions. This folder is not presented as a validated BIDS dataset. Preserve the existing paths when running scripts; generated outputs may be overwritten on rerun.
 
-Participant-specific data will be organised under `sub-<label>/`. Original device and task exports retained before conversion will be stored separately in `sourcedata/`. Intended formats include SNIRF for fNIRS, compressed TSV with JSON metadata for physiological signals where applicable, and event files for timings.
+## VU-AMS labels
 
-Processed datasets will be organised by workflow under `derivatives/`. Each workflow will document its inputs, processing steps, outputs, and manual review decisions.
-
-## Finger-tapping review app — planned
-
-The Shiny app source will be added under `code/fingertapping-review/`, with instructions for installation, local launch, expected inputs, review controls, and exported outputs.
-
-Cleaned finger-tapping data and review decisions are intended for `derivatives/fingertapping/`. Original measurements will remain separate. A hosted app, if provided, will be linked separately.
+Ready-to-import [VU-DAMS labels](derivatives/vuams/labels/README.md) are stored together in `derivatives/vuams/labels/`, with one file per participant and no participant subfolders. Use [code/vuams/label_codes.cfg](code/vuams/label_codes.cfg) for the condition definitions. These are task-label exports, not preprocessed physiological signals.

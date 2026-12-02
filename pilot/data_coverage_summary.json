@@ -1,0 +1,510 @@
+{
+  "date": "2026-11-18",
+  "participants": 349,
+  "laboratory": 54,
+  "questionnaire_only": 295,
+  "dyads": 27,
+  "trait_complete_all_four": 341,
+  "trait_any": 347,
+  "trait_none": 2,
+  "physiology_rows": [
+    [
+      "Conversation fNIRS",
+      "49 (90.7%)",
+      5,
+      24,
+      1,
+      2
+    ],
+    [
+      "Finger-tapping fNIRS",
+      "46 (85.2%)",
+      8,
+      23,
+      0,
+      4
+    ],
+    [
+      "Both fNIRS tasks",
+      "43 (79.6%)",
+      11,
+      21,
+      1,
+      5
+    ],
+    [
+      "At least one fNIRS task",
+      "52 (96.3%)",
+      2,
+      26,
+      0,
+      1
+    ],
+    [
+      "Full-session VU-AMS",
+      "47 (87.0%)",
+      7,
+      23,
+      1,
+      3
+    ],
+    [
+      "Both fNIRS tasks and VU-AMS",
+      "40 (74.1%)",
+      14,
+      19,
+      2,
+      6
+    ]
+  ],
+  "trait_rows": [
+    [
+      "AQ",
+      50,
+      "345 (98.9%)",
+      0,
+      2,
+      2,
+      200
+    ],
+    [
+      "CAT-Q",
+      25,
+      "341 (97.7%)",
+      4,
+      2,
+      2,
+      104
+    ],
+    [
+      "WHOQOL-BREF",
+      26,
+      "345 (98.9%)",
+      0,
+      2,
+      2,
+      104
+    ],
+    [
+      "SCS",
+      30,
+      "347 (99.4%)",
+      0,
+      0,
+      2,
+      60
+    ]
+  ],
+  "cohort_rows": [
+    [
+      "Laboratory",
+      "AQ",
+      54,
+      52,
+      0,
+      2
+    ],
+    [
+      "Laboratory",
+      "CAT-Q",
+      54,
+      52,
+      0,
+      2
+    ],
+    [
+      "Laboratory",
+      "WHOQOL-BREF",
+      54,
+      52,
+      0,
+      2
+    ],
+    [
+      "Laboratory",
+      "SCS",
+      54,
+      52,
+      0,
+      2
+    ],
+    [
+      "Questionnaire-only",
+      "AQ",
+      295,
+      293,
+      0,
+      2
+    ],
+    [
+      "Questionnaire-only",
+      "CAT-Q",
+      295,
+      289,
+      4,
+      2
+    ],
+    [
+      "Questionnaire-only",
+      "WHOQOL-BREF",
+      295,
+      293,
+      0,
+      2
+    ],
+    [
+      "Questionnaire-only",
+      "SCS",
+      295,
+      295,
+      0,
+      0
+    ]
+  ],
+  "lab_questionnaire_rows": [
+    [
+      "SCI",
+      2,
+      38,
+      0,
+      2,
+      14,
+      32
+    ],
+    [
+      "IOS",
+      1,
+      21,
+      0,
+      19,
+      14,
+      33
+    ],
+    [
+      "SIEM",
+      7,
+      46,
+      0,
+      0,
+      8,
+      56
+    ],
+    [
+      "Affiliation and rapport",
+      13,
+      46,
+      0,
+      0,
+      8,
+      104
+    ],
+    [
+      "State self-representation",
+      9,
+      37,
+      0,
+      3,
+      14,
+      153
+    ],
+    [
+      "Stress (three occasions)",
+      3,
+      37,
+      9,
+      0,
+      8,
+      36
+    ],
+    [
+      "Autism perceptions (numeric items)",
+      3,
+      45,
+      1,
+      0,
+      8,
+      25
+    ]
+  ],
+  "behaviour_rows": [
+    [
+      "Original finger-tapping logs",
+      25,
+      2,
+      25,
+      50
+    ],
+    [
+      "Reviewed finger-tapping tables",
+      25,
+      2,
+      25,
+      50
+    ]
+  ],
+  "overlap_rows": [
+    [
+      "All four trait questionnaires fully answered",
+      52,
+      25
+    ],
+    [
+      "All five interaction-specific measures fully answered",
+      21,
+      10
+    ],
+    [
+      "All listed laboratory questionnaire items answered",
+      21,
+      10
+    ],
+    [
+      "All four traits and all listed laboratory questionnaire items answered",
+      19,
+      8
+    ],
+    [
+      "Both fNIRS tasks and VU-AMS",
+      40,
+      19
+    ],
+    [
+      "All four traits plus both fNIRS tasks and VU-AMS",
+      38,
+      17
+    ],
+    [
+      "All listed questionnaires, both fNIRS tasks, VU-AMS and reviewed tapping with four rounds",
+      17,
+      7
+    ]
+  ],
+  "score_rows": [
+    [
+      "aq_scores",
+      349,
+      6,
+      345,
+      0,
+      4
+    ],
+    [
+      "autism_perceptions_scores",
+      54,
+      3,
+      45,
+      1,
+      8
+    ],
+    [
+      "autism_response_categories",
+      54,
+      7,
+      14,
+      0,
+      40
+    ],
+    [
+      "catq_scores",
+      349,
+      4,
+      341,
+      4,
+      4
+    ],
+    [
+      "iar_scores",
+      54,
+      4,
+      46,
+      0,
+      8
+    ],
+    [
+      "ios_scores",
+      54,
+      1,
+      21,
+      0,
+      33
+    ],
+    [
+      "sci_scores",
+      54,
+      1,
+      38,
+      0,
+      16
+    ],
+    [
+      "scs_scores",
+      349,
+      2,
+      347,
+      0,
+      2
+    ],
+    [
+      "siem_scores",
+      54,
+      1,
+      46,
+      0,
+      8
+    ],
+    [
+      "sr_scores",
+      54,
+      4,
+      37,
+      0,
+      17
+    ],
+    [
+      "stress_scores",
+      54,
+      3,
+      37,
+      9,
+      8
+    ],
+    [
+      "who_qol_scores",
+      349,
+      6,
+      345,
+      0,
+      4
+    ]
+  ],
+  "source_table_sha256": {
+    "participants.tsv": "d32e5f8041f1e67f33dcd44a7c0e48a5ab454580b93fa6138bc861e2d0f9a2f6",
+    "phenotype/aq_items.tsv": "27d8980dadf76f743fdc4cc9448d84a2180b844a804d34ca2e0b3fd70757f4ea",
+    "phenotype/catq_items.tsv": "1f28d168a0b676f230130f0705d2971b082301c410e72cd9487bab38d45ac51c",
+    "phenotype/who_qol_items.tsv": "f0e30e56ece37ca74e7ba3cf345f54b6bad8caa0f740f1a40d9fe774e422f960",
+    "phenotype/scs_items.tsv": "8435a44ed52ab1f4753b94acd2052bb1298892e150d39a06730533c8b3c27d2c",
+    "phenotype/sci_items.tsv": "b6331c73222fc7a70ab77a91364f81fc159d4c370dd5e91aa35b2940d42945e8",
+    "phenotype/ios_items.tsv": "b8fe2ea6863404d8d472b78c910d72f2c6437f55330789ef9a799da5d89cab54",
+    "phenotype/siem_items.tsv": "ad98d4580d1f87f012bffa8b155e62fc882c481a5734ccae5ee8c8244b6e65d0",
+    "phenotype/iar_items.tsv": "94e4ce52e9f651cd49b50977f941bef3fe14358835ca725e111af15f1c1926c9",
+    "phenotype/sr_items.tsv": "dea6bcbb4d68d973fe30182fde554b8ea0ec0cd3df527acd2ec8f1f1e0a7e4d3",
+    "phenotype/stress_items.tsv": "ac0be21362e4e3e0401b85b643681af299ff8419d26e9a5977b3ee4d79eb8582",
+    "phenotype/autism_perceptions_items.tsv": "06c60db310d5d3057511d2594d46d37a9b5e718ca8917901fb150548cd3c7414",
+    "dyad-utm003utm249/sub-utm003/events/sub-utm003_triggers.xlsx": "1554221af7a459a4e5492768d49dc7c582a4b372300588c35396da494ad8e947",
+    "dyad-utm003utm249/sub-utm249/events/sub-utm249_triggers.xlsx": "74d34c408a9359ae55d5d6ccbff1c4a9bdd1cbacf7f78b2df1f045712b6db483",
+    "dyad-utm006utm144/sub-utm006/events/sub-utm006_triggers.xlsx": "11715e5d32fe79fd98005e3848a8033df0f212a0b213b67b4314338a01387fe2",
+    "dyad-utm006utm144/sub-utm144/events/sub-utm144_triggers.xlsx": "b0c4af7e5d52d8c9b0b4e334cdb58b3c92c2257b55a34b6db112bfc5e90b47ce",
+    "dyad-utm007utm499/sub-utm007/events/sub-utm007_triggers.xlsx": "78cd32488a662f8fd6ef350327312c7b1aadbce38be05472950f121cbb97c1b9",
+    "dyad-utm007utm499/sub-utm499/events/sub-utm499_triggers.xlsx": "ac8061a2a6d8a044bbba07b7040973f673062f0b501cd0b48b34cabe956f7cc1",
+    "dyad-utm009utm164/sub-utm009/events/sub-utm009_triggers.xlsx": "bd91d4d676961a5f3b493fc8f5a4631e0bed5d994d34bc5e4398a44fc73e3565",
+    "dyad-utm009utm164/sub-utm164/events/sub-utm164_triggers.xlsx": "b6f4ff772f3d66131b74c29c3fa9934918782bda4d5112c5fd8780cb87ace959",
+    "dyad-utm023utm082/sub-utm023/events/sub-utm023_triggers.xlsx": "d20a53683c4bf9c7a35fa34be51f8d9c45692f8e22f1ca57d2cb57f92e17d7f1",
+    "dyad-utm023utm082/sub-utm082/events/sub-utm082_triggers.xlsx": "9d5d430760e197da35b5ccef6a0fdec5447a0311bc39ed9fc468e0828a592432",
+    "dyad-utm028utm316/sub-utm028/events/sub-utm028_triggers.xlsx": "7a6eedb7e4d211636e89806e1d955745d2437edb2c7972dffceebd166d22b654",
+    "dyad-utm028utm316/sub-utm316/events/sub-utm316_triggers.xlsx": "9ec4871f9261c438c374f42a5fce12bfd9c12c23c948ccc215c2318c82237069",
+    "dyad-utm032utm184/sub-utm032/events/sub-utm032_triggers.xlsx": "10e04c06987f53c36a7c03e60aecf822f10c064d6fb90f1c2e0b944447ae6b2c",
+    "dyad-utm032utm184/sub-utm184/events/sub-utm184_triggers.xlsx": "f5fd8c17c5cda4ea3ebcae08ffe35925f61449ff3eb35cede38c1de152fc5a0e",
+    "dyad-utm054utm114/sub-utm054/events/sub-utm054_triggers.xlsx": "57c70b4ede93e12e9ed6fca42f94488b638c1eb84d2aa90c75a7b68ebba44f09",
+    "dyad-utm054utm114/sub-utm114/events/sub-utm114_triggers.xlsx": "047fb2cbc252de6701a75341bfb781f032ff72059e09c04f6bdfc15aa6707b84",
+    "dyad-utm072utm263/sub-utm072/events/sub-utm072_triggers.xlsx": "1882b87d395017b5d49658f9aee8ed4b533a6c557ea824cbc6e6ad17f18836f1",
+    "dyad-utm072utm263/sub-utm263/events/sub-utm263_triggers.xlsx": "726e02c9963dfbf6558dab1ac1012abab17b7779178597c8b9f9dca1b0e01d36",
+    "dyad-utm099utm403/sub-utm099/events/sub-utm099_triggers.xlsx": "f4e2c834749af259b8bf8b16e2d9ca0d2236ec96a8fc1de2e8fa0f8b68452520",
+    "dyad-utm099utm403/sub-utm403/events/sub-utm403_triggers.xlsx": "ec0058a31476c6602952fc7f323e3e18bbf7bbebc9d213f2ce211100a6f44585",
+    "dyad-utm103utm115/sub-utm103/events/sub-utm103_triggers.xlsx": "2cedee8171365fd8352052f9b66e211aff783e9e12db9d4cbe5b035444d26471",
+    "dyad-utm103utm115/sub-utm115/events/sub-utm115_triggers.xlsx": "f221e21a0dce4ebf53557f7e82174513c756339c88ac4f20d602730014b63a46",
+    "dyad-utm108utm309/sub-utm108/events/sub-utm108_triggers.xlsx": "9c78216832f672ef3af525fcb21c82ced2d2622241826e9a48057f9be26809cb",
+    "dyad-utm108utm309/sub-utm309/events/sub-utm309_triggers.xlsx": "95ea429daf99d93b9b3cef97a32da7feb02a5b75d9e08966fd612d5357ec4180",
+    "dyad-utm149utm355/sub-utm149/events/sub-utm149_triggers.xlsx": "43cf22cd4a7180dfddcffa87a0c3daf4c868924135045fb8e2e427c222683953",
+    "dyad-utm149utm355/sub-utm355/events/sub-utm355_triggers.xlsx": "73bebf642bb85ee9a375f5a39d6b4b6fcad4ec65f256939ad6dcb381babef6d1",
+    "dyad-utm156utm366/sub-utm156/events/sub-utm156_triggers.xlsx": "c5f94efb4bd1a538d293a84423cc990a2c8875d6eca27c6b07ca955bd876e7f8",
+    "dyad-utm156utm366/sub-utm366/events/sub-utm366_triggers.xlsx": "90272c43db98cfb7475ea1d20b72216d23740bdc9e1365dd167bea9dc2f98a4a",
+    "dyad-utm166utm446/sub-utm166/events/sub-utm166_triggers.xlsx": "894798c5943308964e0bd6df0942d82af5a75ea5113b89976798e9dce5c28ee9",
+    "dyad-utm166utm446/sub-utm446/events/sub-utm446_triggers.xlsx": "575dc34db7f7edaa1718e4d2b80f17bec3e4d34bce6f54306e600678b4b80746",
+    "dyad-utm170utm485/sub-utm170/events/sub-utm170_triggers.xlsx": "2fa0d5342bd491f6058b7af31e58b1f1c2b0d58aed4dd17bc6cb45a13c53f4fd",
+    "dyad-utm170utm485/sub-utm485/events/sub-utm485_triggers.xlsx": "744a4a5c9f98c6ff5807f58bbad7aeba80b1f8f55cf0afcb44153a765d7e9e20",
+    "dyad-utm171utm197/sub-utm171/events/sub-utm171_triggers.xlsx": "e94e35378475a4900bbeb8e8781f8e81efa10304df6576844dd1394628c45c7e",
+    "dyad-utm171utm197/sub-utm197/events/sub-utm197_triggers.xlsx": "8dd3cd15b0f3ebcf0663e2356d27bc2a2a84762782d231dcb30cb94f5b95ba2d",
+    "dyad-utm178utm384/sub-utm178/events/sub-utm178_triggers.xlsx": "3abe7670ee7232a5646b10efb766789d918ee33467e868c9b8a9fd5dde6e3cd5",
+    "dyad-utm178utm384/sub-utm384/events/sub-utm384_triggers.xlsx": "77ece01497e3b8bd30665d6061e4a4803fdd8c9df99e762501d44fa963625353",
+    "dyad-utm190utm286/sub-utm190/events/sub-utm190_triggers.xlsx": "0d90be5e229ee826f8690ce15a9dd840345f9e69066aa85e4dc0586aa5b5f82d",
+    "dyad-utm190utm286/sub-utm286/events/sub-utm286_triggers.xlsx": "69451eb22bb2ee52da5462e3d4ebd56eeb20a56a13ab6e060d1fe612572a1cd7",
+    "dyad-utm200utm399/sub-utm200/events/sub-utm200_triggers.xlsx": "eeaea97ca4c8abdabae672615c28a5965bb343cd78c1bcf7d9eec2c6cd355cea",
+    "dyad-utm200utm399/sub-utm399/events/sub-utm399_triggers.xlsx": "b60a06ccf12aebf57892d3cebc3096c276e4be616afb09ef4e8403308bd64a0d",
+    "dyad-utm201utm491/sub-utm201/events/sub-utm201_triggers.xlsx": "38d8080a03718e162ac32f35fa8ffd5005fb0c6f9cb32acf329a85b1611928c9",
+    "dyad-utm201utm491/sub-utm491/events/sub-utm491_triggers.xlsx": "1977c3a937eae8f75f22a07f8b9afdbd67a5ae99fc31177cf59396f9d40df315",
+    "dyad-utm290utm326/sub-utm290/events/sub-utm290_triggers.xlsx": "22c87847274b33efc39c4a3b235645b1fc44a94e0a2e8baed899a169c88c2450",
+    "dyad-utm290utm326/sub-utm326/events/sub-utm326_triggers.xlsx": "850e508982a3f603e6639bc55510febc5558899c0c771f40db075c9ddbd11d6c",
+    "dyad-utm312utm475/sub-utm312/events/sub-utm312_triggers.xlsx": "bfdb374a983f40752880d4be4324b7f7402c07b783c8a00cd3d9ffd2c1962a6a",
+    "dyad-utm312utm475/sub-utm475/events/sub-utm475_triggers.xlsx": "55b9848d05f858c62e8abcac54be3f27c73d513a4d4b89f5e794baa3dac8df69",
+    "dyad-utm373utm494/sub-utm373/events/sub-utm373_triggers.xlsx": "258a01e469e451d3a8ce77080fecbbe3f05f0f358e188850b53f43e66236acc7",
+    "dyad-utm373utm494/sub-utm494/events/sub-utm494_triggers.xlsx": "3285d78e1c5aa1fd9e6b7cece27d0b651ea3be5ee46e72a64d0eacb52d015b2b",
+    "dyad-utm381utm411/sub-utm381/events/sub-utm381_triggers.xlsx": "1dec405f94aba62e3fff38fa7887ab4be910169e91c78792178e7c8f5026c3c8",
+    "dyad-utm381utm411/sub-utm411/events/sub-utm411_triggers.xlsx": "300f086ec00686f3e748a86d769a56c780671534f59304614a129867d7f1a949",
+    "dyad-utm405utm468/sub-utm405/events/sub-utm405_triggers.xlsx": "55f5f5a27e8239fe97a215d02c971638cb1ebe8bc88a94fec2fb8145bd4f617d",
+    "dyad-utm405utm468/sub-utm468/events/sub-utm468_triggers.xlsx": "6709cbb3524e876b13e9f92496b6b2a6f518c4e64ab06b2136ebb92de558ce5e",
+    "dyad-utm466utm500/sub-utm466/events/sub-utm466_triggers.xlsx": "5fc5e14b2c0712b6529f21a3c72d98679afa8f51b1a8d9bfbad7caba9f43a152",
+    "dyad-utm466utm500/sub-utm500/events/sub-utm500_triggers.xlsx": "214c3de01d6c894005f810e44f77f808c59b63f1a19e9f9005198f031002f6c6",
+    "dyad-utm003utm249/beh/dyad-utm003utm249_task-fingertapping_beh.tsv": "50f3f70ae5998ba825dd6c9a1d50848ca094e2f22c3990085f0b4df9637ddfbb",
+    "dyad-utm006utm144/beh/dyad-utm006utm144_task-fingertapping_beh.tsv": "12464853e03577ea7bfc679239e0d66db35dfc53e6de84a7ef3fea20f288d521",
+    "dyad-utm007utm499/beh/dyad-utm007utm499_task-fingertapping_beh.tsv": "9f66c07f525662c8fc84347699c88c5c38ee20c63be87119e9aa2dd44c0da99b",
+    "dyad-utm009utm164/beh/dyad-utm009utm164_task-fingertapping_beh.tsv": "2d95174678b2ede5821923c784d26c686948db6289a8ca2f8549ca0c92453d57",
+    "dyad-utm023utm082/beh/dyad-utm023utm082_task-fingertapping_beh.tsv": "b70379f808a3af4315d27bed4791285702ad6646d07ef518a9224b2f191a673f",
+    "dyad-utm028utm316/beh/dyad-utm028utm316_task-fingertapping_beh.tsv": "b1fdab5c77510834d44c2204e0e91d69f2c4aadb91e91000686552b1061fbe98",
+    "dyad-utm032utm184/beh/dyad-utm032utm184_task-fingertapping_beh.tsv": "a1c243225a4e03abdd6f9e023413ead04a5ddf2a3318fa69075f6f51a6fabbd3",
+    "dyad-utm054utm114/beh/dyad-utm054utm114_task-fingertapping_beh.tsv": "b0fc459a0edbb2a959fbec02a1eb68deb2b52f2087fc161f37f9eb851d206b39",
+    "dyad-utm072utm263/beh/dyad-utm072utm263_task-fingertapping_beh.tsv": "bff824ea1e7642e454f94e0d77e1a146abafc0e16d7916ff95fb16a897c14855",
+    "dyad-utm099utm403/beh/dyad-utm099utm403_task-fingertapping_beh.tsv": "91439994d25cbb19f909041165064aac5c0087f372741e64680d6e4b168fd315",
+    "dyad-utm103utm115/beh/dyad-utm103utm115_task-fingertapping_beh.tsv": "077651c53f50796a012a43fb69c5c66cd61057d5532e83e886ec184caeea107e",
+    "dyad-utm108utm309/beh/dyad-utm108utm309_task-fingertapping_beh.tsv": "0d5eb7c08ca37a11fb367ec13ca11e62818c631cdc9b77ad3406b0e9fa33ed25",
+    "dyad-utm149utm355/beh/dyad-utm149utm355_task-fingertapping_beh.tsv": "9c67ada7e6b5fc39d26dffddc3c4b2cb82998ef66f8552c959e474865ebc3f20",
+    "dyad-utm166utm446/beh/dyad-utm166utm446_task-fingertapping_beh.tsv": "6009b54e486ccb1678bb4ed17628ac182e781714a167dfc9d89960135131e084",
+    "dyad-utm170utm485/beh/dyad-utm170utm485_task-fingertapping_beh.tsv": "6bcb8a775b3a603eda9d6aae2294c4125a28b7147d43cfb9318cdc93ee208197",
+    "dyad-utm171utm197/beh/dyad-utm171utm197_task-fingertapping_beh.tsv": "d86ca253c1ee371073f8f8e1fe792629d05a6be3653c5129dd0b5ec14d321c5f",
+    "dyad-utm178utm384/beh/dyad-utm178utm384_task-fingertapping_beh.tsv": "3d04dc945610f87c25f030790871afef7e7aea700d1f09a079fb4a02d6c059f3",
+    "dyad-utm200utm399/beh/dyad-utm200utm399_task-fingertapping_beh.tsv": "dcc68fc4411c1ce6fb7d3fd28690d65605c3b02529ed328ffccad1353c15f894",
+    "dyad-utm201utm491/beh/dyad-utm201utm491_task-fingertapping_beh.tsv": "a01baa3e3892f29df3281ddb3ab7fa3a63fc789baf42e33288a025672bf9e3cb",
+    "dyad-utm290utm326/beh/dyad-utm290utm326_task-fingertapping_beh.tsv": "c9c705c41d4dd9587e53b3f5fa2ffb6c0783f6615c7035df60163a7c190e70c8",
+    "dyad-utm312utm475/beh/dyad-utm312utm475_task-fingertapping_beh.tsv": "82de63289d81353daf88a90634a488d5f9fb47e1a2d30184b96ebaf219cbc363",
+    "dyad-utm373utm494/beh/dyad-utm373utm494_task-fingertapping_beh.tsv": "93282ff89fea7f689adb6461304a44cacb4eadc4205b2225ff07ec72d9c02f7b",
+    "dyad-utm381utm411/beh/dyad-utm381utm411_task-fingertapping_beh.tsv": "6918ecae0d9e5390fe04639028a019c2376ab01dfa59f5ffa46894a414adc836",
+    "dyad-utm405utm468/beh/dyad-utm405utm468_task-fingertapping_beh.tsv": "23752a39d903f4e47ec010ca98501f51ba6b81bbd56476bc30b69d23f1f47c74",
+    "dyad-utm466utm500/beh/dyad-utm466utm500_task-fingertapping_beh.tsv": "f4fe6e58611ac3de7418465282cb2f0edf50558e1dfebd73b2ecbe9eeb89071c",
+    "derivatives/fingertapping/dyad-utm003utm249/beh/dyad-utm003utm249_task-fingertapping_desc-reviewed_beh.tsv": "f9f195ffd2726ebf3db1ba2a0d46bcc9f7912eee96a79559b61e6c55fb1aec61",
+    "derivatives/fingertapping/dyad-utm006utm144/beh/dyad-utm006utm144_task-fingertapping_desc-reviewed_beh.tsv": "ed910104b032143674a94ceb4a70a86ee6c18b3409431ee37bdd83b236632a5e",
+    "derivatives/fingertapping/dyad-utm007utm499/beh/dyad-utm007utm499_task-fingertapping_desc-reviewed_beh.tsv": "aa0977bf5192a726ed16a9ee01de4e7088eaa738d0df49ce1aedca9a1261831c",
+    "derivatives/fingertapping/dyad-utm009utm164/beh/dyad-utm009utm164_task-fingertapping_desc-reviewed_beh.tsv": "028cd28bb9c9a81bd5595c08bd197b515b9239ee88038f41aec2f3c629e478c9",
+    "derivatives/fingertapping/dyad-utm023utm082/beh/dyad-utm023utm082_task-fingertapping_desc-reviewed_beh.tsv": "ad097b024aec842a389f8a23f229d1bfff28724946b9b4b08b186a90635d6801",
+    "derivatives/fingertapping/dyad-utm028utm316/beh/dyad-utm028utm316_task-fingertapping_desc-reviewed_beh.tsv": "bac158781fff88f5321f9a28503bb05882bd40f4c71bcc2afa078188fb62b21d",
+    "derivatives/fingertapping/dyad-utm032utm184/beh/dyad-utm032utm184_task-fingertapping_desc-reviewed_beh.tsv": "d4475127cdd6751bb88716a7ff2f0f0d536f71867ee705d5abd603869dcb947c",
+    "derivatives/fingertapping/dyad-utm054utm114/beh/dyad-utm054utm114_task-fingertapping_desc-reviewed_beh.tsv": "4f3b11d34b29d89c72cfbaae777c28bb9d961dc7bc1b6ea42d2d2dce7f82215e",
+    "derivatives/fingertapping/dyad-utm072utm263/beh/dyad-utm072utm263_task-fingertapping_desc-reviewed_beh.tsv": "7dd8c340c89b954460e7723213d8123aa7ac947f8b121bc2bf4e96072411e7cd",
+    "derivatives/fingertapping/dyad-utm099utm403/beh/dyad-utm099utm403_task-fingertapping_desc-reviewed_beh.tsv": "b23842781203bdc3ff484b52f3c21dc7f945f565d98a095988aa068dfe3c68df",
+    "derivatives/fingertapping/dyad-utm103utm115/beh/dyad-utm103utm115_task-fingertapping_desc-reviewed_beh.tsv": "53af92cd488542fe1642174a9b3a9b1820fd525e67147a0d9b73870ba1d5cba6",
+    "derivatives/fingertapping/dyad-utm108utm309/beh/dyad-utm108utm309_task-fingertapping_desc-reviewed_beh.tsv": "4e08a6641ea24ffe24e6123b894e61f1749a1e94e79ba5c56d082c090c4b3786",
+    "derivatives/fingertapping/dyad-utm149utm355/beh/dyad-utm149utm355_task-fingertapping_desc-reviewed_beh.tsv": "82d1b6745bda0993bd5b081152d0266f7e4de5fce6bcecc7360589c12e7b4e9d",
+    "derivatives/fingertapping/dyad-utm166utm446/beh/dyad-utm166utm446_task-fingertapping_desc-reviewed_beh.tsv": "17c83851415a08cc37bad5521ea794497875956921975d5e19578847401a132f",
+    "derivatives/fingertapping/dyad-utm170utm485/beh/dyad-utm170utm485_task-fingertapping_desc-reviewed_beh.tsv": "e77dca0b97b114ddca17ed79df3fa599019ddc985250efdba93f6ee6be672695",
+    "derivatives/fingertapping/dyad-utm171utm197/beh/dyad-utm171utm197_task-fingertapping_desc-reviewed_beh.tsv": "36283025baef3b4e75d73e51ad8c0460ce5da7025fe3c32054b22712031ccd73",
+    "derivatives/fingertapping/dyad-utm178utm384/beh/dyad-utm178utm384_task-fingertapping_desc-reviewed_beh.tsv": "858b75af1af0f87ffb5e90a8d7d5d76110877858dd1520e464f66c81ceeb74ad",
+    "derivatives/fingertapping/dyad-utm200utm399/beh/dyad-utm200utm399_task-fingertapping_desc-reviewed_beh.tsv": "e5a32a92aa36a3fb7565da37c4f1eb64c6206e173fc574a73a8fe179e61b55db",
+    "derivatives/fingertapping/dyad-utm201utm491/beh/dyad-utm201utm491_task-fingertapping_desc-reviewed_beh.tsv": "0766ae9cc68bc26bc93a830e6b3f603b783144ce2c1258b921c731ee275373c3",
+    "derivatives/fingertapping/dyad-utm290utm326/beh/dyad-utm290utm326_task-fingertapping_desc-reviewed_beh.tsv": "5199e505d5d655512006c26d934f329dda4167c96f94bfff137d42b1b9696885",
+    "derivatives/fingertapping/dyad-utm312utm475/beh/dyad-utm312utm475_task-fingertapping_desc-reviewed_beh.tsv": "97447cd13ac10c2bba804c8e188b4d67d094ebd8bce2dd59db47030364c58929",
+    "derivatives/fingertapping/dyad-utm373utm494/beh/dyad-utm373utm494_task-fingertapping_desc-reviewed_beh.tsv": "ff6f803ca06ba230a1ae33711032fff6acc0859272a900e159653461b9521497",
+    "derivatives/fingertapping/dyad-utm381utm411/beh/dyad-utm381utm411_task-fingertapping_desc-reviewed_beh.tsv": "44307f542ee59ddf746e0f11da916a4e2f6cf76758615e7b3b82524a108e0964",
+    "derivatives/fingertapping/dyad-utm405utm468/beh/dyad-utm405utm468_task-fingertapping_desc-reviewed_beh.tsv": "5482f2333c2efa86e372fbeec17f7d778d2b627f50bd3b3c57b3a1820c919cec",
+    "derivatives/fingertapping/dyad-utm466utm500/beh/dyad-utm466utm500_task-fingertapping_desc-reviewed_beh.tsv": "613efacb67fb66b30ae1fb9f7a0f567a2abeeeb25d8bcb106cdfd507c6db6529",
+    "derivatives/Questionnaire scores/aq_scores.tsv": "08ae977e412eac34a09a4dd29dde45baacbecaad818607c3fb6d12aa1997cf11",
+    "derivatives/Questionnaire scores/autism_perceptions_scores.tsv": "d2fef39ac1531831d318308f6562f483b3dee5d6d0f0c400efcf42275db1000b",
+    "derivatives/Questionnaire scores/autism_response_categories.tsv": "300ba1263069efd81d50a599a76af1b01b1ba2bfbf8d53236bdda8afe3ab173e",
+    "derivatives/Questionnaire scores/catq_scores.tsv": "d1df5f6f2439257e2769e3bf4a6573341c8a20e44b2921d5d7cf4b0126a8cb07",
+    "derivatives/Questionnaire scores/iar_scores.tsv": "c7850f58142596657c07ae705d574e96fe801f9d8d054c93c906c29079eb53b7",
+    "derivatives/Questionnaire scores/ios_scores.tsv": "267623b8c9c19c49f874a5f8f5abed3132319a1845a1e4146a6038f8d98634ca",
+    "derivatives/Questionnaire scores/sci_scores.tsv": "73ab1ba1b50cb16ccdcbf5e037ac95ec9dc1240bcbdf0f729c7ccb6da62696e1",
+    "derivatives/Questionnaire scores/scs_scores.tsv": "d3b4e6fd5fa1840dd9016fd6d86508c982e9be9c1ed7b2364ccd3e43ee76a41f",
+    "derivatives/Questionnaire scores/siem_scores.tsv": "4b4a97730e1f7a3bec81da6acc9afdd214e49c3934cee34f7e98ca86f8f3b14d",
+    "derivatives/Questionnaire scores/sr_scores.tsv": "7632c96206153380a9e300db01a9b93f53fa627ad3bd19590c81286ea98c8224",
+    "derivatives/Questionnaire scores/stress_scores.tsv": "e11bdc24c594455df9e823f98f494e1b45af3cbb47b0c84ebb3d969f6e752dda",
+    "derivatives/Questionnaire scores/who_qol_scores.tsv": "d7417882d5ab68cd03605fffd461d3fd37910d71efdaa44738c6ec7ce4062df6"
+  }
+}

@@ -1,5 +1,4 @@
 subject_id	batch	participation_type	age	gender	autistic	high_aq	neurodivergence_other	mental_health	dutch_native	first_language_other	partner_id	dyad_id	know_partner	experiment_about	q1_date	lab_date
-sub-utm004	2025	laboratory_completed	20	Man / Male	0	n/a	n/a	n/a	Ja / Yes	n/a	sub-utm366	utm004_utm366	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	n/a	2025-09-12	2025-11-07
 sub-utm006	2025	laboratory_completed	n/a	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	sub-utm144	utm006_utm144	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	De verbondenheid die je met een ander kan voelen. Hoe snel je geneigd bent om samen te werken	n/a	2025-11-20
 sub-utm007	2025	laboratory_completed	25	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	sub-utm499	utm007_utm499	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	n/a	2025-07-09	2025-07-28
 sub-utm009	2025	laboratory_completed	25	Man / Male	0	0	n/a	n/a	Ja / Yes	n/a	sub-utm164	utm009_utm164	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	hoe comfortabel je in een gesprek of situatie bent met iemand die je niet kent	2025-09-18	2025-11-19
@@ -7,7 +6,7 @@ sub-utm023	2025	laboratory_completed	20	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	
 sub-utm028	2025	laboratory_completed	18	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	sub-utm316	utm028_utm316	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	hoe gemakkelijk mensen connecties kunnen vinden/de brein activiteit wanneer mensen hiermee bezig zijn	2025-10-25	2025-11-13
 sub-utm032	2025	laboratory_completed	n/a	Vrouw / Female	0	n/a	n/a	n/a	Ja / Yes	n/a	sub-utm184	utm032_utm184	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	Het verschil in gevoel van connectie voor neurotypische mensen vergeleken met neurodiverse mensen.	n/a	2026-01-13
 sub-utm054	2025	laboratory_completed	26	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	sub-utm114	utm054_utm114	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	Geen idee :)	2025-09-14	2025-10-16
-sub-utm072	2025	laboratory_completed	24	Non-binair / Non-binary	1	1	n/a	n/a	Ja / Yes	n/a	sub-utm263	utm072_utm263	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	Moeilijk te zeggen, zeker met de \\lengte\\" van woorden. Maar ik denk de correlatie tussen opvoeding, maskeren en wat bepaalde persoonlijkheids kwaliteiten voor je betekenen gebaseerd op sociale interacties"	2025-07-17	2025-12-16
+sub-utm072	2025	laboratory_completed	24	Non-binair / Non-binary	1	1	n/a	n/a	Ja / Yes	n/a	sub-utm263	utm072_utm263	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	"Moeilijk te zeggen, zeker met de \\lengte\\"" van woorden. Maar ik denk de correlatie tussen opvoeding, maskeren en wat bepaalde persoonlijkheids kwaliteiten voor je betekenen gebaseerd op sociale interacties"""	2025-07-17	2025-12-16
 sub-utm082	2025	laboratory_completed	19	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	sub-utm023	utm023_utm082	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	het is in ieder geval iets wat vergeleken wordt met mensen die autisme hebben, dus iets met gespreksvaardigheid en hoeverre je  alert bent over je mimiek/fysiek	2025-10-12	2025-11-11
 sub-utm099	2025	laboratory_completed	22	Vrouw / Female	1	1	n/a	n/a	Ja / Yes	n/a	sub-utm403	utm099_utm403	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	of mensen verbondenheid voelen als zij overeenkomsten met elkaar delen	2025-11-04	2026-01-20
 sub-utm103	2025	laboratory_completed	21	Vrouw / Female	1	1	n/a	n/a	Ja / Yes	n/a	sub-utm115	utm103_utm115	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	I don't know. but my partner's behaviour seemed like she was neurodivergent as well which went against how I thought the experiment was supposed to be set up.\r\n\r\nOn second thought, I think the experiment was testing something on the lines of cooperation, familiarisation, and attachment in social situations for neurodivergent people	2026-02-01	2026-02-26
@@ -16,7 +15,7 @@ sub-utm114	2025	laboratory_completed	27	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	
 sub-utm115	2025	laboratory_completed	20	Vrouw / Female	1	1	n/a	n/a	Ja / Yes	n/a	sub-utm103	utm103_utm115	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	Hoe je als persoon (eventueel bekend met neurodiversiteit) omgaat met een sociale interactie en hoe je jezelf in zo'n situatie aanschouwd.	2026-01-31	2026-02-26
 sub-utm144	2025	laboratory_completed	24	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	sub-utm006	utm006_utm144	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	spanning / beeld van zelf tijdens sociale interactie & maskeren	2025-09-03	2025-11-20
 sub-utm149	2025	laboratory_completed	25	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	sub-utm355	utm149_utm355	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	n/a	2025-07-13	2025-07-19
-sub-utm156	2025	laboratory_completed	n/a	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	sub-utm336	utm156_utm336	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	Hoe makkelijk we een gesprek kunnen voeren en wat je hersenen doen tijdens het experiment	n/a	2025-11-07
+sub-utm156	2025	laboratory_completed	n/a	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	sub-utm366	utm156_utm366	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	Hoe makkelijk we een gesprek kunnen voeren en wat je hersenen doen tijdens het experiment	n/a	2025-11-07
 sub-utm164	2025	laboratory_completed	19	Man / Male	1	1	n/a	n/a	Ja / Yes	n/a	sub-utm009	utm009_utm164	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	het experiment testte of er een verschil is met brein activiteit tijdens een gesprek tussen een neurodivers persoon en een neurodivergent persoon	2025-10-21	2025-11-19
 sub-utm166	2025	laboratory_completed	20	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	sub-utm446	utm166_utm446	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	Hoe je reageert op een persoon die je nog nooit gezien hebt/kent	2025-11-04	2026-01-21
 sub-utm170	2025	laboratory_completed	18	Vrouw / Female	1	1	n/a	n/a	Ja / Yes	n/a	sub-utm485	utm170_utm485	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	Welke gebieden actief zijn in interacties	2025-11-21	2026-01-15
@@ -34,9 +33,9 @@ sub-utm309	2025	laboratory_completed	21	Vrouw / Female	1	1	n/a	n/a	Ja / Yes	n/a	
 sub-utm312	2025	laboratory_completed	20	Man / Male	0	0	n/a	n/a	Ja / Yes	n/a	sub-utm475	utm312_utm475	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	Brain activity regarding interest in another person	2025-07-03	2025-12-15
 sub-utm316	2025	laboratory_completed	n/a	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	sub-utm028	utm028_utm316	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	Iets met hoe goed je met elkaar om gaat als je ongeveer dezelfde interesses hebt / veel raakvlakken en hoe je er dan over denkt.	n/a	2025-11-13
 sub-utm326	2025	laboratory_completed	19	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	sub-utm290	utm290_utm326	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	hersenactiviteit tijdens het praten	2025-10-10	2025-11-25
-sub-utm336	2025	laboratory_completed	23	Vrouw / Female	1	1	n/a	n/a	Ja / Yes	n/a	sub-utm156	utm156_utm336	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	n/a	2025-10-14	2025-11-07
+sub-utm336	2025	questionnaire_only	23	Vrouw / Female	1	1	n/a	n/a	Ja / Yes	n/a	n/a	n/a	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	n/a	2025-10-14	n/a
 sub-utm355	2025	laboratory_completed	28	Vrouw / Female	1	1	n/a	n/a	Ja / Yes	n/a	sub-utm149	utm149_utm355	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	n/a	2025-07-13	2025-07-19
-sub-utm366	2025	laboratory_completed	20	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	sub-utm004	utm004_utm366	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	Wat er in ons brein afspeelt tijdens zo een experiment en zo wordt er ook gekeken naar ademhaling en hartslag. Dus ik denk vooral hoe wij omgaan met sociale interacties.	2025-10-21	2025-11-07
+sub-utm366	2025	laboratory_completed	20	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	sub-utm156	utm156_utm366	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	Wat er in ons brein afspeelt tijdens zo een experiment en zo wordt er ook gekeken naar ademhaling en hartslag. Dus ik denk vooral hoe wij omgaan met sociale interacties.	2025-10-21	2025-11-07
 sub-utm373	2025	laboratory_completed	20	Man / Male	0	0	n/a	n/a	Ja / Yes	n/a	sub-utm494	utm373_utm494	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	Of een vergelijkbare persoonlijkheid ook overeenkomt in vergelijkbare antwoorden op vragen, en of je makkelijker tegelijkertijd op een toets kan drukken als het gesprek makkelijk verliep.	2025-08-27	2025-12-18
 sub-utm381	2025	laboratory_completed	19	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	sub-utm411	utm381_utm411	Nee, maar ik heb de persoon wel eens eerder gezien / No, but I have seen the person before	How humans interact in a new situation	2025-10-13	2025-11-18
 sub-utm384	2025	laboratory_completed	n/a	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	sub-utm178	utm178_utm384	Nee, ik heb deze persoon nooit eerder gezien / No, I have never seen this person before	Hoe onze hersenactiviteit en hartslag reageerde tijdens de verschillende opdrachten die wij kregen tijdens de interactie.	2025-11-07	2026-02-13
@@ -56,35 +55,25 @@ sub-utm500	2025	laboratory_completed	23	Vrouw / Female	1	1	n/a	n/a	Ja / Yes	n/a	
 sub-utm001	2025	questionnaire_only	25	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2026-02-09	n/a
 sub-utm056	2025	questionnaire_only	20	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-12-01	n/a
 sub-utm095	2025	questionnaire_only	19	Vrouw / Female	0	1	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-10-07	n/a
-sub-utm113	2025	questionnaire_only	21	Vrouw / Female	0	n/a	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2026-02-15	n/a
 sub-utm134	2025	questionnaire_only	19	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-11-29	n/a
 sub-utm146	2025	questionnaire_only	18	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-10-23	n/a
 sub-utm176	2025	questionnaire_only	21	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2026-01-12	n/a
 sub-utm191	2025	questionnaire_only	19	Vrouw / Female	0	1	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2026-01-07	n/a
-sub-utm192	2025	questionnaire_only	18	Vrouw / Female	0	n/a	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2026-01-16	n/a
 sub-utm202	2025	questionnaire_only	19	Vrouw / Female	0	1	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-07-06	n/a
 sub-utm212	2025	questionnaire_only	22	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-11-29	n/a
 sub-utm228	2025	questionnaire_only	18	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2026-02-07	n/a
 sub-utm233	2025	questionnaire_only	27	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-10-22	n/a
 sub-utm235	2025	questionnaire_only	19	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-10-10	n/a
-sub-utm239	2025	questionnaire_only	34	Man / Male	0	n/a	n/a	n/a	Nee / No	n/a	n/a	n/a	n/a	n/a	2025-07-27	n/a
-sub-utm241	2025	questionnaire_only	18	Man / Male	0	n/a	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-09-10	n/a
-sub-utm259	2025	questionnaire_only	20	Vrouw / Female	0	n/a	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-09-24	n/a
-sub-utm272	2025	questionnaire_only	18	Vrouw / Female	0	n/a	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-11-08	n/a
-sub-utm285	2025	questionnaire_only	23	Non-binair / Non-binary	0	n/a	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-07-15	n/a
 sub-utm292	2025	questionnaire_only	18	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-09-03	n/a
-sub-utm321	2025	questionnaire_only	21	Non-binair / Non-binary	0	n/a	n/a	n/a	Nee / No	n/a	n/a	n/a	n/a	n/a	2025-07-10	n/a
 sub-utm334	2025	questionnaire_only	19	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-11-29	n/a
 sub-utm353	2025	questionnaire_only	19	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-12-01	n/a
 sub-utm371	2025	questionnaire_only	20	Man / Male	0	0	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2026-02-17	n/a
 sub-utm396	2025	questionnaire_only	19	Non-binair / Non-binary	0	0	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2026-02-24	n/a
 sub-utm404	2025	questionnaire_only	24	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-10-09	n/a
-sub-utm451	2025	questionnaire_only	19	Vrouw / Female	0	n/a	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-10-17	n/a
 sub-utm461	2025	questionnaire_only	18	Vrouw / Female	0	1	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-11-30	n/a
-sub-utm469	2025	questionnaire_only	19	Vrouw / Female	0	n/a	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-11-28	n/a
 sub-utm483	2025	questionnaire_only	20	Vrouw / Female	0	0	n/a	n/a	Nee / No	n/a	n/a	n/a	n/a	n/a	2025-06-30	n/a
 sub-utm496	2025	questionnaire_only	19	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-11-19	n/a
-sub-utm003	2025	questionnaire_only	22	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-05-15	n/a
+sub-utm003	2025	laboratory_completed	22	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	sub-utm249	utm003_utm249	n/a	n/a	2025-05-15	2025-05-16
 sub-utm051	2025	questionnaire_only	21	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-09-17	n/a
 sub-utm066	2025	questionnaire_only	23	Vrouw / Female	0	1	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-09-17	n/a
 sub-utm111	2025	questionnaire_only	20	Vrouw / Female	0	1	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-09-17	n/a
@@ -92,7 +81,7 @@ sub-utm137	2025	questionnaire_only	19	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	n/
 sub-utm142	2025	questionnaire_only	21	Vrouw / Female	0	1	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-09-04	n/a
 sub-utm195	2025	questionnaire_only	n/a	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-11-09	n/a
 sub-utm218	2025	questionnaire_only	22	Vrouw / Female	0	1	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-09-14	n/a
-sub-utm249	2025	questionnaire_only	26	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-05-15	n/a
+sub-utm249	2025	laboratory_completed	26	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	sub-utm003	utm003_utm249	n/a	n/a	2025-05-15	2025-05-16
 sub-utm265	2025	questionnaire_only	18	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-09-30	n/a
 sub-utm268	2025	questionnaire_only	18	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-09-14	n/a
 sub-utm269	2025	questionnaire_only	21	Vrouw / Female	0	1	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-09-30	n/a
@@ -104,7 +93,6 @@ sub-utm420	2025	questionnaire_only	19	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	n/
 sub-utm482	2025	questionnaire_only	20	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	2025-11-02	n/a
 sub-qonly20664	2025	questionnaire_only	24	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	n/a	n/a
 sub-qonly22474	2025	questionnaire_only	25	Vrouw / Female	0	0	n/a	Anxiety disorder or generalized anxiety; Depressive experiences	Ja / Yes	n/a	n/a	n/a	n/a	n/a	n/a	n/a
-sub-qonly23579	2025	questionnaire_only	n/a	n/a	0	n/a	n/a	n/a	n/a	n/a	n/a	n/a	n/a	n/a	n/a	n/a
 sub-qonly24233	2025	questionnaire_only	23	Vrouw / Female	0	0	ADHD; High sensitivity	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	n/a	n/a
 sub-qonly24541	2025	questionnaire_only	21	Vrouw / Female	0	1	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	n/a	n/a
 sub-qonly24685	2025	questionnaire_only	22	Vrouw / Female	0	1	ADHD	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	n/a	n/a
@@ -221,7 +209,6 @@ sub-qonly26511	2025	questionnaire_only	19	Vrouw / Female	0	0	ADHD	n/a	Ja / Yes	n
 sub-qonly26512	2025	questionnaire_only	18	Vrouw / Female	0	0	ADHD	Depressive experiences	Ja / Yes	n/a	n/a	n/a	n/a	n/a	n/a	n/a
 sub-qonly26518	2025	questionnaire_only	20	Man / Male	0	0	Giftedness	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	n/a	n/a
 sub-qonly26522	2025	questionnaire_only	18	Vrouw / Female	0	0	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	n/a	n/a
-sub-qonly26523	2025	questionnaire_only	20	Vrouw / Female	0	n/a	n/a	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	n/a	n/a
 sub-qonly26529	2025	questionnaire_only	22	Vrouw / Female	0	0	ADHD	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	n/a	n/a
 sub-qonly26530	2025	questionnaire_only	26	Man / Male	0	0	ADHD	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	n/a	n/a
 sub-qonly26532	2025	questionnaire_only	20	Man / Male	0	0	ADHD	n/a	Nee / No	Turks	n/a	n/a	n/a	n/a	n/a	n/a
@@ -265,7 +252,6 @@ sub-qonly26703	2025	questionnaire_only	18	Vrouw / Female	0	0	ADHD; High sensitiv
 sub-qonly26707	2025	questionnaire_only	20	Vrouw / Female	0	0	ADHD	Anxiety disorder or generalized anxiety	Ja / Yes	n/a	n/a	n/a	n/a	n/a	n/a	n/a
 sub-qonly26709	2025	questionnaire_only	19	Vrouw / Female	0	0	n/a	Anxiety disorder or generalized anxiety	Ja / Yes	n/a	n/a	n/a	n/a	n/a	n/a	n/a
 sub-qonly26711	2025	questionnaire_only	20	Vrouw / Female	0	0	n/a	Anxiety disorder or generalized anxiety	Ja / Yes	n/a	n/a	n/a	n/a	n/a	n/a	n/a
-sub-qonly26713	2025	questionnaire_only	21	Vrouw / Female	0	n/a	n/a	n/a	Nee / No	Turks	n/a	n/a	n/a	n/a	n/a	n/a
 sub-qonly26715	2025	questionnaire_only	19	Vrouw / Female	0	0	High sensitivity	Depressive experiences	Ja / Yes	n/a	n/a	n/a	n/a	n/a	n/a	n/a
 sub-qonly26717	2025	questionnaire_only	19	Vrouw / Female	0	0	High sensitivity	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	n/a	n/a
 sub-qonly26718	2025	questionnaire_only	22	Vrouw / Female	0	0	n/a	n/a	Nee / No	darija, arabisch	n/a	n/a	n/a	n/a	n/a	n/a
@@ -278,7 +264,6 @@ sub-qonly26728	2025	questionnaire_only	20	Vrouw / Female	0	0	n/a	PTSD or cPTSD	J
 sub-qonly26729	2025	questionnaire_only	19	Vrouw / Female	0	0	ADHD	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	n/a	n/a
 sub-qonly26731	2025	questionnaire_only	18	Vrouw / Female	0	1	n/a	PTSD or cPTSD; Anxiety disorder or generalized anxiety	Ja / Yes	n/a	n/a	n/a	n/a	n/a	n/a	n/a
 sub-qonly26733	2025	questionnaire_only	18	Vrouw / Female	0	0	n/a	n/a	Nee / No	n/a	n/a	n/a	n/a	n/a	n/a	n/a
-sub-qonly26734	2025	questionnaire_only	n/a	n/a	0	n/a	n/a	n/a	n/a	n/a	n/a	n/a	n/a	n/a	n/a	n/a
 sub-qonly26735	2025	questionnaire_only	21	Vrouw / Female	0	0	n/a	Depressive experiences	Ja / Yes	n/a	n/a	n/a	n/a	n/a	n/a	n/a
 sub-qonly26737	2025	questionnaire_only	18	Vrouw / Female	0	0	ADHD	n/a	Ja / Yes	n/a	n/a	n/a	n/a	n/a	n/a	n/a
 sub-qonly26738	2025	questionnaire_only	20	Vrouw / Female	1	1	Bipolar disorder	Depressive experiences	Ja / Yes	n/a	n/a	n/a	n/a	n/a	n/a	n/a
