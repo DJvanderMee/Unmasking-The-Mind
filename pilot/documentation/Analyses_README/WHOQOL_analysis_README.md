@@ -34,7 +34,7 @@ distinguish absent questionnaire rows from wholly missing responses.
 
 Scores are saved in `derivatives/Questionnaire scores/who_qol_scores.tsv` and
 `who_qol_scores.json`. JSON contains only labels and coding. Formulae and
-missing-data rules are in `documentation/codebook_derivates.xlsx` and the Rmd.
+missing-data rules are in `documentation/Codebooks/codebook_derivates.xlsx` and the Rmd.
 Results are under `results/tables/WHOQOL` and `results/figures/WHOQOL`.
 
 The calculations were executed in R and independently checked in Python.
