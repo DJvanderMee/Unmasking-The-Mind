@@ -1,35 +1,36 @@
 # Pilot documentation
 
-This folder explains the study, the shared questionnaire variables, their preparation, and the analyses. Use the guide below to find the appropriate source without duplicating definitions across documents.
-
-| Question | Where to look |
+| Information needed | Location |
 |---|---|
-| What was the study, and how are its findings interpreted? | [UnmaskingTheMind_ProjectDocumentation.docx](UnmaskingTheMind_ProjectDocumentation.docx) |
-| What does an item ask, and how are responses coded? | [codebook_items.xlsx](codebook_items.xlsx) and the corresponding JSON in [phenotype](../phenotype/README.md) |
-| How is a score defined and calculated? | [codebook_derivates.xlsx](codebook_derivates.xlsx) and the corresponding [analysis script](../code/README.md) |
-| What corrections or selection decisions were made? | [cleaning_notes.docx](cleaning_notes.docx) or [cleaning_notes.md](cleaning_notes.md) |
-| How do I run or understand a particular analysis? | [Analyses_README](Analyses_README/) and [code/README.md](../code/README.md) |
-| Which source records were selected? | [Source_Selection/README.md](Source_Selection/README.md) |
-| Where are tables and figures? | [results/README.md](../results/README.md) |
+| Study rationale and methods | [Project document](UnmaskingTheMind_ProjectDocumentation.docx) |
+| Questionnaire wording and response codes | [Item codebook](Codebooks/codebook_items.xlsx) |
+| Questionnaire score definitions | [Score codebook](Codebooks/codebook_derivates.xlsx) |
+| Behavioural columns | [Behavioural codebook](Codebooks/codebook_behavioral.xlsx) |
+| fNIRS fields, VU-AMS inventory and absolute trigger definitions | [Physiology codebook](Codebooks/codebook_phys.xlsx) |
+| Corrections, exclusions and restart selections | [Word cleaning notes](Notes/cleaning_notes.docx) or [Markdown cleaning notes](Notes/cleaning_notes.md) |
+| fNIRS sharing scope | [fNIRS notes](Notes/notes_nirs.md) |
+| Participant data availability | [Availability workbook](../data_availability.xlsx) |
+| Running analyses | [Analysis notes](Analyses_README/) and [code index](../code/README.md) |
+| Source selections and existing manual coding | [Source-selection guide](Source_Selection/README.md) |
+| App and device instructions | [Manuals](Manuals/README.md) |
+| Task implementation materials | [Paradigms](Paradigms/README.md) |
 
-## Codebooks
+The [Codebooks guide](Codebooks/README.md) distinguishes item, score, recording and trigger definitions. JSON sidecars provide compact labels/codes; references and detailed definitions belong in codebooks. Cleaning decisions belong in the cleaning notes, not in trigger data tables.
 
-The item codebook contains English and Dutch wording, coding, and item-level information. The score codebook contains score definitions, constituent items, reversals, calculation rules, and missing-data rules. Its filename currently retains the spelling `codebook_derivates.xlsx`.
+The VU-AMS sheet in the physiology codebook contains an inventory with fields for manual assessment; blanks do not mean that a feature was assessed and found absent. File availability is checked independently in the root availability workbook.
 
-JSON files accompanying the data provide compact labels and codes. References and detailed definitions belong in the codebooks; cleaning history belongs in the cleaning notes.
+Individual trigger Excel files are data and reside at `dyad-<IDs>/sub-<ID>/events/`, not in this documentation folder. Paper-specific analyses and additional acquisition metadata can be added later.
 
-## Project text and analysis instructions
+Standalone reports and historical checks such as `item_file_checks_2025.md` describe their own preparation stage; they are not a substitute for the current codebooks or a fresh data-quality assessment. Local `_backups` and editor history, where present, are not additional dataset versions to analyse.
 
-The integrated project document provides the scientific narrative. Standalone manuscript-section files, where present, are editing aids rather than a second authoritative project document.
+## Data coverage report
 
-Analysis-specific notes complement the annotated R Markdown scripts. Use the [code index](../code/README.md) to locate the current scripts.
+The [standalone coverage report](../data_coverage_report.md) provides complete, partial and missing-data counts for questionnaires, recordings, task timings and overlapping measurements. An [HTML reading copy](../data_coverage_report.html) and [participant-level workbook](../data_availability.xlsx) accompany it.
 
-## Preparation records
+## VU-AMS condition labels
 
-The cleaning notes describe the preparation of the shared data. [Source-selection records](Source_Selection/README.md) support that account without including full raw questionnaire exports. Original exports are not distributed here.
+Use the [label guide](../derivatives/vuams/labels/README.md), [configuration](../code/vuams/label_codes.cfg) and [export instructions](../code/vuams/README.md). Condition codes in these files differ from the NIRS marker codes in the physiology workbook.
 
-`item_file_checks_2025.md` records an item-file check at a particular preparation stage; it is not a replacement for the codebooks or an ongoing validation of every later change.
+## VU-AMS release scope
 
-## Additional documentation â€” planned
-
-Documentation for fNIRS, physiological measurements, task events, and finger-tapping processing will be added with those data and workflows. Workflow-specific instructions will be linked from their own folders.
+The [VU-AMS guide](../derivatives/vuams/README.md) documents the full-condition and 30-second task labels accompanying the raw recordings.
