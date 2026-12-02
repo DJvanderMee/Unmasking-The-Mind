@@ -32,4 +32,8 @@ Items retain their documented response coding after the corrections recorded in 
 
 Score calculations are implemented in [code](../code/README.md), and participant-level scores are stored in [Questionnaire scores](../derivatives/Questionnaire%20scores/README.md).
 
-For English and Dutch wording, questionnaire references, and item definitions, consult the [item codebook](../documentation/codebook_items.xlsx). Preparation decisions are documented separately in the [cleaning notes](../documentation/cleaning_notes.md).
+For English and Dutch wording, questionnaire references, and item definitions, consult the [item codebook](../documentation/Codebooks/codebook_items.xlsx). Preparation decisions are documented separately in the [cleaning notes](../documentation/Notes/cleaning_notes.md).
+
+## Data completeness
+
+The [Data Coverage Report](../data_coverage_report.md) reports fully answered, partly answered and entirely missing questionnaires, separately for the laboratory and questionnaire-only groups. Use it with [data_availability.xlsx](../data_availability.xlsx) when defining an analysis sample. Response completeness is distinct from score eligibility.
