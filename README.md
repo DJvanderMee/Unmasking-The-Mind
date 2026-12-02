@@ -5,7 +5,7 @@ This project combines questionnaire, behavioural, physiological and fNIRS data t
 
 The repository contains study data, documentation, processing tools and analysis code. Its organisation draws on BIDS conventions, with project-specific extensions for dyads, absolute event timings and native VU-AMS files. Full BIDS compliance is not claimed.
 
-Due to GitHub file size limitations, the original VU-AMS recordings are hosted separately on [Zenodo](INSERT_ZENODO_LINK). All associated documentation, event timings, label files and processing configurations remain available in this GitHub repository.
+Due to GitHub file size limitations, the original VU-AMS recordings are hosted separately on [Zenodo](https://doi.org/10.5281/zenodo.24747296). All associated documentation, event timings, label files and processing configurations remain available in this GitHub repository.
 
 ## Repository structure
 
@@ -86,7 +86,7 @@ The shared physiological recordings comprise unprocessed SNIRF files for fNIRS a
 | --- | --- | --- |
 | Conversation fNIRS | `.snirf` | GitHub: `pilot/dyad-*/sub-*/nirs/` |
 | Finger-tapping fNIRS | `.snirf` | GitHub: `pilot/dyad-*/sub-*/nirs/` |
-| Full-session VU-AMS | `.7fs` | [Zenodo](INSERT_ZENODO_LINK) |
+| Full-session VU-AMS | `.7fs` | [Zenodo](https://doi.org/10.5281/zenodo.24747296) |
 
 The presence of these recordings does not establish signal quality or suitability for analysis.
 
@@ -119,7 +119,7 @@ To work with the VU-AMS data, the following resources should be used together:
 
 | Resource | Location |
 | --- | --- |
-| Original physiological recordings | [Zenodo](INSERT_ZENODO_LINK) |
+| Original physiological recordings | [Zenodo](https://doi.org/10.5281/zenodo.24747296) |
 | Participant information and dyad membership | `pilot/participants.tsv` |
 | Physiological codebook | `pilot/documentation/Codebooks/codebook_phys.xlsx` |
 | Individual event workbooks | `pilot/dyad-*/sub-*/events/` |
