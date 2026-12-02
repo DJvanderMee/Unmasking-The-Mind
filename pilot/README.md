@@ -3,7 +3,7 @@
 
 This folder contains the pilot dataset (batch `2025`), combining questionnaire responses with laboratory behavioural, fNIRS and VU-AMS recordings. Availability differs by participant and task.
 
-Due to GitHub file size limitations, the original VU-AMS recordings are hosted separately on [Zenodo](INSERT_ZENODO_LINK). All associated event workbooks, label files, configuration files and documentation remain available in this repository. Together, the GitHub and Zenodo repositories constitute the shared pilot dataset.
+Due to GitHub file size limitations, the original VU-AMS recordings are hosted separately on [Zenodo](https://doi.org/10.5281/zenodo.24747296). All associated event workbooks, label files, configuration files and documentation remain available in this repository. Together, the GitHub and Zenodo repositories constitute the shared pilot dataset.
 
 Start with [data_availability.xlsx](data_availability.xlsx): one overview row per participant identifier, with separate sheets for questionnaire-item and score coverage. It distinguishes absent files, missing responses and SNIRF containers without signal data. The snapshot includes the 349 identifiers in `participants.tsv`. Researcher-confirmed participation and naming corrections are documented in the cleaning notes.
 
@@ -30,7 +30,7 @@ For aggregate complete, partial and missing-data counts, read the [data coverage
 
 | Data | Location | Contents |
 | --- | --- | --- |
-| VU-AMS recordings | [Zenodo](INSERT_ZENODO_LINK) | Available full-session raw `.7fs` recordings |
+| VU-AMS recordings | [Zenodo](https://doi.org/10.5281/zenodo.24747296) | Available full-session raw `.7fs` recordings |
 
 The externally hosted VU-AMS recordings use the same participant identifiers as the GitHub dataset and can therefore be linked to the corresponding participant metadata, dyad membership, event workbooks and VU-DAMS label files.
 
@@ -58,7 +58,7 @@ The researcher-confirmed participation, partner-link and utm492-to-utm494 naming
 | --- | ---: | ---: | --- |
 | Conversation fNIRS | 52 | 49 | GitHub: `dyad-<IDs>/sub-<ID>/nirs/` |
 | Finger-tapping fNIRS | 46 | 46 | GitHub: `dyad-<IDs>/sub-<ID>/nirs/` |
-| Full-session VU-AMS | 47 | Not assessed | [Zenodo](INSERT_ZENODO_LINK) |
+| Full-session VU-AMS | 47 | Not assessed | [Zenodo](https://doi.org/10.5281/zenodo.24747296) |
 
 Conversation fNIRS files for utm006, utm009 and utm144 contain no signal block and are recorded as missing. Presence of signals is not a signal-quality assessment.
 
@@ -86,7 +86,7 @@ The following resources should be used together when working with the VU-AMS dat
 
 | Resource | Location |
 | --- | --- |
-| Original full-session `.7fs` recordings | [Zenodo](INSERT_ZENODO_LINK) |
+| Original full-session `.7fs` recordings | [Zenodo](https://doi.org/10.5281/zenodo.24747296) |
 | Participant metadata and dyad membership | [participants.tsv](participants.tsv) |
 | Recording availability | [data_availability.xlsx](data_availability.xlsx) |
 | Physiological codebook | [codebook_phys.xlsx](documentation/Codebooks/codebook_phys.xlsx) |
@@ -127,7 +127,7 @@ Use [code/vuams/label_codes.cfg](code/vuams/label_codes.cfg) and the correspondi
 
 Technical code `999` is retained as an import lead-in and is not an analysis condition.
 
-These are task-label exports, not preprocessed physiological signals. They are intended for use with the original VU-AMS recordings hosted on [Zenodo](INSERT_ZENODO_LINK).
+These are task-label exports, not preprocessed physiological signals. They are intended for use with the original VU-AMS recordings hosted on [Zenodo](https://doi.org/10.5281/zenodo.24747296).
 
 ## Planned additions
 
@@ -144,6 +144,6 @@ Preserve the existing paths when running scripts; generated outputs may be overw
 
 Access, reuse and attribution are governed by the repository's licence and accompanying documentation.
 
-The externally hosted VU-AMS recordings are subject to the licence and attribution requirements specified in the corresponding [Zenodo record](INSERT_ZENODO_LINK).
+The externally hosted VU-AMS recordings are subject to the licence and attribution requirements specified in the corresponding [Zenodo record](https://doi.org/10.5281/zenodo.24747296).
 
 When using the VU-AMS recordings, please reference both the main GitHub repository and the corresponding Zenodo dataset.
