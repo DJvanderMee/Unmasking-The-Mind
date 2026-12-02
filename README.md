@@ -1,77 +1,77 @@
-# Unmasking-The-Mind
+Unmasking-The-Mind
+This project combines questionnaire, behavioural, physiological and fNIRS data to investigate individual characteristics and social interaction. It includes a pilot study and a planned follow-up study.
 
-This project combines questionnaire data with behavioural, physiological, and fNIRS measurements to investigate individual characteristics and social interaction. It includes a pilot study and a follow-up study.
+The repository contains study data, documentation, processing tools and analysis code. Its organisation draws on BIDS conventions, with project-specific extensions for dyads, absolute event timings and native VU-AMS files. Full BIDS compliance is not claimed.
+Repository structure
+The pilot dataset, identified as batch 2025, is stored in pilot/. A separate dataset directory will be added for the follow-up study.
+Location within pilot/	Contents
+participants.tsv and participants.json	Participant characteristics, participation type and dyad membership
+phenotype/	Questionnaire item responses and matching JSON labels and response codes
+dyad-<IDs>/beh/	Original finger-tapping behavioural data in TSV/JSON format
+dyad-<IDs>/sub-<ID>/nirs/	Unprocessed conversation and finger-tapping fNIRS recordings in SNIRF format
+dyad-<IDs>/sub-<ID>/vuams/	Original full-session VU-AMS .7fs recordings
+dyad-<IDs>/sub-<ID>/events/	Individual Excel files containing absolute task start times, end times and durations
+documentation/	Project description, codebooks, cleaning notes, manuals and task materials
+code/	Questionnaire analyses, supporting scripts, label configurations and the finger-tapping review app
+derivatives/Questionnaire scores/	Calculated questionnaire scores, separate from item responses
+derivatives/fingertapping/	Reviewed behavioural data and review checkpoints
+derivatives/vuams/labels/	Full-condition and 30-second VU-DAMS labelfiles
+results/	Questionnaire tables, figures and analytical outputs
+data_availability.xlsx	Participant-level data availability overview
+data_coverage_report.md	Aggregate completeness and missing-data report
 
-This repository brings together study data, supporting documentation, processing tools, and analysis code. Each study has its own dataset directory, organised using Brain Imaging Data Structure (BIDS) conventions.
 
-The repository is currently private and under development. The sections below describe its agreed organisation and documentation practices. Progress and outstanding tasks are tracked separately.
+Further datasets, processing workflows and paper-specific analyses will be added as they become available. Folder-specific READMEs provide detailed instructions.
+Participant identifiers and data coverage
+Participant-level tables use subject_id to link records. Join files by this identifier, not by row order. Batch, participation type and partner information are held in participants.tsv.
 
-## Repository structure
+The pilot register contains 349 participants: 54 laboratory participants forming 27 dyads and 295 questionnaire-only participants. Laboratory measures are not expected for questionnaire-only participants.
 
-The pilot dataset is stored in `pilot/`. A separate dataset directory will hold the follow-up study.
+Consult the [availability guide](pilot/data_availability_README.md), [participant overview](pilot/data_availability.xlsx) and [Data Coverage Report](pilot/data_coverage_report.md) before selecting an analysis sample. Each inventory describes its stated snapshot. File availability and response completeness do not establish signal quality or final analysable sample sizes.
+Questionnaire items and scores
+Each questionnaire or concept has a separate item-level TSV and matching JSON file in phenotype/.
 
-| Location within `pilot/` | Contents |
-|---|---|
-| `phenotype/` | Questionnaire and assessment data, with accompanying JSON descriptions |
-| `sub-<label>/` | Participant-specific recordings, task data, and associated condition timings |
-| `docs/` | Project description, questionnaire codebook, and a Word document describing questionnaire corrections |
-| `code/` | R Markdown analysis files, supporting scripts, and the finger-tapping review Shiny app |
-| `derivatives/` | Processed data, exported cleaning decisions, analytical outputs, and generated reports |
-| `sourcedata/` | Original recording and task exports retained before conversion to BIDS; excludes the original questionnaire export |
-| `dataset_description.json` | Dataset-level BIDS metadata |
-| `participants.tsv` | Participant identifiers and participant characteristics |
-| `participants.json` | Descriptions of participant-table variables, where applicable |
+Item files preserve response coding after documented corrections to questionnaire setup or export errors. They do not contain scoring reversals or calculated scale scores. JSON files provide concise item labels and response codes; detailed explanations and references are held in the codebooks.
 
-Participant identifiers are used consistently across questionnaire tables, participant records, recordings, and processed outputs. BIDS compliance will be checked when the required data and metadata are complete.
+The Excel codebooks in documentation/Codebooks/ distinguish:
+- Item definitions: wording, response coding and questionnaire references.
+- Derived variables: score definitions, subscales, reverse scoring and calculation rules.
+- Behavioural data: finger-tapping variables.
+- Physiological data: recording metadata and trigger definitions in codebook_phys.xlsx.
+Questionnaire scoring is performed in the annotated scripts under code/. Calculated scores are saved separately in derivatives/Questionnaire scores/.
+Cleaning documentation and reproducibility
+The shared questionnaire files incorporate documented corrections, participant-ID mappings, duplicate-response selections and exclusions.
 
-## Questionnaire data and codebook
+These decisions are recorded in documentation/Notes/cleaning_notes.docx and its Markdown counterpart. Raw questionnaire exports are not included in the shared repository.
 
-Each questionnaire or concept is represented by a separate `.tsv` data file and a corresponding `.json` file in `phenotype/`.
+Questionnaire analyses are reproducible from the prepared item files onward. Reconstructing earlier preparation steps may require private source files that are not distributed here.
+Physiological recordings and task timings
+The shared physiological recordings comprise unprocessed SNIRF files for fNIRS and native .7fs files for VU-AMS. Their presence does not establish signal quality or suitability for analysis.
 
-The TSV files contain the shared questionnaire data. The JSON files describe the variables, response codes, units where relevant, and derived scores where included. Each questionnaire table contains a `participant_id` column linking its records to the participant table.
+Individual event workbooks contain absolute start and end times, durations, task names and trigger information. Timing sources, corrections and intervals recovered from confirmed dyad partners are documented in the cleaning notes.
 
-An Excel codebook in `docs/` provides a consolidated, human-readable overview. It contains an overview tab and separate tabs for each questionnaire or concept, including item descriptions, coding, reverse scoring, and scale calculations. Variable definitions are kept consistent between the codebook and JSON files.
+VU-DAMS labelfiles are stored together in derivatives/vuams/labels/, with two versions per participant where timings are available:
+- Full-condition labels, ending in _icg.lbl.
+- Intervals of at most 30 seconds, ending in _epoch30s_icg.lbl.
+Shorter intervals retain their actual duration, including the 24-second finger-tapping rounds. Technical code 999 is retained as an import lead-in and is not an analysis condition.
 
-## Questionnaire corrections
+Use the corresponding configuration files in code/vuams/. These .lbl files and Excel event workbooks are project-specific timing formats, not standard BIDS events.tsv files.
+Project description and analyses
+The integrated project description is stored in documentation/UnmaskingTheMind_ProjectDocumentation.docx. It presents the research rationale, methods, data descriptions and analyses.
 
-The shared questionnaire TSV files incorporate corrections to errors in the Qualtrics questionnaire setup and export mapping. The original questionnaire export and the scripts used to make these corrections are not included in this repository.
+Annotated R Markdown files in code/ explain questionnaire scoring and descriptive analyses. Depending on the measure, outputs include descriptive statistics, reliability estimates, exploratory factor analyses and distribution plots.
 
-A Word document in `docs/` describes the changes made, including the affected variables, the original issues, the corrections applied, and the rationale for those corrections. It also records any exclusions, unrecoverable information, or remaining limitations. The project description provides a concise summary.
+Questionnaire tables and figures are stored in results/; calculated participant-level scores are stored in derivatives/Questionnaire scores/. The [code README](pilot/code/README.md) describes inputs, dependencies and execution instructions.
+Finger-tapping review app
+The Shiny app for reviewing finger-tapping data is available in code/fingertapping-review/.
 
-Questionnaire analyses are reproducible from the shared TSV files onward. The documentation explains how those files were prepared, but the repository does not support rerunning the corrections on the original export.
+Its README and manual explain local installation, inputs, review controls and output files. Original measurements remain separate from reviewed data and checkpoints in derivatives/fingertapping/.
 
-## Recordings, task data, and processed outputs
-
-For fNIRS, VU-AMS, finger tapping, and condition-timing data, original measurements are preserved separately from processed outputs.
-
-Original device and task exports retained before conversion to BIDS are stored in `sourcedata/`. Unprocessed measurements converted to BIDS formats are stored in the participant directories. Processed data and analytical outputs are stored in `derivatives/`, organised by processing workflow.
-
-File formats follow the requirements of each measurement type. Raw BIDS fNIRS recordings use SNIRF. Continuous physiological signals use compressed TSV files with accompanying JSON metadata. Condition timings are represented as events associated with the relevant recordings.
-
-Processing scripts and, where applicable, exported manual review decisions document how the original measurements become the processed datasets.
-
-## Project description
-
-The project description is stored in `docs/` as one integrated document. It covers the research rationale, hypotheses, methods, data descriptions, and reported analyses.
-
-The document is maintained separately from the R Markdown scripts that generate its analytical outputs. It provides the scientific narrative and refers to the relevant scripts and outputs.
-
-## Analysis scripts and reproducibility
-
-All analyses performed on a given input text file are collected in one R Markdown file. Each R Markdown file includes the instructions needed to run the analyses, including input files, required packages, and relevant software versions.
-
-R Markdown files and supporting analysis scripts are stored in `code/`. They generate the descriptive statistics, factor analyses, reliability estimates, and other analytical outputs used in the project description.
-
-Generated reports, tables, figures, and processed datasets are stored in `derivatives/`. The relationship between each analysis script, its inputs, and its outputs is documented so that the reported analyses can be reproduced.
-
-For questionnaire data, these analyses begin with the shared, corrected TSV files.
-
-## Finger-tapping review app
-
-The source code for the Shiny app used to review and clean finger-tapping data is stored in `code/fingertapping-review/`.
-
-App-specific documentation explains how to launch it locally, the required packages, expected input files, review controls, and exported outputs.
-
-Original finger-tapping measurements are preserved separately from cleaned data. Cleaned datasets and exported review decisions are stored in `derivatives/fingertapping/`, allowing manual cleaning choices to be traced.
-
-The repository shares the app’s source code for local use. A hosted, browser-accessible version would be provided separately.
+The repository provides the app’s source code for local use. A hosted version may be added separately.
+Planned additions
+The repository will be extended with:
+- The follow-up study dataset and supporting documentation.
+- Additional acquisition and processing metadata.
+- Paper-specific physiological and fNIRS workflows.
+- Further analysis scripts and associated outputs.
+Access, reuse and attribution are governed by the repository’s licence and accompanying documentation.
