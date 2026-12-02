@@ -16,13 +16,13 @@ The [label guide](labels/README.md) describes timing sources, partner-based reco
 
 ## Raw recordings and supporting files
 
-Due to GitHub file size limitations, the original full-session VU-AMS `.7fs` recordings are hosted separately on [Zenodo](INSERT_ZENODO_LINK).
+Due to GitHub file size limitations, the original full-session VU-AMS `.7fs` recordings are hosted separately on [Zenodo](https://doi.org/10.5281/zenodo.24747296).
 
 The associated task labels, event workbooks, configuration files and documentation remain available on GitHub.
 
 | Resource | Location |
 | --- | --- |
-| Raw VU-AMS recordings (`.7fs`) | [Zenodo](INSERT_ZENODO_LINK) |
+| Raw VU-AMS recordings (`.7fs`) | [Zenodo](https://doi.org/10.5281/zenodo.24747296) |
 | VU-DAMS task labels | [labels/](labels/README.md) |
 | Configuration files and instructions | [code/vuams/](../../code/vuams/README.md) |
 | Individual event workbooks | `pilot/dyad-*/sub-*/events/` |
