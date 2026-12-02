@@ -27,7 +27,7 @@ Not every file contains every column.
 | `sci_1`, `sci_2` | SCI responses included in the selection audit |
 | `Source` | Source group: `baseline`, `post`, or `exit`, in the state/attitudes audit |
 
-A source-row number is meaningful only for its original export; a later or reordered export may have different row positions. Source filenames, corrections, and detailed selection rules are documented in the [cleaning notes](../cleaning_notes.md).
+A source-row number is meaningful only for its original export; a later or reordered export may have different row positions. Source filenames, corrections, and detailed selection rules are documented in the [cleaning notes](../Notes/cleaning_notes.md).
 
 ## Manual autism-response coding
 
@@ -48,3 +48,7 @@ A source-row number is meaningful only for its original export; a later or reord
 People without an open-ended response are absent from this coding-input file. Their category values remain missing in the participant-level derivative output; absence of a response is not coded as seven zeros.
 
 The categories describe the researcher's coding of participants' observations. They do not establish an interaction partner's diagnosis. The [state/attitudes script](../../code/State_attitudes_scoring_and_descriptives.Rmd) counts these existing assignments; it does not classify the text automatically.
+
+## fNIRS source selection
+
+[fnirs_file_mapping.tsv](fnirs_file_mapping.tsv) records selected source and destination paths with SHA-256 hashes. [fnirs_selection.md](fnirs_selection.md) describes the selection scope. These are provenance records, not extra recordings; source paths can point outside the shared dataset.
