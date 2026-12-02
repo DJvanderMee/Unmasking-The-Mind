@@ -23,7 +23,7 @@ This folder contains participant-level questionnaire scores for the pilot datase
 
 Join `subject_id` to `subject_id` in [participants.tsv](../../participants.tsv). Use that table to select batch and participation type. Laboratory-specific scores do not apply to questionnaire-only participants.
 
-Read [codebook_derivates.xlsx](../../documentation/codebook_derivates.xlsx) for exact variable definitions, constituent items, reversals, score ranges, and missing-data rules. The filename of this codebook retains its existing spelling.
+Read [codebook_derivates.xlsx](../../documentation/Codebooks/codebook_derivates.xlsx) for exact variable definitions, constituent items, reversals, score ranges, and missing-data rules. The filename of this codebook retains its existing spelling.
 
 Scores do not all use the same calculation: some are sums, some means or transformed domains, and some retain a single item's value. `n/a` is missing, not zero. Do not reverse or rescore these outputs a second time.
 
@@ -35,4 +35,8 @@ The [analysis scripts](../../code/README.md) calculate scores from the shared it
 
 Score changes should be made through the scoring workflow rather than by manually editing individual output cells.
 
-Aggregated statistics and figures are stored in [results](../../results/README.md). Cleaning decisions are documented in the [cleaning notes](../../documentation/cleaning_notes.md).
+Aggregated statistics and figures are stored in [results](../../results/README.md). Cleaning decisions are documented in the [cleaning notes](../../documentation/Notes/cleaning_notes.md).
+
+## Score availability and response completeness
+
+The [Data Coverage Report](../../data_coverage_report.md) distinguishes questionnaire response completeness from the availability of existing score fields. Its score-coverage table describes the stored values without recalculating or validating them. Use the [participant-level inventory](../../data_availability.xlsx) and the relevant scoring rules for outcome-specific sample selection.
