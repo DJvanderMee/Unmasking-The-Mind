@@ -31,7 +31,7 @@ The pilot dataset, identified as batch 2025, is stored in `pilot/`. A separate d
 
 | Data | Location | Contents |
 | --- | --- | --- |
-| VU-AMS recordings | [Zenodo](INSERT_ZENODO_LINK) | Original full-session VU-AMS recordings in native `.7fs` format |
+| VU-AMS recordings | [Zenodo](https://doi.org/10.5281/zenodo.24747296) | Original full-session VU-AMS recordings in native `.7fs` format |
 
 The Zenodo dataset forms an integral part of the pilot dataset and should be used in conjunction with the documentation and supporting files available on GitHub.
 
