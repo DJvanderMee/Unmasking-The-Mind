@@ -1,0 +1,15 @@
+# UnmaskingTheMind fNIRS Montage
+
+`UTM_Montage` is the NIRSite export for one cap. It contains 8 sources,
+7 standard detectors, and 28 channels, including 8 short-distance channels.
+
+## Aurora setup
+
+Copy the entire `UTM_Montage` folder into the `Montages` subfolder of
+the directory shown under **Preferences → Configuration directory** in
+Aurora. The corresponding Aurora configuration is `UnmaskingTheMind`.
+
+## Validation status
+
+The channel layout matches two previous participant recordings.
+A test recording with both caps connected in Hyperscan is still pending.
