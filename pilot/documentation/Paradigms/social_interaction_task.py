@@ -154,11 +154,6 @@ def run_dry_task(
         )
 
 
-def wait_for_space_or_escape(event_module) -> str:
-    keys = event_module.waitKeys(keyList=["space", "escape"])
-    return keys[0]
-
-
 def format_duration_nl(duration_seconds: float) -> str:
     if duration_seconds % 60 == 0:
         minutes = int(duration_seconds // 60)
@@ -224,25 +219,54 @@ def run_psychopy_task(
             if repetition < repetitions - 1:
                 core.wait(repetition_gap)
     task_clock = core.Clock()
+    before_ns = time.time_ns()
+    anchor_task_s = task_clock.getTime()
+    after_ns = time.time_ns()
+    task_zero_unix_ns = (before_ns + after_ns) // 2 - round(anchor_task_s * 1_000_000_000)
+
+    keypress_path = logger.output_path.with_name(
+        f"{logger.output_path.stem.removesuffix('_timestamps')}_keypresses.csv"
+    )
+    keypress_stream = None
+
+    def wait_for_space_or_escape(context, period_order="", period_code=""):
+        nonlocal keypress_stream
+        key, timestamp = event.waitKeys(
+            keyList=["space", "escape"], timeStamped=task_clock
+        )[0]
+        if key == "space":
+            if keypress_stream is None:
+                keypress_stream = keypress_path.open("w", encoding="utf-8", newline="")
+                csv.writer(keypress_stream).writerow([
+                    "participant_left", "participant_right", "run_id", "context",
+                    "period_order", "period_code", "key", "elapsed_seconds", "keypress_unix_ns",
+                ])
+            csv.writer(keypress_stream).writerow([
+                logger.participant_left, logger.participant_right, logger.run_id, context,
+                period_order, period_code, key, f"{timestamp:.6f}",
+                task_zero_unix_ns + round(timestamp * 1_000_000_000),
+            ])
+            keypress_stream.flush()
+        return key
 
     try:
         text_stim.text = config["introduction"]["overview_text"]
         text_stim.draw()
         window.flip()
-        if wait_for_space_or_escape(event) == "escape":
+        if wait_for_space_or_escape("overview") == "escape":
             return
 
         text_stim.text = config["introduction"]["signal_text"]
         text_stim.draw()
         window.flip()
-        if wait_for_space_or_escape(event) == "escape":
+        if wait_for_space_or_escape("signal_instructions") == "escape":
             return
         play_end_signal()
 
         text_stim.text = config["introduction"]["ready_text"]
         text_stim.draw()
         window.flip()
-        if wait_for_space_or_escape(event) == "escape":
+        if wait_for_space_or_escape("ready") == "escape":
             return
 
         for order, period in enumerate(periods, start=1):
@@ -255,7 +279,7 @@ def run_psychopy_task(
             )
             text_stim.draw()
             window.flip()
-            if wait_for_space_or_escape(event) == "escape":
+            if wait_for_space_or_escape("period_start", order, period.code) == "escape":
                 logger.record(
                     period_order=order,
                     period=period,
@@ -304,8 +328,10 @@ def run_psychopy_task(
         text_stim.text = config["completion_text"]
         text_stim.draw()
         window.flip()
-        event.waitKeys(keyList=["space", "escape"])
+        wait_for_space_or_escape("completion")
     finally:
+        if keypress_stream is not None:
+            keypress_stream.close()
         window.close()
         core.quit()
 

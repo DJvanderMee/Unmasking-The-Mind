@@ -8,6 +8,7 @@ is determined from the start_session_N and start_pause_N markers.
 import csv
 import os
 import re
+import time
 from datetime import datetime
 
 from psychopy import core, event, gui, sound, visual
@@ -73,6 +74,11 @@ def main():
     event.clearEvents()
 
     task_clock = core.Clock()
+    # Anchor the PsychoPy task clock to Unix time.
+    before_ns = time.time_ns()
+    anchor_task_s = task_clock.getTime()
+    after_ns = time.time_ns()
+    task_zero_unix_ns = (before_ns + after_ns) // 2 - round(anchor_task_s * 1_000_000_000)
     ting = sound.Sound(value=1200, secs=0.12, volume=0.5)
     rows = []
 
@@ -87,6 +93,10 @@ def main():
                 "key_pressed": key,
                 "ID": identifier,
                 "time": timestamp,
+                "keypress_unix_ns": (
+                    task_zero_unix_ns + round(timestamp * 1_000_000_000)
+                    if event_type == "key_press" else None
+                ),
             }
         )
 
@@ -120,7 +130,7 @@ def main():
         filename = f"logfile_fingertapping_{pair_filename}_{date_stamp}.csv"
         output_path = os.path.join(output_dir, filename)
 
-        fieldnames = ["Unnamed: 0", "type", "session", "key_pressed", "ID", "time"]
+        fieldnames = ["Unnamed: 0", "type", "session", "key_pressed", "ID", "time", "keypress_unix_ns"]
         with open(output_path, "w", newline="", encoding="utf-8") as csv_file:
             writer = csv.DictWriter(csv_file, fieldnames=fieldnames)
             writer.writeheader()
